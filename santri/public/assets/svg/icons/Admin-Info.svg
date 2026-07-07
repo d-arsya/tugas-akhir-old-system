@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72">
+  <g id="Group_7905" data-name="Group 7905" transform="translate(-450 -199)">
+    <circle id="Ellipse_321" data-name="Ellipse 321" cx="36" cy="36" r="36" transform="translate(450 199)" fill="#f8374b" opacity="0.15"/>
+    <g id="Group_7821" data-name="Group 7821" transform="translate(468 217)">
+      <rect id="Rectangle_4857" data-name="Rectangle 4857" width="36" height="36" fill="none"/>
+      <circle id="Ellipse_340" data-name="Ellipse 340" cx="15" cy="15" r="15" transform="translate(3 3)" fill="#f8374b" opacity="0.3"/>
+      <g id="Group_7822" data-name="Group 7822" transform="translate(0.5 -0.5)">
+        <rect id="Rectangle_4858" data-name="Rectangle 4858" width="3" height="12" rx="1.5" transform="translate(16 10)" fill="#f8374b"/>
+        <rect id="Rectangle_4859" data-name="Rectangle 4859" width="3" height="3" rx="1.5" transform="translate(16 24)" fill="#f8374b"/>
+      </g>
+    </g>
+  </g>
+</svg>
