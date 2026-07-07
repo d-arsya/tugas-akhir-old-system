@@ -1,0 +1,83 @@
+/*=============================================
+=                CUSTOM ROW                   =
+=============================================*/
+html .tbr_custom_row {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+}
+
+html .tbr_custom_row .tbr_col_info {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+html .tbr_custom_row .tbr_col_status {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+@media screen and (min-width: 992px) {
+    html .tbr_custom_row {
+        flex-direction: row;
+    }
+
+    html .tbr_custom_row .tbr_col_info {
+        width: 37%;
+        margin-right: 30px;
+    }
+
+    html .tbr_custom_row .tbr_col_status {
+        width: 26%;
+    }
+}
+
+/*=============================================
+=               STRIPPED ITEM                 =
+=============================================*/
+.tbr_striped {
+    margin: 0 -24px;
+}
+
+.tbr_striped_item {
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.tbr_striped_label {
+    text-align: left;
+    max-width: 45%;
+}
+
+.tbr_striped_value {
+    text-align: right;
+    max-width: 45%;
+}
+
+.tbr_striped_item:nth-child(odd) {
+    background-color: #F1F1FC;
+}
+
+.tbr_striped_item:nth-child(even) {
+    background-color: transparent;
+}
+
+
+.item-transaction-ewallet {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 32px;
+}
+
+.tbr_item_user {
+    flex-grow: 1;
+    max-width: 45%;
+}
+
+/*=============================================
+=                CUSTOM MODAL                =
+=============================================*/
+html .modal-block.modal-block-lg {
+    max-width: 800px;
+}

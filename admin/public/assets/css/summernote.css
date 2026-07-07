@@ -1,0 +1,161 @@
+.note-editor.note-frame,
+.note-editor.note-airframe {
+	border: 2px solid var(--bg-editor-toolbar);
+	border-radius: 10px;
+}
+
+.note-toolbar {
+	background: var(--bg-editor-toolbar);
+	border: none;
+}
+
+.note-btn-group .note-btn {
+	font-size: 12px;
+    color: var(--body-txt-inverse);
+	background: var(--bg-inverse);
+	border-radius: 6px;
+}
+
+.note-btn-group .note-btn,
+.note-btn-group .note-btn:focus,
+.note-btn-group .note-btn:active {
+	box-shadow: none !important;
+}
+
+.note-editor.note-frame .note-statusbar .note-resizebar,
+.note-editor.note-airframe .note-statusbar .note-resizebar {
+	border: none;
+}
+
+.note-editor.note-frame .note-statusbar,
+.note-editor.note-airframe .note-statusbar {
+	border: none;
+	background-color: var(--bg-editor-toolbar);
+}
+
+.note-editor .btn-light {
+    color: var(--body-txt-inverse);
+}
+
+.note-editor .note-toolbar {
+	background-color: var(--bg-editor-toolbar);
+}
+
+.note-popover .popover-content,
+.note-editor .note-toolbar {
+	padding: 3px 10px 10px 10px;
+    border: none;
+}
+
+.note-editor a.dropdown-item {
+	color: var(--body-txt-inverse);
+}
+
+.note-editor .dropdown-menu.show {
+	width: auto;
+    min-width: initial !important;
+    z-index: 1020;
+}
+
+.note-style .note-dropdown-menu.show {
+    min-width: 260px !important;
+}
+
+.note-style .note-dropdown-menu li h1,
+.note-style .note-dropdown-menu li h2,
+.note-style .note-dropdown-menu li h3,
+.note-style .note-dropdown-menu li h4,
+.note-style .note-dropdown-menu li h5,
+.note-style .note-dropdown-menu li h6 {
+    line-height: initial;
+}
+
+.note-editor .note-toolbar .btn-group > .btn-group:last-child > .btn:first-child {
+	border-bottom-left-radius: 6px;
+	border-top-left-radius: 6px;
+}
+
+.note-editor .note-toolbar .btn-group > .btn-group:first-child > .btn:last-child,
+.note-editor .note-toolbar .btn-group > .btn-group:first-child > .dropdown-toggle {
+	border-bottom-right-radius: 6px;
+    border-top-right-radius: 6px;
+}
+
+.btn-group>.btn-group:not(:first-child)>.btn,
+.btn-group>.btn:not(:first-child) {
+    border-top-left-radius: 0 !important;
+    border-bottom-left-radius: 0 !important;
+}
+
+i.note-icon-font.note-recent-color {
+	background-color: transparent !important;
+}
+
+.note-editor .note-editable {
+    background-color: var(--bg-inverse);
+}
+
+.note-editor .modal {
+	padding-right: 0 !important;
+}
+
+.note-editor .modal-dialog {
+	border-radius: 20px;
+	border: none;
+	box-shadow: none;
+	background-color: transparent;
+}
+
+.note-editor .modal-content {
+	background-color: transparent;
+	border: none;
+	border-radius: 0;
+	box-shadow: none;
+}
+
+.note-editor .modal-header {
+	background-color: var(--bg-tertiary);
+	border-bottom: none;
+	display: flex;
+	flex-direction: row-reverse;
+	align-items: center;
+	border-radius: 20px 20px 0 0 !important;
+    padding-right: 30px;
+    padding-left: 30px;
+    min-height: 68px;
+}
+
+.note-editor .modal-header .modal-title {
+	font-weight: normal;
+	font-size: 16px;
+	color: var(--heading-txt-inverse);
+	letter-spacing: 0;
+	margin: 0;
+}
+
+.note-editor .modal-header .close {
+	float: none;
+	margin: 0;
+	padding: 0;
+	text-shadow: none;
+}
+
+.note-editor .modal-body {
+	background-color: var(--bg-secondary);
+    overflow-x: auto !important;
+	padding: 30px;
+}
+
+.note-editor .modal-footer {
+	background-color: var(--bg-tertiary);
+	border-top: none;
+	border-radius: 0 0 20px 20px !important;
+    padding-right: 30px;
+    padding-left: 30px;
+    min-height: 68px;
+}
+
+.note-editor.note-frame .note-editing-area .note-editable[contenteditable=false], 
+.note-editor.note-airframe .note-editing-area .note-editable[contenteditable=false] {
+    background-color: var(--bg-editor-disabled);
+}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24" height="24" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="linear-gradient" x1="0.5" x2="0.5" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#3aeaad"/>
+      <stop offset="1" stop-color="#2cf"/>
+    </linearGradient>
+  </defs>
+  <g id="Group_6829" data-name="Group 6829" transform="translate(-24 -703)">
+    <g id="Layer_2" data-name="Layer 2" transform="translate(24 703)">
+      <g id="moon">
+        <rect id="Rectangle_3001" data-name="Rectangle 3001" width="24" height="24" opacity="0" fill="url(#linear-gradient)"/>
+        <g id="Group_6831" data-name="Group 6831" transform="translate(0 1)">
+          <path id="Path_1006" data-name="Path 1006" d="M12.3,22h-.1a10.31,10.31,0,0,1-7.34-3.15,10.46,10.46,0,0,1-.26-14,10.13,10.13,0,0,1,4-2.74A.985.985,0,0,1,9.9,3.33a8.4,8.4,0,0,0,1.94,8.81,8.47,8.47,0,0,0,8.83,1.94,1,1,0,0,1,1.27,1.29A10.16,10.16,0,0,1,19.6,19a10.28,10.28,0,0,1-7.3,3ZM7.46,4.92A7.93,7.93,0,0,0,6.09,6.14a8.44,8.44,0,0,0,.2,11.32A8.29,8.29,0,0,0,12.22,20h.08a8.34,8.34,0,0,0,6.78-3.49A10.37,10.37,0,0,1,7.46,4.92Z" fill="url(#linear-gradient)"/>
+          <path id="Path_1012" data-name="Path 1012" d="M5.2,11.356A.779.779,0,0,0,6,12a.779.779,0,0,0,.8-.64C7.2,9.6,7.6,9.2,9.436,8.718A.646.646,0,0,0,10,8a.779.779,0,0,0-.64-.8C7.6,6.8,7.2,6.4,6.8,4.64A.779.779,0,0,0,6,4a.779.779,0,0,0-.8.64C4.8,6.4,4.4,6.8,2.64,7.2a.82.82,0,0,0,0,1.6C4.4,9.2,4.8,9.6,5.2,11.356Z" transform="translate(10.971 -4)" fill="url(#linear-gradient)"/>
+          <path id="Path_1013" data-name="Path 1013" d="M11.006,14.006a1.006,1.006,0,1,0,0,2.012,1.006,1.006,0,0,0,2.012,0,1.006,1.006,0,1,0,0-2.012,1.006,1.006,0,1,0-2.012,0Z" transform="translate(9.977 -5.841)" fill="url(#linear-gradient)"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,13 @@
+<svg id="Group_7053" data-name="Group 7053" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24" height="24" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="linear-gradient" x1="0.5" x2="0.5" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#3aeaad"/>
+      <stop offset="1" stop-color="#2cf"/>
+    </linearGradient>
+  </defs>
+  <rect id="Rectangle_3094" data-name="Rectangle 3094" width="24" height="24" fill="none"/>
+  <rect id="Rectangle_3095" data-name="Rectangle 3095" width="3" height="13" rx="1.5" transform="translate(12 4)" opacity="0.3" fill="url(#linear-gradient)"/>
+  <rect id="Rectangle_3096" data-name="Rectangle 3096" width="3" height="8" rx="1.5" transform="translate(7 9)" opacity="0.3" fill="url(#linear-gradient)"/>
+  <path id="Path_1020" data-name="Path 1020" d="M5,19H20a1,1,0,0,1,0,2H4a1,1,0,0,1-1-1V4A1,1,0,0,1,5,4Z" fill="url(#linear-gradient)"/>
+  <rect id="Rectangle_3097" data-name="Rectangle 3097" width="3" height="6" rx="1.5" transform="translate(17 11)" opacity="0.3" fill="url(#linear-gradient)"/>
+</svg>

@@ -1,0 +1,296 @@
+html .header {
+    background: #17283C;
+    border-bottom: none;
+    border-top: 3px solid #17283C;
+    z-index: 1000;
+}
+
+html .header .logo {
+    padding: 0px 25px;
+    margin: 0;
+}
+
+html .header .logo img {
+    width: auto;
+    height: 42px;
+    position: relative;
+    display: inline-block;
+    margin-top: 6px;
+}
+
+html .header .logo h2 {
+    margin: 16px 0;
+    padding: 0;
+    font-size: 20px;
+    letter-spacing: 6px;
+    color: #FFFFFF;
+}
+
+/* Page title */
+html .page-header {
+    background: #111E2C;
+    border-left: none;
+    box-shadow: 0px 4px 8px 0px rgba(0, 0, 0, 0.08);
+    -webkit-box-shadow: 0px 4px 8px 0px rgba(0, 0, 0, 0.08);
+    -moz-box-shadow: 0px 4px 8px 0px rgba(0, 0, 0, 0.08);
+}
+
+html .page-header h2 {
+    border-bottom: 0;
+    box-shadow: none;
+    font-family: "Montserrat Medium";
+    font-size: 16px;
+    letter-spacing: .8px;
+    color: var(--white);
+}
+
+html .page-header .breadcrumbs {
+    margin-right: 30px;
+}
+
+html .page-header .breadcrumbs > li {
+    position: relative;
+}
+
+html .page-header .breadcrumbs > li:after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background: var(--primary);
+    border-radius: 8px;
+    margin-top: 2px;
+    margin-right: 20px;
+    margin-left: 20px;
+}
+
+html .page-header .breadcrumbs a,
+html .page-header .breadcrumbs span {
+    font-family : 'Montserrat Regular';
+    font-weight: normal;
+    font-size: 12px;
+    color: var(--white);
+}
+
+html .page-header .breadcrumbs a:hover {
+    color: var(--secondary);
+}
+
+html .page-header .breadcrumbs span {
+    color: rgba(255, 255, 255, 0.26);
+}
+
+html .page-header .breadcrumbs a span {
+    color: #CCCCCC;
+}
+
+html .page-header .breadcrumbs ol {
+    transform: scale(0,0);
+    opacity: 0;
+    position: absolute;
+    left: -90px;
+    margin: -6px 0 0 0;
+    padding: 10px 0 10px 0;
+    width: 194px;
+    background-color: #17283C;
+    border-radius: 10px;
+    -webkit-box-shadow: 0px 3px 16px 0px rgba(0, 0, 0, 0.08);
+    -moz-box-shadow: 0px 3px 16px 0px rgba(0, 0, 0, 0.08);
+    box-shadow: 0px 3px 16px 0px rgba(0, 0, 0, 0.08);
+	-webkit-transition: all 0.2s;
+	-moz-transition: all 0.2s;
+	-o-transition: all 0.2s;
+	transition: all 0.2s;
+}
+
+html .page-header .breadcrumbs .tbr_breadcrumbs_parent:hover ol {
+    transform: scale(1,1);
+    opacity: 1;
+	-webkit-transition: all 0.2s;
+	-moz-transition: all 0.2s;
+	-o-transition: all 0.2s;
+	transition: all 0.2s;
+}
+
+html .page-header .breadcrumbs ol::before {
+    content: '';
+    position: absolute;
+    top: -16px;
+    left: calc(50% - 12px);
+    width: 24px;
+    height: 24px;
+    background-image: url(../svg/etc/Polygon.svg);
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+html .page-header .breadcrumbs ol li {
+    display: block;
+}
+
+html .page-header .breadcrumbs ol li::after {
+    display: none;
+}
+
+html .page-header .breadcrumbs ol li a {
+    display: block;
+    background-color: #17283C !important;
+    padding: 5px 16px;
+    text-align: center;
+}
+
+/* Userbox */
+html .userbox .name {
+    color: #EEEEEE;
+    width: 138px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: 0px;
+    margin-bottom: 4px;
+}
+
+html .userbox {
+    margin-top: 0;
+    margin-right: 30px;
+    height: 57px;
+    background: transparent;
+    width: 180px;
+}
+
+html .userbox > a {
+    display: block;
+}
+
+.userbox > a .tbr_arrow {
+    color: #FF008D;
+}
+
+html .userbox .profile-info {
+    padding: 11px 0 12px 2px;
+    margin: 0;
+    display: block;
+    width: 100%;
+}
+
+html .userbox.show .dropdown-menu {
+    border: none;
+    border-radius: 12px;
+    padding: 12px 0;
+    margin-top: 73px;
+    width: 180px;
+    left: 0 !important;
+    background-color: #17283C;
+    -webkit-box-shadow: 0px 3px 16px 0px rgba(0, 0, 0, 0.08);
+    -moz-box-shadow: 0px 3px 16px 0px rgba(0, 0, 0, 0.08);
+    box-shadow: 0px 3px 16px 0px rgba(0, 0, 0, 0.08);
+}
+
+@-moz-document url-prefix() { 
+    html .userbox.show .dropdown-menu {
+        background-color: #17283C;
+    }
+}
+
+html .userbox.show .dropdown-menu ul {
+    padding: 0 12px;
+}
+
+html .userbox .tbr_arrow {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    right: 0;
+    top: calc(50% - 12px);
+    font-size: 14px;
+}
+
+html .userbox.show .tbr_arrow {
+    transform: rotate(180deg);
+}
+
+html .userbox.show .dropdown-menu a {
+	font-family: 'Montserrat Regular', sans-serif;
+    color: var(--white);
+    letter-spacing: 1px;
+    background: transparent;
+    padding: 10px 16px;
+    border-radius: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    border-radius: 6px;
+}
+
+html .userbox.show .dropdown-menu a svg {
+    margin-right: 12px;
+    width: 24px;
+    min-width: 24px;
+    max-width: 24px;
+}
+
+html .userbox.show .dropdown-menu li {
+    margin-bottom: 0;
+    position: relative;
+}
+
+html .userbox .dropdown-menu li a::before {
+    content: '';
+    position: absolute;
+    width: 5px;
+    height: 100%;
+    background-color: transparent;
+    top: 0;
+    left: 0;
+}
+
+html .userbox.show .dropdown-menu a:hover {
+    background-color: rgba(17, 30, 44, 0.6);
+}
+
+html .userbox.show .dropdown-menu a i {
+    display: inline-block;
+    margin: 0 15px 0 0;
+}
+
+@media only screen and (max-width: 767px) {
+    html .header .logo-container {
+        z-index: 1003;
+    }
+
+    html .userbox:after {
+        display: none;
+    }
+
+    html .userbox .name,
+    html .userbox .role {
+        max-width: initial;
+    }
+
+    html .userbox > a > i.icon {
+        top: calc(50% - 7px);
+    }
+
+    html .userbox.show .dropdown-menu {
+        margin-top: 76px;
+    }
+}
+
+/* Header z index */
+html .userbox.show .dropdown-menu { z-index: 10016; }
+
+/* Transition */
+html .userbox .tbr_arrow,
+html .userbox.show .dropdown-menu a,
+html .userbox.show .dropdown-menu a:hover,
+html .userbox.show .tbr_arrow,
+html .page-header .breadcrumbs a,
+html .page-header .breadcrumbs a:hover {
+	-webkit-transition: all 0.5s;
+	-moz-transition: all 0.5s;
+	-o-transition: all 0.5s;
+	transition: all 0.5s;
+}

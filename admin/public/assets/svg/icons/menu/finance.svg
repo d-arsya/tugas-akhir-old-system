@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24.195" height="24" viewBox="0 0 24.195 24">
+  <defs>
+    <linearGradient id="linear-gradient" x1="0.5" x2="0.5" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#c694f9"/>
+      <stop offset="1" stop-color="#ab64f4"/>
+    </linearGradient>
+  </defs>
+  <g id="Group_6824" data-name="Group 6824" transform="translate(0.195)">
+    <rect id="Rectangle_2785" data-name="Rectangle 2785" width="24" height="24" fill="none"/>
+    <path id="Path_957" data-name="Path 957" d="M2,6H21a1,1,0,0,1,1,1V17a1,1,0,0,1-1,1H2a1,1,0,0,1-1-1V7A1,1,0,0,1,2,6Zm9.5,10a4,4,0,1,0-4-4A4,4,0,0,0,11.5,16Z" transform="matrix(0.966, 0.259, -0.259, 0.966, 3.498, -2.568)" fill-rule="evenodd" opacity="0.3" fill="url(#linear-gradient)"/>
+    <path id="Path_958" data-name="Path 958" d="M2,6H21a1,1,0,0,1,1,1V17a1,1,0,0,1-1,1H2a1,1,0,0,1-1-1V7A1,1,0,0,1,2,6Zm9.5,10a4,4,0,1,0-4-4A4,4,0,0,0,11.5,16Zm0-2a2,2,0,1,0-2-2A2,2,0,0,0,11.5,14Z" fill-rule="evenodd" fill="url(#linear-gradient)"/>
+  </g>
+</svg>

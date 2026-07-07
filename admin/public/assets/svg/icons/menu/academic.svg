@@ -1,0 +1,11 @@
+<svg id="Group_6809" data-name="Group 6809" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24" height="24" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="linear-gradient" x1="0.5" x2="0.5" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#6aa5e3"/>
+      <stop offset="1" stop-color="#6866e9"/>
+    </linearGradient>
+  </defs>
+  <rect id="Rectangle_2972" data-name="Rectangle 2972" width="24" height="24" fill="none"/>
+  <path id="Path_993" data-name="Path 993" d="M13,18.945V20h1a2,2,0,0,1,2,2H8a2,2,0,0,1,2-2h1V18.945a8.972,8.972,0,0,1-5.206-2.427L4.739,17.674a1,1,0,1,1-1.477-1.348l1.788-1.959a1,1,0,0,1,1.515.044A7,7,0,1,0,16.121,4.341,1,1,0,1,1,17.3,2.726,9,9,0,0,1,13,18.945Z" fill="url(#linear-gradient)"/>
+  <circle id="Ellipse_369" data-name="Ellipse 369" cx="6" cy="6" r="6" transform="translate(6 4)" opacity="0.3" fill="url(#linear-gradient)"/>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60">
+  <g id="Group_7785" data-name="Group 7785" transform="translate(-304 -164)">
+    <circle id="Ellipse_526" data-name="Ellipse 526" cx="30" cy="30" r="30" transform="translate(304 164)" fill="#ffa800"/>
+    <g id="Group_7782" data-name="Group 7782" transform="translate(318 178)">
+      <rect id="Rectangle_3477" data-name="Rectangle 3477" width="32" height="32" fill="none"/>
+      <g id="Group_7783" data-name="Group 7783" transform="translate(0.535 -0.299)">
+        <path id="Path_1071" data-name="Path 1071" d="M11.285,7.5H11.4a.672.672,0,0,1,.669.605l.612,6.118,4.368,2.5a.673.673,0,0,1,.339.584v.282a.513.513,0,0,1-.649.5l-6.211-1.694a.672.672,0,0,1-.494-.7l.582-7.566A.672.672,0,0,1,11.285,7.5Z" transform="translate(3.458 2.586)" fill="#fff" fill-rule="evenodd"/>
+        <path id="Path_1072" data-name="Path 1072" d="M9.593,3.385a14.1,14.1,0,1,1-8.07,9.176l2.59.726A11.416,11.416,0,1,0,11.42,5.563l1.6,1.908a.672.672,0,0,1-.477,1.1L6,8.946a.672.672,0,0,1-.692-.827L6.825,1.756A.672.672,0,0,1,7.994,1.48Z" transform="translate(0.345 0.427)" fill="#fff" fill-rule="evenodd" opacity="0.3"/>
+      </g>
+    </g>
+  </g>
+</svg>

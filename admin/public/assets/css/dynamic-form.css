@@ -1,0 +1,97 @@
+.tbr_disease_group {
+	display: flex;
+	flex-wrap: wrap;
+}
+
+.tbr_disease_group .btn {
+	flex: 40px;
+	width: 40px;
+	height: 40px;
+	min-width: 40px;
+	max-width: 40px;
+}
+
+.tbr_disease_group .form-group {
+	flex: calc(50% - 20px);
+	width: calc(50% - 20px);
+	min-width: calc(50% - 20px);
+	max-width: calc(50% - 20px);
+	padding-right: 20px;
+}
+
+.tbr_disease_group .btn:hover svg path,
+.tbr_disease_group .btn:focus svg path,
+.tbr_disease_group .btn:active svg path  {
+	fill: #FFFFFF;
+}
+
+.tbr_btn.tbr_disabled {
+	opacity: .4;
+	cursor: default !important;
+	box-shadow: none !important;
+}
+
+@media only screen and (max-width: 480px) {
+	.tbr_disease_group .form-group:nth-child(1) {
+		flex: calc(100% - 40px);
+		width: calc(100% - 40px);
+		min-width: calc(100% - 40px);
+		max-width: calc(100% - 40px);
+	}
+
+	.tbr_disease_group .form-group:nth-child(2) {
+		flex: calc(100% - 40px);
+		width: calc(100% - 40px);
+		min-width: calc(100% - 40px);
+		max-width: calc(100% - 40px);
+	}
+}
+
+.tbr_option_group {
+	display: flex;
+	flex-wrap: wrap;
+}
+
+.tbr_option_group .btn {
+	flex: 40px;
+	width: 40px;
+	height: 40px;
+	min-width: 40px;
+	max-width: 40px;
+}
+
+.tbr_option_group .form-group {
+	flex: calc(90% - 20px);
+	width: calc(90% - 20px);
+	min-width: calc(90% - 20px);
+	max-width: calc(90% - 20px);
+	padding-right: 20px;
+}
+
+.tbr_option_group .btn:hover svg path,
+.tbr_option_group .btn:focus svg path,
+.tbr_option_group .btn:active svg path  {
+	fill: #FFFFFF;
+}
+
+.tbr_btn.tbr_disabled {
+	opacity: .4;
+	cursor: default !important;
+	box-shadow: none !important;
+}
+
+@media only screen and (max-width: 480px) {
+	.tbr_option_group .form-group:nth-child(1) {
+		flex: calc(100% - 40px);
+		width: calc(100% - 40px);
+		min-width: calc(100% - 40px);
+		max-width: calc(100% - 40px);
+	}
+
+	.tbr_option_group .form-group:nth-child(2) {
+		flex: calc(100% - 40px);
+		width: calc(100% - 40px);
+		min-width: calc(100% - 40px);
+		max-width: calc(100% - 40px);
+	}
+}
