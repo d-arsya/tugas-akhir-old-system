@@ -1,65 +1,56 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400"></a></p>
+# Pondok Roja — Portal Santri (`santri.pondokroja.com`)
 
-<p align="center">
-<a href="https://travis-ci.org/laravel/framework"><img src="https://travis-ci.org/laravel/framework.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Portal mandiri (self-service) bagi santri aktif Pondok Roja untuk melihat tagihan pendidikan/SPP, memantau riwayat pembayaran, mengelola mutasi saldo E-Wallet, serta melakukan pembayaran belanja digital ke merchant pondok melalui pemindaian QR Code.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 🏛️ Peran dalam Ekosistem Shared-Database
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Aplikasi `santri.pondokroja.com` berjalan sebagai konsumen utama data santri yang dikelola pada MySQL bersama (`roja` prefix `tbr_`).
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **Hak Akses Data**:
+  - **Read & Write**: Mengelola profil dan kata sandi akun santri (`students`, `student_password_resets`), membuat permintaan transaksi E-Wallet (`ewallet_transactions`), dan mengonfirmasi pembayaran dengan PIN.
+  - **Read-Only**: Membaca tagihan SPP (`student_invoices`, `student_invoice_transactions`), riwayat bayar (`student_transactions`), serta data kelas (`student_grades`).
+- **Shared Storage Mount**: Folder penyimpanan Admin Panel di-mount ke path yang didefinisikan pada `ADMIN_UPLOAD_PATH` (`/var/www/roja-apps/admin.local/storage/app/public`) agar santri dapat mengunduh atau melihat berkas resmi yang diterbitkan oleh pesantren.
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## 🚀 Fitur & Alur Kerja Utama
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 1500 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+1. **Informasi Tagihan & Riwayat Pembayaran SPP (`StudentInvoice`, `HistoryPaymentController`)**
+   - Menampilkan daftar tagihan rutin/insidentil santri beserta status pelunasan dan riwayat pembayaran resmi.
+2. **Dompet Digital / E-Wallet (`EwalletController`, `EwalletTransactionHistoryController`)**
+   - Pemantauan saldo real-time akun santri (`tbr_ewallets`).
+   - Riwayat lengkap mutasi masuk (top-up) dan mutasi keluar (belanja/transfer).
+3. **Pembayaran Digital via QR Code Merchant (`EwalletController`)**
+   - Santri memulai transaksi belanja dengan memindai atau membuat sesi pemindaian QR Code yang akan dibaca oleh perangkat Merchant.
+   - Otorisasi transaksi diamankan menggunakan PIN khusus E-Wallet santri.
 
-## Laravel Sponsors
+---
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+## 🛠️ Stack Teknologi & Dependensi
 
-### Premium Partners
+- **Framework**: Laravel 8.x (PHP 8.2 compatible)
+- **Runtime & Web Server**: FrankenPHP (`dunglas/frankenphp:php8.2`) di dalam Docker Container `roja-santri`
+- **Database**: MySQL (Database: `roja`, Prefix: `tbr_`)
+- **Key Packages**:
+  - `laravel/sanctum` (^2.11) — API Token & Authenticated Session
+  - `yajra/laravel-datatables-oracle` (~9.0) — Server-side DataTables
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[CMS Max](https://www.cmsmax.com/)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
+---
 
-## Contributing
+## 💻 Pengembangan Lokal (Local Development)
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### Domain & Port
+- **URL Lokal**: `https://santri.local` (di-proxy oleh Caddy Host ke port `8004`)
+- **Container Name**: `roja-santri`
 
-## Code of Conduct
+### Perintah Penting (melalui Docker CLI)
+```bash
+# Clear cache & config
+docker exec -it roja-santri php artisan optimize:clear
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+# Menjalankan queue worker
+docker exec -it roja-santri php artisan queue:work
+```
 
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
