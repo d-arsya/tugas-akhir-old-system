@@ -37,8 +37,8 @@ return [
 
         'public' => [
             'driver' => 'local',
-            'root' => env('ADMIN_STORAGE_PATH', '/home/ahmad/Documents/Roja/admin/storage/app/public'),
-            'url' => env('ADMIN_URL').'/storage',
+            'root' => storage_path('app/public'),
+            'url' => env('APP_URL').'/storage',
             'visibility' => 'public',
         ],
 
