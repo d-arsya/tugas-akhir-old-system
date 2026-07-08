@@ -24,6 +24,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+        if (str_starts_with(config('app.url'), 'https://') || request()->header('X-Forwarded-Proto') === 'https') {
+            \Illuminate\Support\Facades\URL::forceScheme('https');
+        }
         config([
             'mail.mailers.smtp.host' => $this->getSettingData()->smtp_host ?? env('MAIL_HOST', 'smtp.mailgun.org'),
             'mail.mailers.smtp.encryption' => $this->getSettingData()->type_of_encryption ?? env('MAIL_ENCRYPTION', 'tls'),
