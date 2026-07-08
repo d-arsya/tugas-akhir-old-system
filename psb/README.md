@@ -1,62 +1,63 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400"></a></p>
+# Pondok Roja — Portal Penerimaan Santri Baru (`psb.pondokroja.com`)
 
-<p align="center">
-<a href="https://travis-ci.org/laravel/framework"><img src="https://travis-ci.org/laravel/framework.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Portal publik self-service untuk Penerimaan Santri Baru (PSB) di lingkungan Pondok Roja. Aplikasi ini memfasilitasi calon santri dan orang tua/wali untuk melakukan registrasi secara bertahap (multi-step registration), mengunggah dokumen persyaratan, dan memantau status kelulusan/penerimaan.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 🏛️ Peran dalam Ekosistem Shared-Database
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Aplikasi `psb.pondokroja.com` terintegrasi langsung dengan database tunggal `roja` (prefix `tbr_`) dan berbagi penyimpanan berkas dengan Admin Panel.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **Model & Akses Tabel Kritis**:
+  - Model `Member` di aplikasi ini dikonfigurasikan untuk mengakses tabel **`registrants`** (`$table = 'registrants'`).
+  - Calon santri baru mendaftar dan dicatat di tabel `registrants`. Data ini kemudian direview dan diproses langsung oleh panitia PSB di aplikasi **Admin Panel (`admin.pondokroja.com`)**.
+- **Shared Storage Mount**:
+  - Semua lampiran berkas pendaftaran (foto, akta kelahiran, KK, ijazah) disimpan di bawah path yang diatur pada variabel `ADMIN_STORAGE_PATH` (`/var/www/roja-apps/admin.local/storage/app/public`), sehingga file yang diunggah pendaftar otomatis dapat dibaca dan diverifikasi oleh admin tanpa duplikasi file.
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## 🚀 Fitur & Alur Pendaftaran Utama
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 1500 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+1. **Registrasi & Verifikasi Email (`RegisterController`, `MustVerifyEmail`)**
+   - Pembuatan akun pendaftar baru (`Member`) dengan verifikasi email otomatis untuk kepastian kepemilikan alamat email.
+2. **Pendaftaran Multi-Step (Bertahap)**
+   - Formulir pendaftaran dibagi menjadi beberapa tahap terstruktur:
+     - `PersonalController` — Identitas pribadi & riwayat penyakit (`DiseaseHistory`)
+     - `FamilyController` — Identitas orang tua (Ayah & Ibu)
+     - `GuardianController` — Identitas wali santri
+     - `IdentityController` — Data domisili & asal sekolah
+     - `AttachmentController` — Unggah dokumen persyaratan
+   - Data sementara disimpan di session sebelum finalisasi submit.
+3. **Alur Perbaikan Data Invalid (`Invalid/`)**
+   - Jika dokumen atau data dikembalikan oleh Admin karena tidak valid/kurang jelas, pendaftar diarahkan ke menu perbaikan data (`/invalid/data/*`) untuk mengajukan revisi.
+4. **Cetak Bukti Pendaftaran (`PrintController`)**
+   - Calon santri dapat mengunduh dan mencetak kartu/bukti pendaftaran resmi jika status registrasi dinyatakan lengkap/diterima.
 
-## Laravel Sponsors
+---
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+## 🛠️ Stack Teknologi & Dependensi
 
-### Premium Partners
+- **Framework**: Laravel 8.x (PHP 8.2 compatible)
+- **Runtime & Web Server**: FrankenPHP (`dunglas/frankenphp:php8.2`) di dalam Docker Container `roja-psb`
+- **Database**: MySQL (Database: `roja`, Prefix: `tbr_`)
+- **Key Packages**:
+  - `laravel/ui` (^3.3) — UI Scaffolding & Auth
+  - `fideloper/proxy` (^4.4) — Trusted Proxy untuk header reverse proxy Caddy
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
+---
 
-## Contributing
+## 💻 Pengembangan Lokal (Local Development)
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### Domain & Port
+- **URL Lokal**: `https://psb.local` (di-proxy oleh Caddy Host ke port `8003`)
+- **Container Name**: `roja-psb`
 
-## Code of Conduct
+### Perintah Penting (melalui Docker CLI)
+```bash
+# Clear cache & config
+docker exec -it roja-psb php artisan optimize:clear
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+# Menjalankan queue worker (untuk pengiriman email verifikasi)
+docker exec -it roja-psb php artisan queue:work
+```
 
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
