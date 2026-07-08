@@ -22,6 +22,8 @@ RUN install-php-extensions \
 
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
+COPY . /app
+
 RUN composer install --no-interaction --optimize-autoloader --no-dev
 RUN php artisan storage:link || true
 
