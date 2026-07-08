@@ -1,12 +1,3 @@
-# Stage 1: Build assets
-FROM node:18-alpine AS asset-builder
-WORKDIR /app
-COPY package*.json ./
-RUN npm ci
-COPY . .
-RUN if [ -f webpack.mix.js ]; then npm run prod; else npm run build; fi
-
-# Stage 2: Final image
 FROM dunglas/frankenphp:php8.2
 
 ENV SERVER_NAME=":80"
@@ -35,9 +26,6 @@ COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
 # Copy application files
 COPY --chown=www-data:www-data . /app
-
-# Copy compiled assets from asset-builder stage
-COPY --from=asset-builder --chown=www-data:www-data /app/public /app/public
 
 # Copy custom configurations
 COPY supervisord.conf /etc/supervisor/conf.d/supervisord.conf

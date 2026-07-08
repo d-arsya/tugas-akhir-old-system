@@ -1,4 +1,4 @@
-name: Build and Push Docker Image
+name: Deploy Laravel Apps
 
 on:
   push:
@@ -6,7 +6,7 @@ on:
       - main
 
 jobs:
-  docker-build-push:
+  docker-build:
     runs-on: ubuntu-latest
 
     steps:
@@ -26,6 +26,5 @@ jobs:
         uses: docker/build-push-action@v4
         with:
           context: .
-          file: ./Dockerfile
           push: true
-          tags: ${{ github.repository_owner }}/admin:latest
+          tags: ${{github.repository_owner}}/${{ github.event.repository.name }}:latest
