@@ -44,7 +44,7 @@ return [
 
         'admin' => [
             'driver' => 'local',
-            'root' => env('ADMIN_UPLOAD_PATH', storage_path('app/public')),
+            'root' => storage_path('app/admin'),
             'url' => env('ADMIN_URL').'/storage',
             'visibility' => 'public',
         ],
