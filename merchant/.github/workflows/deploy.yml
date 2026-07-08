@@ -6,12 +6,44 @@ on:
       - main
 
 jobs:
-  docker-build-push:
+  build-assets:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v3
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
+          cache: 'npm'
+
+      - name: Install NPM dependencies
+        run: npm ci
+
+      - name: Build assets (Vite)
+        run: npm run build
+
+      - name: Upload built assets artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: merchant-public-assets
+          path: public/
+
+  docker-build-push:
+    needs: build-assets
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Download built assets artifact
+        uses: actions/download-artifact@v3
+        with:
+          name: merchant-public-assets
+          path: public/
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v2
