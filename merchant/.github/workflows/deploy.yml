@@ -60,3 +60,14 @@ jobs:
           context: .
           push: true
           tags: ${{github.repository_owner}}/${{ github.event.repository.name }}:latest
+
+      - name: Deploy to Server via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USERNAME }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: ${{ secrets.SSH_PORT || 22 }}
+          script: |
+            cd /media/roja-apps
+            docker compose up ${{ github.event.repository.name }} -d
