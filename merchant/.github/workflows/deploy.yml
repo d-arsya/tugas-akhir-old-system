@@ -1,4 +1,4 @@
-name: Build and Push Docker Image
+name: Deploy Laravel Apps
 
 on:
   push:
@@ -6,7 +6,7 @@ on:
       - main
 
 jobs:
-  build-assets:
+  build-vite:
     runs-on: ubuntu-latest
 
     steps:
@@ -16,34 +16,34 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v3
         with:
-          node-version: 18
+          node-version: 22
           cache: 'npm'
 
       - name: Install NPM dependencies
         run: npm ci
 
-      - name: Build assets (Vite)
+      - name: Build assets with Vite
         run: npm run build
 
-      - name: Upload built assets artifact
-        uses: actions/upload-artifact@v3
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
         with:
-          name: merchant-public-assets
-          path: public/
+          name: vite-build
+          path: public/build
 
-  docker-build-push:
-    needs: build-assets
+  docker-build:
     runs-on: ubuntu-latest
+    needs: build-vite
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v3
 
-      - name: Download built assets artifact
-        uses: actions/download-artifact@v3
+      - name: Download Vite build artifacts
+        uses: actions/download-artifact@v4
         with:
-          name: merchant-public-assets
-          path: public/
+          name: vite-build
+          path: public/build
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v2
@@ -58,6 +58,5 @@ jobs:
         uses: docker/build-push-action@v4
         with:
           context: .
-          file: ./Dockerfile
           push: true
-          tags: ${{ github.repository_owner }}/merchant:latest
+          tags: ${{github.repository_owner}}/${{ github.event.repository.name }}:latest
