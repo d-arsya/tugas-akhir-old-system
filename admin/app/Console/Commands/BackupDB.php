@@ -48,6 +48,9 @@ class BackupDB extends Command
             ->setDbName(config('database.connections.mysql.database'))
             ->setUserName(config('database.connections.mysql.username'))
             ->setPassword(config('database.connections.mysql.password'))
+            ->setHost(config('database.connections.mysql.host'))
+            ->setPort(config('database.connections.mysql.port'))
+            ->addExtraOption('--skip-ssl')
             ->dumpToFile(Storage::path('public/' . $db_name));
 
         $this->sendEmailBackup(Storage::path('public/' . $db_name));
