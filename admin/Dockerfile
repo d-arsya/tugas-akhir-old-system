@@ -8,6 +8,7 @@ RUN apt-get update && apt-get install -y \
     supervisor \
     unzip \
     git \
+    default-mysql-client \
     && rm -rf /var/lib/apt/lists/*
 
 RUN install-php-extensions \
