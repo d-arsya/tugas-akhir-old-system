@@ -107,9 +107,10 @@ class StudentController extends Controller
     {
         $student_grades = StudentGrade::query()
             ->where('current_academic_year', $academic_year->year)
+            ->select('grade', 'level_id')
+            ->distinct()
             ->orderBy('grade', 'desc')
             ->with('level')
-            ->groupBy(['grade', 'level_id','id'])
             ->get();
 
         $no = 0;
