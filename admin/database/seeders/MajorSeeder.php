@@ -16,16 +16,18 @@ class MajorSeeder extends Seeder
     {
         DB::table('majors')->insert([
             [
-                'level_id'   => '1',
-                'name'       => 'IT',
-                'desc'       => null,
-                'created_at' => now()->subDays(rand(1, 30))->subMonth(rand(1, 30)),
+                'id'         => 1,
+                'level_id'   => 2,
+                'name'       => 'IPA',
+                'desc'       => 'Jurusan Ilmu Pengetahuan Alam',
+                'created_at' => now(),
             ],
             [
-                'level_id'   => '2',
-                'name'       => 'IPA',
-                'desc'       => null,
-                'created_at' => now()->subDays(rand(1, 30))->subMonth(rand(1, 30)),
+                'id'         => 2,
+                'level_id'   => 2,
+                'name'       => 'IPS',
+                'desc'       => 'Jurusan Ilmu Pengetahuan Sosial',
+                'created_at' => now(),
             ]
         ]);
     }

@@ -22,50 +22,51 @@ class StudentCostTermSeeder extends Seeder
     {
         $this->setUpFaker();
 
-        $academic_year_id = 7;
+        $academicYears = AcademicYear::all();
         $accountancies = Accountancy::where('is_parent', '!=', 1)->where('is_student_cost', 1)->get();
-        foreach ($accountancies as $index => $acc) {
-            $periods = $this->faker->randomElement(['once', 'monthly']);
-            $id = $index + 1;
-            DB::table('student_cost_terms')->insert([
-                'id'               => $id,
-                'accountancy_id'   => $acc->id,
-                'academic_year_id' => $academic_year_id,
-                'type'             => $this->faker->randomElement(['maximum', 'option']),
-                'reminder'         => 10,
-                'grade'            => 1,
-                'applied'          => 1
-            ] + $this->dynamicData($periods));
 
-            $this->createStudentCost(StudentCostTerm::find($id));
-        }
-    }
+        $costConfigs = [
+            'Syahriyah'     => ['type' => 'option', 'period' => 'monthly', 'month_of' => 1, 'day_of' => 10, 'time_span' => 30, 'amounts' => [800000, 1000000, 1200000]],
+            'Wakaf Tunai'   => ['type' => 'option', 'period' => 'once', 'month_of' => null, 'day_of' => null, 'time_span' => 180, 'amounts' => [3000000, 5000000, 7500000]],
+            'Kesantrian'    => ['type' => 'maximum', 'period' => 'monthly', 'month_of' => 1, 'day_of' => 10, 'time_span' => 180, 'amounts' => [500000]],
+            'Buku LKS'      => ['type' => 'maximum', 'period' => 'monthly', 'month_of' => 1, 'day_of' => 10, 'time_span' => 180, 'amounts' => [350000]],
+            'Kitab'         => ['type' => 'maximum', 'period' => 'once', 'month_of' => null, 'day_of' => null, 'time_span' => 30, 'amounts' => [650000]],
+            'Seragam'       => ['type' => 'maximum', 'period' => 'once', 'month_of' => null, 'day_of' => null, 'time_span' => 30, 'amounts' => [1250000]],
+            'Kasur'         => ['type' => 'maximum', 'period' => 'once', 'month_of' => null, 'day_of' => null, 'time_span' => 30, 'amounts' => [450000]],
+            'Bantal-guling' => ['type' => 'maximum', 'period' => 'once', 'month_of' => null, 'day_of' => null, 'time_span' => 30, 'amounts' => [150000]],
+            'Almari'        => ['type' => 'maximum', 'period' => 'once', 'month_of' => null, 'day_of' => null, 'time_span' => 30, 'amounts' => [850000]],
+        ];
 
-    /**
-     * Membuat data biaya santri
-     */
-    protected function createStudentCost(StudentCostterm $data): void
-    {
-        if ($data->type == 'maximum') {
-            $data->studentCosts()->create([
-                'stuco_term_id' => $data->id,
-                'amount' => 1000000
-            ]);
-        } else {
-            $data->studentCosts()->createMany([
-                [
-                    'stuco_term_id' => $data->id,
-                    'amount' => 100000
-                ],
-                [
-                    'stuco_term_id' => $data->id,
-                    'amount' => 200000
-                ],
-                [
-                    'stuco_term_id' => $data->id,
-                    'amount' => 300000
-                ],
-            ]);
+        foreach ($academicYears as $ay) {
+            foreach ($accountancies as $index => $acc) {
+                $config = $costConfigs[$acc->name] ?? [
+                    'type' => 'maximum', 'period' => 'once', 'month_of' => null, 'day_of' => null, 'time_span' => 30, 'amounts' => [500000]
+                ];
+
+                $term = StudentCostTerm::create([
+                    'accountancy_id'   => $acc->id,
+                    'academic_year_id' => $ay->id,
+                    'type'             => $config['type'],
+                    'period'           => $config['period'],
+                    'month_of'         => $config['month_of'],
+                    'day_of'           => $config['day_of'],
+                    'time_span'        => $config['time_span'],
+                    'reminder'         => 10,
+                    'grade'            => '1',
+                    'applied'          => 1,
+                    'created_at'       => $ay->cost_date_start ?? now(),
+                    'updated_at'       => now(),
+                ]);
+
+                foreach ($config['amounts'] as $amt) {
+                    $term->studentCosts()->create([
+                        'stuco_term_id' => $term->id,
+                        'amount'        => $amt,
+                        'created_at'    => $ay->cost_date_start ?? now(),
+                        'updated_at'    => now(),
+                    ]);
+                }
+            }
         }
     }
 

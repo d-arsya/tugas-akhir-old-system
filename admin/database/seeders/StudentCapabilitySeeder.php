@@ -21,14 +21,14 @@ class StudentCapabilitySeeder extends Seeder
     {
         $this->setUpFaker();
 
-        $students = Student::latest()->take(5)->get();
+        $students = Student::all();
 
         foreach ($students as $index => $student) {
             $student_capability = StudentCapability::create([
-                'student_id' => $student->id,
-                'approve_date' => now()->subDays(rand(1, 10))->subMonth(rand(1, 30)),
-                'status' => 'approve',
-                'note' => 'lorem ipsum',
+                'student_id'   => $student->id,
+                'approve_date' => now()->subDays(rand(5, 20)),
+                'status'       => 'approve',
+                'note'         => 'Kesanggupan biaya disetujui oleh orang tua / wali santri',
             ]);
 
             $this->createStudentCostCapability($student_capability);
@@ -40,17 +40,15 @@ class StudentCapabilitySeeder extends Seeder
      */
     protected function createStudentCostCapability(StudentCapability $student_capability): void
     {
+        $academic_year_id = $student_capability->student->academic_year_id;
         $accountancies = Accountancy::where('is_parent', '!=', 1)->where('is_student_cost', 1)->get();
-        $academic_year = $student_capability->students->academicYear;
 
         foreach ($accountancies as $key => $accountancy) {
-            $student_cost_term = $accountancy->academicYears()->firstWhere([
-                'academic_year_id' => $academic_year->id
-            ])->pivot;
+            $student_cost_term = $accountancy->studentCostTerms()->where('academic_year_id', $academic_year_id)->first();
+            if (!$student_cost_term) continue;
 
-            $student_costs = StudentCost::where([
-                'stuco_term_id' => $student_cost_term->id
-            ])->pluck('amount')->toArray();
+            $student_costs = StudentCost::where('stuco_term_id', $student_cost_term->id)->pluck('amount')->toArray();
+            if (empty($student_costs)) continue;
 
             $data = [];
             $data[$student_capability->id] = ['amount' => $this->faker->randomElement($student_costs)];

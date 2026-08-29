@@ -28,13 +28,13 @@ class UserFactory extends Factory
         return [
             'name' => $this->faker->name(),
             'email' => $this->faker->email(),
-            'password' => Hash::make('tebar!Dev9'),
+            'password' => Hash::make('password'),
             'remember_token' => Str::random(10),
             'gender' => $this->faker->randomElement(['male', 'female']),
             'is_blocked' => $blocked,
             'blocked_at' => $blocked ? now() : null,
             'role' => $this->faker->randomElement(['Admin', 'Bendahara', 'Kasir E-Wallet']),
-            'created_at' => now()->subDays(rand(1, 30))->subMonth(rand(1, 30)),
+            'created_at' => now()->subDays(rand(1, 30))->subMonth(rand(1, 11)),
         ];
     }
 

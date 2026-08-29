@@ -29,6 +29,12 @@ class EwalletFactory extends Factory
         return [
             'ewalletable_type' => 'App\Models\Student',
             'ewalletable_id'   => Student::first() ? Student::first()->id : Student::factory()->create()->id,
+            'student_name'     => $this->faker->name,
+            'student_grade_level' => 'SMA',
+            'student_grade_number' => '10',
+            'student_father_fullname' => $this->faker->name,
+            'ewalletable_name' => $this->faker->name,
+            'total_balance'    => 0,
             'pin'              => '123456',
             'is_active'        => 1,
             'created_at'       => now(),

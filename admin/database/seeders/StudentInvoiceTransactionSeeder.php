@@ -16,12 +16,21 @@ class StudentInvoiceTransactionSeeder extends Seeder
      */
     public function run()
     {
-        $invoices = StudentInvoice::all();
+        $transactions = StudentTransaction::all();
 
-        foreach ($invoices as $key => $invoice) {
+        foreach ($transactions as $transaction) {
+            $invoice = StudentInvoice::find($transaction->id);
+            if (!$invoice) {
+                continue;
+            }
+
             StudentInvoiceTransaction::create([
-                'student_transaction_id' => $invoice->id,
-                'student_invoice_id' => $invoice->id,
+                'student_transaction_id' => $transaction->id,
+                'student_invoice_id'     => $invoice->id,
+                'pay'                    => $invoice->amount,
+                'amount'                 => $invoice->amount,
+                'created_at'             => $transaction->created_at ?? now(),
+                'updated_at'             => now(),
             ]);
         }
     }

@@ -15,14 +15,15 @@ class SettingAnncSeeder extends Seeder
     public function run()
     {
         SettingAnncs::create([
-            // 'success_desc' => 'Selamat kamu DITERIMA sebagai santri di pondok kami.',
-            // 'failed_desc' => 'Maaf kamu TIDAK DITERIMA sebagai santri di pondok kami.',
-            // 'failed_indent_test_desc' => 'Kamu tidak lolos tes indent. Kamu masih punya kesempatan dengan mengikuti tes regular.',
-            // 'date_start' => now()->format('d M Y'),
-            // 'date_end' => now()->addDay()->format('d M Y'),
-            // 'information' => 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Nobis, libero? Repudiandae ad, dolores animi vitae explicabo facere sequi officiis? Incidunt explicabo tempora omnis odio voluptates minus obcaecati commodi, magni et?',
-            // 'additional_information' => 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Sequi voluptatem qui tenetur, ducimus reprehenderit totam sunt molestias, accusamus quas quam maxime labore exercitationem ex est iusto doloribus nam, consectetur eum.',
-            'created_at' => now()
+            'id'                      => 1,
+            'success_desc'            => '<p>Barakallahu fiikum,</p><p>Selamat kepada Calon Santriwati Kami nyatakan DITERIMA sebagai Santriwati TMQ Pondok Rooihatul Jannah Tahun Ajaran 2026/2027.</p>',
+            'failed_desc'             => '<p>Kepada Calon Santriwati, kami mengucapkan permohonan maaf belum dapat kami terima bergabung di TMQ Pondok Rooihatul Jannah.</p>',
+            'failed_indent_test_desc' => '<p>Mohon maaf Peserta Calon Santriwati Tes Indent Belum dapat kami terima dan masih mempunyai kesempatan mengikuti Tes Reguler.</p>',
+            'date_start'              => '01/07/2026',
+            'date_end'                => '31/07/2026',
+            'information'             => '<p>1. Membawa fotokopi Kartu Keluarga (KK)<br>2. Membawa fotokopi Akta Kelahiran<br>3. Membawa pas foto 3x4 (3 lembar)</p>',
+            'additional_information'  => '<p>Membawa berkas PIP/KIP jika mempunyai.</p>',
+            'created_at'              => now()
         ]);
     }
 }

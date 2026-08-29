@@ -21,7 +21,7 @@ class LevelAcademicSeeder extends Seeder
         foreach ($levels as $key => $level) {
             $data = [];
             foreach ($academic_years as $key => $ay) {
-                $data[$ay->id] = ['quota' => 10];
+                $data[$ay->id] = ['quota' => 50];
             }
 
             $level->academicYears()->attach($data);

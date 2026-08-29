@@ -21,22 +21,35 @@ class StudentTransactionSeeder extends Seeder
     {
         $this->setUpFaker();
 
-        $invoices = StudentInvoice::all();
-        static $increment = 1;
+        $paidInvoices = StudentInvoice::where('status', 'paid')->get();
+        $increment = 1;
 
-        foreach ($invoices as $index => $invoice) {
-            $student = Student::find($invoice->student_id);
-            $student_grade = $student->studentGrades()->firstWhere('grade_status', 'active');
+        foreach ($paidInvoices as $invoice) {
+            $studentGradeId = $invoice->student_grade_id;
+            if (!$studentGradeId) {
+                $student = Student::find($invoice->student_id);
+                $studentGradeId = $student ? $student->studentGrades()->firstWhere('grade_status', 'active')?->id : null;
+            }
+
+            if (!$studentGradeId) {
+                continue;
+            }
+
+            $payDate = $invoice->created_at ? $invoice->created_at->addDays(5) : now();
+            $codePrefix = $invoice->created_at ? $invoice->created_at->format('ym') : '2608';
 
             StudentTransaction::create([
-                'student_transaction_code' => now()->format('Ymd'). '0' . $increment++,
-                'student_grade_id' => $student_grade->id,
-                'paid_at' => now()->subDay(rand(0, 5)),
-                'amount' => $invoice->amount,
-                'desc' => 'lorem ipsum',
-                'note' => 'lorem ipsum',
-                'status' => $this->faker->randomElement(['valid']),
-                'cancel_note' => $this->faker->paragraph()
+                'id'                       => $invoice->id,
+                'student_transaction_code' => (int)($codePrefix . sprintf('%04d', $increment++)),
+                'student_grade_id'         => $studentGradeId,
+                'paid_at'                  => $payDate,
+                'amount'                   => $invoice->amount,
+                'desc'                     => 'Pembayaran ' . $invoice->name,
+                'note'                     => 'Pembayaran kasir bendahara pesantren',
+                'status'                   => 'valid',
+                'cancel_note'              => null,
+                'created_at'               => $payDate,
+                'updated_at'               => now(),
             ]);
         }
     }

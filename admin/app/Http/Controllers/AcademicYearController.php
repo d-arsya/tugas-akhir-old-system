@@ -31,8 +31,14 @@ class AcademicYearController extends Controller
      */
     public function list()
     {
-        $academic_years = AcademicYear::with('registrants')->orderByRaw('(year * 1) desc')->orderBy('year', 'desc')->get();
-
+        $academic_years = AcademicYear::with('registrants')
+            ->get()
+            ->sortByDesc(function ($item) {
+                // Ambil 4 digit angka pertama jika ada
+                preg_match('/\d+/', $item->year, $matches);
+                return isset($matches[0]) ? (int)$matches[0] : 0;
+            })
+            ->values();
         $no = 0;
         $data = array();
         foreach ($academic_years as $index => $academic_year) {
@@ -99,7 +105,7 @@ class AcademicYearController extends Controller
     {
         try {
             $academic_status = AcademicYear::where('is_current', 1)->first();
-            if($request->is_current == 1) {
+            if ($request->is_current == 1) {
                 if ($academic_status) {
                     $academic_status->update([
                         'is_current' => 0
@@ -199,8 +205,8 @@ class AcademicYearController extends Controller
     public function update(AcademicYearRequest $request, AcademicYear $academicYear)
     {
         try {
-            $academic_status = AcademicYear::where('is_current', 1)->where('id','!=', $academicYear->id)->first();
-            if($request->is_current == 1) {
+            $academic_status = AcademicYear::where('is_current', 1)->where('id', '!=', $academicYear->id)->first();
+            if ($request->is_current == 1) {
                 if ($academic_status) {
                     $academic_status->update([
                         'is_current' => 0

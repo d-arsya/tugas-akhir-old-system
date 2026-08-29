@@ -10,6 +10,8 @@ class EwalletTransactionDetail extends Model
 {
     use HasFactory;
 
+    protected $guarded = [];
+
     /**
      * Define belongs to relationship to ewallet.
      */

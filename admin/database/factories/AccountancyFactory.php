@@ -19,7 +19,7 @@ class AccountancyFactory extends Factory
             'parent_id'       => null,
             'group'           => null,
             'is_student_cost' => null,
-            'note'            => $this->faker->paragraph()
+            'note'            => $this->faker->sentence()
         ];
     }
 }

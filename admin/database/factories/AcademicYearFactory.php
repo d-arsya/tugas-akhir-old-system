@@ -23,16 +23,16 @@ class AcademicYearFactory extends Factory
     public function definition()
     {
         return [
-            'year'            => '2020/2021',
-            'active_kbm'      => '2020-06-01',
-            'note'            => 'Lorem',
-            'status'          => 0,
-            'serial_number'   => '00001',
+            'year'            => '2026/2027',
+            'active_kbm'      => '2026-07-01',
+            'note'            => 'Tahun Ajaran Aktif 2026/2027',
+            'status'          => 1,
+            'serial_number'   => '01',
             'type'            => 'reguler',
-            'is_current'      => 0,
-            'cost_date_start' => '2020-06-01',
-            'cost_date_end'   => '2021-06-01',
-            'created_at'      => Carbon::createFromFormat('Y-m-d H:i:s', '2020-06-01 00:00:00'),
+            'is_current'      => 1,
+            'cost_date_start' => '2026-07-01',
+            'cost_date_end'   => '2027-06-30',
+            'created_at'      => now(),
         ];
     }
 }

@@ -18,37 +18,52 @@ class UserSeeder extends Seeder
     public function run()
     {
         DB::table('users')->insert([
-            // Sengaja saya kasih email saya untuk keperluan testing diserver. Jangan diganti!!
-            // [
-            //     'name'           => 'Angelina Doe',
-            //     'email'          => 'tebar.development@gmail.com',
-            //     'password'       => Hash::make('tebar!Dev9'),
-            //     'remember_token' => Str::random(10),
-            //     'blocked'        => 0,
-            //     'blocked_at'     => NULL,
-            //     'role'           => 'Superadmin',
-            //     'created_at'     => now()
-            // ],
-			[
-                'name'           => 'Angelina Doe',
-                'email'          => 'tebar.development@gmail.com',
-                'password'       => Hash::make('tebar!Dev9'),
+            [
+                'id'             => 1,
+                'name'           => 'Pondok ROJA',
+                'email'          => 'pondok.roja@gmail.com',
+                'password'       => Hash::make('password'),
                 'remember_token' => Str::random(10),
-                'gender'         => 'female',
+                'gender'         => 'male',
                 'is_blocked'     => 0,
-                'blocked_at'     => NULL,
+                'blocked_at'     => null,
                 'role'           => 'Superadmin',
                 'created_at'     => now()
             ],
             [
-                'name'           => 'Keanu Reeves',
-                'email'          => 'brofitjp@outlook.com',
-                'password'       => Hash::make('tebar!Dev9'),
+                'id'             => 2,
+                'name'           => 'Admin PSB & Akademik',
+                'email'          => 'admin@pondokroja.com',
+                'password'       => Hash::make('password'),
+                'remember_token' => Str::random(10),
+                'gender'         => 'female',
+                'is_blocked'     => 0,
+                'blocked_at'     => null,
+                'role'           => 'Admin',
+                'created_at'     => now()
+            ],
+            [
+                'id'             => 3,
+                'name'           => 'Bendahara Pesantren',
+                'email'          => 'bendahara@pondokroja.com',
+                'password'       => Hash::make('password'),
+                'remember_token' => Str::random(10),
+                'gender'         => 'female',
+                'is_blocked'     => 0,
+                'blocked_at'     => null,
+                'role'           => 'Bendahara',
+                'created_at'     => now()
+            ],
+            [
+                'id'             => 4,
+                'name'           => 'Kasir E-Wallet TMQ',
+                'email'          => 'kasir@pondokroja.com',
+                'password'       => Hash::make('password'),
                 'remember_token' => Str::random(10),
                 'gender'         => 'male',
                 'is_blocked'     => 0,
-                'blocked_at'     => NULL,
-                'role'           => 'Superadmin',
+                'blocked_at'     => null,
+                'role'           => 'Kasir E-Wallet',
                 'created_at'     => now()
             ]
         ]);
