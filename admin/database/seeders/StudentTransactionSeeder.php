@@ -39,7 +39,6 @@ class StudentTransactionSeeder extends Seeder
             $codePrefix = $invoice->created_at ? $invoice->created_at->format('ym') : '2608';
 
             StudentTransaction::create([
-                'id'                       => $invoice->id,
                 'student_transaction_code' => (int)($codePrefix . sprintf('%04d', $increment++)),
                 'student_grade_id'         => $studentGradeId,
                 'paid_at'                  => $payDate,

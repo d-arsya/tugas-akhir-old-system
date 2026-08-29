@@ -19,7 +19,12 @@ class StudentInvoiceTransactionSeeder extends Seeder
         $transactions = StudentTransaction::all();
 
         foreach ($transactions as $transaction) {
-            $invoice = StudentInvoice::find($transaction->id);
+            $invoiceName = str_replace('Pembayaran ', '', $transaction->desc);
+            $invoice = StudentInvoice::where('student_grade_id', $transaction->student_grade_id)
+                ->where('name', $invoiceName)
+                ->where('amount', $transaction->amount)
+                ->first();
+
             if (!$invoice) {
                 continue;
             }

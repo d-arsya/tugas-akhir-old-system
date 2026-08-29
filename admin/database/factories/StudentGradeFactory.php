@@ -45,7 +45,6 @@ class StudentGradeFactory extends Factory
         ];
 
         return [
-            'id'                       => $a,
             'level_id'                 => $level_id,
             'grade'                    => $grade,
             'major_name'               => $level_id == 2 ? $this->faker->randomElement(['IPA', 'IPS']) : null,
