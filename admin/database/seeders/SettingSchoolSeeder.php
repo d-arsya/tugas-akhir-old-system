@@ -23,7 +23,6 @@ class SettingSchoolSeeder extends Seeder
         $district = $regency ? \App\Models\District::where('regency_id', $regency->id)->first() : null;
 
         SettingSchool::create([
-            'id'           => 1,
             'name'         => 'TMQ (TARBIYYATU MUHAFFIZHATIL QUR\'AN) PONDOK ROJA',
             'slogan'       => 'Siapapun Berhak Menjadi Apapun Dalam Bingkai Al-Qur\'an',
             'phone'        => 81392104443,

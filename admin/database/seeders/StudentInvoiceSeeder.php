@@ -19,6 +19,11 @@ class StudentInvoiceSeeder extends Seeder
     {
         $students = Student::with(['studentGrades', 'academicYear'])->get();
 
+        $syahriyah = Accountancy::where('name', 'Syahriyah')->first()->id ?? 4;
+        $seragam = Accountancy::where('name', 'Seragam')->first()->id ?? 11;
+        $kitab = Accountancy::where('name', 'Kitab')->first()->id ?? 10;
+        $wakaf = Accountancy::where('name', 'Wakaf Tunai')->first()->id ?? 2;
+
         foreach ($students as $student) {
             $grade = $student->studentGrades->first();
             if (!$grade) {
@@ -30,7 +35,7 @@ class StudentInvoiceSeeder extends Seeder
             if ($ayYear === '2026/2027') {
                 $templates = [
                     [
-                        'accountancy_id' => 4,
+                        'accountancy_id' => $syahriyah,
                         'name'           => 'Syahriyah Bulan Juli 2026',
                         'amount'         => 1000000,
                         'status'         => 'paid',
@@ -41,7 +46,7 @@ class StudentInvoiceSeeder extends Seeder
                         'created_at'     => '2026-07-01 08:00:00',
                     ],
                     [
-                        'accountancy_id' => 4,
+                        'accountancy_id' => $syahriyah,
                         'name'           => 'Syahriyah Bulan Agustus 2026',
                         'amount'         => 1000000,
                         'status'         => 'paid',
@@ -52,7 +57,7 @@ class StudentInvoiceSeeder extends Seeder
                         'created_at'     => '2026-08-01 08:00:00',
                     ],
                     [
-                        'accountancy_id' => 4,
+                        'accountancy_id' => $syahriyah,
                         'name'           => 'Syahriyah Bulan September 2026',
                         'amount'         => 1000000,
                         'status'         => 'unpaid',
@@ -63,7 +68,7 @@ class StudentInvoiceSeeder extends Seeder
                         'created_at'     => '2026-08-20 08:00:00',
                     ],
                     [
-                        'accountancy_id' => 11,
+                        'accountancy_id' => $seragam,
                         'name'           => 'Seragam Santri Baru TA 2026/2027',
                         'amount'         => 1250000,
                         'status'         => 'paid',
@@ -74,7 +79,7 @@ class StudentInvoiceSeeder extends Seeder
                         'created_at'     => '2026-07-01 08:00:00',
                     ],
                     [
-                        'accountancy_id' => 10,
+                        'accountancy_id' => $kitab,
                         'name'           => 'Kitab Pembelajaran TA 2026/2027',
                         'amount'         => 650000,
                         'status'         => 'paid',
@@ -85,7 +90,7 @@ class StudentInvoiceSeeder extends Seeder
                         'created_at'     => '2026-07-01 08:00:00',
                     ],
                     [
-                        'accountancy_id' => 2,
+                        'accountancy_id' => $wakaf,
                         'name'           => 'Wakaf Tunai Sarpras Pesantren',
                         'amount'         => 5000000,
                         'status'         => 'unpaid',
@@ -100,7 +105,7 @@ class StudentInvoiceSeeder extends Seeder
                 $startYear = substr($ayYear, 0, 4);
                 $templates = [
                     [
-                        'accountancy_id' => 4,
+                        'accountancy_id' => $syahriyah,
                         'name'           => "Syahriyah Bulan Juli {$startYear}",
                         'amount'         => 1000000,
                         'status'         => 'paid',
@@ -111,7 +116,7 @@ class StudentInvoiceSeeder extends Seeder
                         'created_at'     => "{$startYear}-07-01 08:00:00",
                     ],
                     [
-                        'accountancy_id' => 11,
+                        'accountancy_id' => $seragam,
                         'name'           => "Seragam Santri TA {$ayYear}",
                         'amount'         => 1250000,
                         'status'         => 'paid',
@@ -122,7 +127,7 @@ class StudentInvoiceSeeder extends Seeder
                         'created_at'     => "{$startYear}-07-01 08:00:00",
                     ],
                     [
-                        'accountancy_id' => 10,
+                        'accountancy_id' => $kitab,
                         'name'           => "Kitab Pembelajaran TA {$ayYear}",
                         'amount'         => 650000,
                         'status'         => 'paid',
@@ -133,7 +138,7 @@ class StudentInvoiceSeeder extends Seeder
                         'created_at'     => "{$startYear}-07-01 08:00:00",
                     ],
                     [
-                        'accountancy_id' => 2,
+                        'accountancy_id' => $wakaf,
                         'name'           => "Wakaf Tunai TA {$ayYear}",
                         'amount'         => 5000000,
                         'status'         => 'paid',

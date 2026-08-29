@@ -14,17 +14,17 @@ class MajorSeeder extends Seeder
      */
     public function run()
     {
+        $levelSma = DB::table('levels')->where('name', 'Setingkat SMA')->first();
+
         DB::table('majors')->insert([
             [
-                'id'         => 1,
-                'level_id'   => 2,
+                'level_id'   => $levelSma->id ?? 2,
                 'name'       => 'IPA',
                 'desc'       => 'Jurusan Ilmu Pengetahuan Alam',
                 'created_at' => now(),
             ],
             [
-                'id'         => 2,
-                'level_id'   => 2,
+                'level_id'   => $levelSma->id ?? 2,
                 'name'       => 'IPS',
                 'desc'       => 'Jurusan Ilmu Pengetahuan Sosial',
                 'created_at' => now(),

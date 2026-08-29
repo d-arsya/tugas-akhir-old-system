@@ -16,21 +16,18 @@ class LevelSeeder extends Seeder
     {
         DB::table('levels')->insert([
             [
-                'id'         => 3,
-                'name'       => 'Pengabdian',
-                'status'     => 'hide',
+                'name'       => 'Setingkat SMP',
+                'status'     => 'show',
                 'created_at' => now()
             ],
             [
-                'id'         => 2,
                 'name'       => 'Setingkat SMA',
                 'status'     => 'show',
                 'created_at' => now()
             ],
             [
-                'id'         => 1,
-                'name'       => 'Setingkat SMP',
-                'status'     => 'show',
+                'name'       => 'Pengabdian',
+                'status'     => 'hide',
                 'created_at' => now()
             ]
         ]);

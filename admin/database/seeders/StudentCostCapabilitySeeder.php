@@ -19,7 +19,7 @@ class StudentCostCapabilitySeeder extends Seeder
     {
         $this->setUpFaker();
         $student_caps = StudentCapability::all();
-        $accounts = Accountancy::where('id', '!=', 1)->get();
+        $accounts = Accountancy::where('is_parent', '!=', 1)->get();
 
         foreach ($accounts as $key => $acc) {
             $data = [];

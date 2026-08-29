@@ -14,46 +14,47 @@ class GradeSeeder extends Seeder
      */
     public function run()
     {
+        $smp = DB::table('levels')->where('name', 'Setingkat SMP')->first();
+        $sma = DB::table('levels')->where('name', 'Setingkat SMA')->first();
+        $pengabdian = DB::table('levels')->where('name', 'Pengabdian')->first();
+
+        $smpId = $smp->id ?? 1;
+        $smaId = $sma->id ?? 2;
+        $pengabdianId = $pengabdian->id ?? 3;
+
         DB::table('grades')->insert([
             [
-                'id' => 1,
-                'level_id' => 1,
+                'level_id' => $smpId,
                 'label' => 1,
                 'created_at' => now()->subDays(rand(1, 30))->subMonth(rand(1, 11))
             ],
             [
-                'id' => 2,
-                'level_id' => 1,
+                'level_id' => $smpId,
                 'label' => 2,
                 'created_at' => now()->subDays(rand(1, 30))->subMonth(rand(1, 11))
             ],
             [
-                'id' => 3,
-                'level_id' => 1,
+                'level_id' => $smpId,
                 'label' => 3,
                 'created_at' => now()->subDays(rand(1, 30))->subMonth(rand(1, 11))
             ],
             [
-                'id' => 4,
-                'level_id' => 2,
+                'level_id' => $smaId,
                 'label' => 4,
                 'created_at' => now()->subDays(rand(1, 30))->subMonth(rand(1, 11))
             ],
             [
-                'id' => 5,
-                'level_id' => 2,
+                'level_id' => $smaId,
                 'label' => 5,
                 'created_at' => now()->subDays(rand(1, 30))->subMonth(rand(1, 11))
             ],
             [
-                'id' => 6,
-                'level_id' => 2,
+                'level_id' => $smaId,
                 'label' => 6,
                 'created_at' => now()->subDays(rand(1, 30))->subMonth(rand(1, 11))
             ],
             [
-                'id' => 7,
-                'level_id' => 3,
+                'level_id' => $pengabdianId,
                 'label' => 7,
                 'created_at' => now()->subDays(rand(1, 30))->subMonth(rand(1, 11))
             ]

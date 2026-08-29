@@ -17,7 +17,6 @@ class SettingFormSeeder extends Seeder
         // Personal data
         SettingForm::insert([
             [
-                'id' => 1,
                 'type' => 'basic input',
                 'helper' => null,
                 'group' => 'personal data',
@@ -30,7 +29,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 2,
                 'type' => 'basic input',
                 'helper' => null,
                 'group' => 'personal data',
@@ -43,7 +41,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 3,
                 'type' => 'combo box',
                 'helper' => 'Islam, Kristen, Katolik, Hindu, Buddha, Konghucu',
                 'group' => 'personal data',
@@ -56,7 +53,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 4,
                 'type' => 'radio button',
                 'helper' => 'Laki-laki, Perempuan',
                 'group' => 'personal data',
@@ -69,7 +65,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 5,
                 'type' => 'basic input',
                 'helper' => null,
                 'group' => 'personal data',
@@ -82,7 +77,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 6,
                 'type' => 'datepicker',
                 'helper' => null,
                 'group' => 'personal data',
@@ -95,7 +89,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 7,
                 'type' => 'radio button',
                 'helper' => 'WNI, WNA',
                 'group' => 'personal data',
@@ -108,7 +101,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 8,
                 'type' => 'radio button',
                 'helper' => 'Orang Tua, Wali',
                 'group' => 'personal data',
@@ -121,7 +113,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 9,
                 'type' => 'input number',
                 'helper' => '1, 2, 3, atau 4',
                 'group' => 'personal data',
@@ -134,7 +125,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 10,
                 'type' => 'combo box',
                 'helper' => 'Ayah & Ibu, Yatim Piatu, Yatim',
                 'group' => 'personal data',
@@ -147,7 +137,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 11,
                 'type' => 'combo box',
                 'helper' => 'Anak Kandung, Anak Tiri, Anak Asuh/Angkat',
                 'group' => 'personal data',
@@ -160,7 +149,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 12,
                 'type' => 'input number',
                 'helper' => null,
                 'group' => 'personal data',
@@ -173,7 +161,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 13,
                 'type' => 'address group',
                 'helper' => 'Provinsi, Kabupaten, Kecamatan, Kelurahan, Jalan, RT, RW, Dusun',
                 'group' => 'personal data',
@@ -186,7 +173,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 14,
                 'type' => 'input number',
                 'helper' => null,
                 'group' => 'personal data',
@@ -199,7 +185,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 15,
                 'type' => 'input number',
                 'helper' => null,
                 'group' => 'personal data',
@@ -212,7 +197,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 16,
                 'type' => 'input number',
                 'helper' => null,
                 'group' => 'personal data',
@@ -225,7 +209,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 0
             ],
             [
-                'id' => 17,
                 'type' => 'input number',
                 'helper' => null,
                 'group' => 'personal data',
@@ -238,7 +221,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 0
             ],
             [
-                'id' => 18,
                 'type' => 'input number',
                 'helper' => null,
                 'group' => 'personal data',
@@ -251,7 +233,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 19,
                 'type' => 'basic input',
                 'helper' => null,
                 'group' => 'personal data',
@@ -264,7 +245,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 20,
                 'type' => 'input number',
                 'helper' => null,
                 'group' => 'personal data',
@@ -277,7 +257,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 21,
                 'type' => 'location group',
                 'helper' => 'Provinsi, Kabupaten, Kecamatan, Kelurahan, Jalan, Dusun, Kode Pos',
                 'group' => 'personal data',
@@ -294,7 +273,6 @@ class SettingFormSeeder extends Seeder
         //Identity data
         SettingForm::insert([
             [
-                'id' => 22,
                 'type' => 'accordion label',
                 'helper' => null,
                 'group' => 'identity data',
@@ -307,7 +285,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 23,
                 'type' => 'basic input',
                 'helper' => 'Tinggi dan berat badan pendaftar',
                 'group' => 'identity data',
@@ -320,7 +297,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 24,
                 'type' => 'combo box',
                 'helper' => 'A, B, AB, O',
                 'group' => 'identity data',
@@ -333,7 +309,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 25,
                 'type' => 'radio button',
                 'helper' => 'Normal, Berkacamata',
                 'group' => 'identity data',
@@ -346,7 +321,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 26,
                 'type' => 'radio button',
                 'helper' => 'Normal, Kurang Peka Suara',
                 'group' => 'identity data',
@@ -359,7 +333,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 27,
                 'type' => 'combo box',
                 'helper' => 'Lengkap, Tidak Lengkap, Tidak Imunisasi',
                 'group' => 'identity data',
@@ -372,7 +345,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 28,
                 'type' => 'basic input',
                 'helper' => null,
                 'group' => 'identity data',
@@ -385,7 +357,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 0
             ],
             [
-                'id' => 29,
                 'type' => 'accordion label',
                 'helper' => null,
                 'group' => 'identity data',
@@ -398,7 +369,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 30,
                 'type' => 'basic input',
                 'helper' => null,
                 'group' => 'identity data',
@@ -411,7 +381,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 31,
                 'type' => 'accordion label',
                 'helper' => null,
                 'group' => 'identity data',
@@ -424,7 +393,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 32,
                 'type' => 'radio button',
                 'helper' => 'Jilid, Al-Quran',
                 'group' => 'identity data',
@@ -437,7 +405,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 33,
                 'type' => 'basic input',
                 'helper' => null,
                 'group' => 'identity data',
@@ -450,7 +417,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 34,
                 'type' => 'accordion label',
                 'helper' => null,
                 'group' => 'identity data',
@@ -463,7 +429,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 35,
                 'type' => 'basic input',
                 'helper' => null,
                 'group' => 'identity data',
@@ -480,7 +445,6 @@ class SettingFormSeeder extends Seeder
         // Family data
         SettingForm::insert([
             [
-                'id' => 36,
                 'type' => 'accordion label',
                 'helper' => null,
                 'group' => 'family data',
@@ -493,7 +457,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 37,
                 'type' => 'basic input',
                 'helper' => null,
                 'group' => 'family data',
@@ -506,7 +469,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 38,
                 'type' => 'combo box',
                 'helper' => 'Islam, Kristen, Katolik, Hindu, Buddha, Konghucu',
                 'group' => 'family data',
@@ -519,7 +481,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 39,
                 'type' => 'basic input',
                 'helper' => null,
                 'group' => 'family data',
@@ -532,7 +493,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 40,
                 'type' => 'combo box',
                 'helper' => 'Tidak Sekolah, SD, SMP, SMA, Diploma, S1, S2, S3',
                 'group' => 'family data',
@@ -545,7 +505,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 41,
                 'type' => 'input number',
                 'helper' => null,
                 'group' => 'family data',
@@ -558,7 +517,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 42,
                 'type' => 'input number',
                 'helper' => null,
                 'group' => 'family data',
@@ -571,7 +529,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 43,
                 'type' => 'basic input',
                 'helper' => null,
                 'group' => 'family data',
@@ -584,7 +541,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 44,
                 'type' => 'basic input',
                 'helper' => null,
                 'group' => 'family data',
@@ -597,7 +553,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 45,
                 'type' => 'combo box',
                 'helper' => 'Islam, Kristen, Katolik, Hindu, Buddha, Konghucu',
                 'group' => 'family data',
@@ -610,7 +565,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 46,
                 'type' => 'basic input',
                 'helper' => null,
                 'group' => 'family data',
@@ -623,7 +577,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 47,
                 'type' => 'combo box',
                 'helper' => 'Tidak Sekolah, SD, SMP, SMA, Diploma, S1, S2, S3',
                 'group' => 'family data',
@@ -636,7 +589,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 48,
                 'type' => 'input number',
                 'helper' => null,
                 'group' => 'family data',
@@ -649,7 +601,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 49,
                 'type' => 'input number',
                 'helper' => null,
                 'group' => 'family data',
@@ -662,7 +613,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 50,
                 'type' => 'basic input',
                 'helper' => null,
                 'group' => 'family data',
@@ -675,7 +625,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 51,
                 'type' => 'accordion label',
                 'helper' => null,
                 'group' => 'family data',
@@ -688,7 +637,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 52,
                 'type' => 'basic input',
                 'helper' => 'Provinsi, Kabupaten, Kecamatan, Kelurahan, Jalan, RT, RW, Dusun',
                 'group' => 'family data',
@@ -705,7 +653,6 @@ class SettingFormSeeder extends Seeder
         //Guardian data
         SettingForm::insert([
             [
-                'id' => 53,
                 'type' => 'accordion label',
                 'helper' => null,
                 'group' => 'guardian data',
@@ -718,7 +665,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 54,
                 'type' => 'basic input',
                 'helper' => null,
                 'group' => 'guardian data',
@@ -731,7 +677,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 55,
                 'type' => 'combo box',
                 'helper' => 'Islam, Kristen, Katolik, Hindu, Buddha, Konghucu',
                 'group' => 'guardian data',
@@ -744,7 +689,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 56,
                 'type' => 'basic input',
                 'helper' => null,
                 'group' => 'guardian data',
@@ -757,7 +701,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 57,
                 'type' => 'combo box',
                 'helper' => 'Tidak Sekolah, SD, SMP, SMA, Diploma, S1, S2, S3',
                 'group' => 'guardian data',
@@ -770,7 +713,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 58,
                 'type' => 'input number',
                 'helper' => null,
                 'group' => 'guardian data',
@@ -783,7 +725,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 59,
                 'type' => 'input number',
                 'helper' => null,
                 'group' => 'guardian data',
@@ -796,7 +737,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 60,
                 'type' => 'basic input',
                 'helper' => null,
                 'group' => 'guardian data',
@@ -809,7 +749,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 61,
                 'type' => 'accordion label',
                 'helper' => null,
                 'group' => 'guardian data',
@@ -822,7 +761,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 62,
                 'type' => 'address group',
                 'helper' => 'Provinsi, Kabupaten, Kecamatan, Kelurahan, Jalan, RT, RW, Dusun',
                 'group' => 'guardian data',
@@ -839,7 +777,6 @@ class SettingFormSeeder extends Seeder
         // Attachment data
         SettingForm::insert([
             [
-                'id' => 63,
                 'type' => 'upload',
                 'helper' => null,
                 'group' => 'attachment data',
@@ -852,7 +789,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 64,
                 'type' => 'upload',
                 'helper' => null,
                 'group' => 'attachment data',
@@ -865,7 +801,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 65,
                 'type' => 'upload',
                 'helper' => null,
                 'group' => 'attachment data',
@@ -878,7 +813,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 66,
                 'type' => 'upload',
                 'helper' => null,
                 'group' => 'attachment data',
@@ -891,7 +825,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 67,
                 'type' => 'upload',
                 'helper' => null,
                 'group' => 'attachment data',
@@ -904,7 +837,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 68,
                 'type' => 'upload',
                 'helper' => null,
                 'group' => 'attachment data',
@@ -917,7 +849,6 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'id' => 69,
                 'type' => 'upload',
                 'helper' => null,
                 'group' => 'attachment data',

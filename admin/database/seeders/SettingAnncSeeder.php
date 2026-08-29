@@ -15,7 +15,6 @@ class SettingAnncSeeder extends Seeder
     public function run()
     {
         SettingAnncs::create([
-            'id'                      => 1,
             'success_desc'            => '<p>Barakallahu fiikum,</p><p>Selamat kepada Calon Santriwati Kami nyatakan DITERIMA sebagai Santriwati TMQ Pondok Rooihatul Jannah Tahun Ajaran 2026/2027.</p>',
             'failed_desc'             => '<p>Kepada Calon Santriwati, kami mengucapkan permohonan maaf belum dapat kami terima bergabung di TMQ Pondok Rooihatul Jannah.</p>',
             'failed_indent_test_desc' => '<p>Mohon maaf Peserta Calon Santriwati Tes Indent Belum dapat kami terima dan masih mempunyai kesempatan mengikuti Tes Reguler.</p>',

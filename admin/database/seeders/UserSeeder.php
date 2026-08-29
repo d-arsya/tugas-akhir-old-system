@@ -19,7 +19,6 @@ class UserSeeder extends Seeder
     {
         DB::table('users')->insert([
             [
-                'id'             => 1,
                 'name'           => 'Pondok ROJA',
                 'email'          => 'pondok.roja@gmail.com',
                 'password'       => Hash::make('password'),
@@ -31,7 +30,6 @@ class UserSeeder extends Seeder
                 'created_at'     => now()
             ],
             [
-                'id'             => 2,
                 'name'           => 'Admin PSB & Akademik',
                 'email'          => 'admin@pondokroja.com',
                 'password'       => Hash::make('password'),
@@ -43,7 +41,6 @@ class UserSeeder extends Seeder
                 'created_at'     => now()
             ],
             [
-                'id'             => 3,
                 'name'           => 'Bendahara Pesantren',
                 'email'          => 'bendahara@pondokroja.com',
                 'password'       => Hash::make('password'),
@@ -55,7 +52,6 @@ class UserSeeder extends Seeder
                 'created_at'     => now()
             ],
             [
-                'id'             => 4,
                 'name'           => 'Kasir E-Wallet TMQ',
                 'email'          => 'kasir@pondokroja.com',
                 'password'       => Hash::make('password'),

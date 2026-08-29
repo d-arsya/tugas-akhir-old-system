@@ -17,7 +17,6 @@ class MerchantSeeder extends Seeder
     public function run()
     {
         Merchant::create([
-            'id'            => 1,
             'name'          => 'Toko Pondok Roja',
             'email'         => 'bisniscenter.roja@gmail.com',
             'password'      => bcrypt('password'),
@@ -33,7 +32,6 @@ class MerchantSeeder extends Seeder
         ]);
 
         Merchant::create([
-            'id'            => 2,
             'name'          => 'OPH ROJA 1',
             'email'         => 'ophroja1@gmail.com',
             'password'      => bcrypt('password'),
@@ -49,7 +47,6 @@ class MerchantSeeder extends Seeder
         ]);
 
         Merchant::create([
-            'id'            => 3,
             'name'          => 'Koperasi Santri Putri',
             'email'         => 'koperasi.putri@gmail.com',
             'password'      => bcrypt('password'),
@@ -57,7 +54,7 @@ class MerchantSeeder extends Seeder
             'unique_number' => '2026003',
             'phone'         => '081234567891',
             'photo'         => null,
-            'address'       => 'Kompleks Asrama Putri Pondok Roja',
+            'address' => 'Kompleks Asrama Putri Pondok Roja',
             'merchant_name' => 'Koperasi Santri Putri',
             'gender'        => 'female',
             'is_blocked'    => 0,
