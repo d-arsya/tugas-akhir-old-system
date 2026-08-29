@@ -25,7 +25,9 @@ trait UUIDTraits
         $PAD_LENGTH = 5;
         $default = '00000';
 
-        $student = Student::where('nis', 'regexp', "^{$two_digit_year}")->orderBy('nis', 'desc')->first();
+        $student = Student::where('nis', 'like', "{$two_digit_year}%")
+        ->orderBy('nis', 'desc')
+        ->first();
         $increment = optional($student)->nis ? substr($student->nis, 2) : $default;
         $increment = ltrim($increment, '0') != "" ? ltrim($increment, '0') : '0';
 
