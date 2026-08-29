@@ -63,24 +63,27 @@ class Ewallet extends Model
             return $totalValidIncome - $totalValidExpense - $totalValidPurchase;
         } elseif ($this->ewalletable instanceof Merchant) {
             $dataMerchant = DB::table('ewallet_transactions')
-                ->selectRaw("
-                    SUM(IF(tbr_ewallet_transactions.type = 'income', amount, 0)) -
-                    SUM(IF(tbr_ewallet_transactions.type = 'expense', amount, 0)) +
-                    SUM(if(tbr_ewallet_transactions.type = 'purchase', sum_items_price, 0)) as total_amount
-                ")
-                ->leftJoinSub(function ($query) {
-                    $query->selectRaw('ewallet_transaction_id, sum(price) as sum_items_price')
-                        ->from('ewallet_transaction_items')
-                        ->groupBy('ewallet_transaction_id');
-                }, 'G1', function ($join) {
-                    $join->on('ewallet_transactions.id', '=', 'G1.ewallet_transaction_id');
-                })
-                ->groupBy('status')
-                ->where('status', 'valid')
-                ->where('ewallet_transactions.ewallet_id', $this->id)
-                ->first();
+    ->selectRaw("
+        COALESCE(
+            SUM(CASE WHEN type = 'income' THEN amount ELSE 0 END) -
+            SUM(CASE WHEN type = 'expense' THEN amount ELSE 0 END) +
+            SUM(CASE WHEN type = 'purchase' THEN COALESCE(sum_items_price, 0) ELSE 0 END),
+            0
+        ) AS total_amount
+    ")
+    ->leftJoinSub(function ($query) {
+        $query->selectRaw('ewallet_transaction_id, SUM(price) AS sum_items_price')
+            ->from('ewallet_transaction_items')
+            ->groupBy('ewallet_transaction_id');
+    }, 'G1', function ($join) {
+        $join->on('ewallet_transactions.id', '=', 'G1.ewallet_transaction_id');
+    })
+    ->where('status', 'valid')
+    ->where('ewallet_id', $this->id)
+    ->groupBy('status')
+    ->first();
 
-            return $dataMerchant->total_amount;
+            return $dataMerchant->total_amount ?? 0;
 
                 // $totalValidIncome = $this->ewalletTransactions()->where([
                 //     'type' => 'income',
