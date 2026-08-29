@@ -676,7 +676,7 @@ class SettingFormSeeder extends Seeder
             ],
             [
                 'id' => 51,
-                'type' => 'Accordion Label',
+                'type' => 'accordion label',
                 'helper' => null,
                 'group' => 'family data',
                 'sub_group' => 'alamat orang tua',

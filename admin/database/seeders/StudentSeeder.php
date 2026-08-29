@@ -37,7 +37,7 @@ class StudentSeeder extends Seeder
                     'password'          => Hash::make('password'),
                     'email_verified_at' => now(),
                     'source'            => 'pendaftaran',
-                    'student_status'    => 'alumni',
+                    'student_status'    => 'inactive',
                     'created_at'        => '2023-07-01 08:00:00',
                 ]);
 
@@ -47,7 +47,8 @@ class StudentSeeder extends Seeder
                     'level_id'              => $level_id,
                     'grade'                 => 1,
                     'sub_grade'             => ($i % 2 == 0) ? 'B' : 'A',
-                    'grade_status'          => 'naik kelas',
+                    'grade_status'          => 'inactive',
+                    'grade_note'            => 'pendaftaran',
                     'current_academic_year' => '2023/2024',
                     'created_at'            => '2023-07-01 08:00:00',
                 ]);
@@ -58,7 +59,8 @@ class StudentSeeder extends Seeder
                     'level_id'              => $level_id,
                     'grade'                 => 2,
                     'sub_grade'             => ($i % 2 == 0) ? 'B' : 'A',
-                    'grade_status'          => 'naik kelas',
+                    'grade_status'          => 'inactive',
+                    'grade_note'            => 'naik kelas',
                     'current_academic_year' => '2024/2025',
                     'created_at'            => '2024-07-01 08:00:00',
                 ]);
@@ -69,7 +71,8 @@ class StudentSeeder extends Seeder
                     'level_id'              => $level_id,
                     'grade'                 => 3,
                     'sub_grade'             => ($i % 2 == 0) ? 'B' : 'A',
-                    'grade_status'          => 'lulus',
+                    'grade_status'          => 'inactive',
+                    'grade_note'            => 'lulus',
                     'current_academic_year' => '2025/2026',
                     'created_at'            => '2025-07-01 08:00:00',
                 ]);
@@ -97,7 +100,8 @@ class StudentSeeder extends Seeder
                     'level_id'              => 1,
                     'grade'                 => 1,
                     'sub_grade'             => 'A',
-                    'grade_status'          => 'naik kelas',
+                    'grade_status'          => 'inactive',
+                    'grade_note'            => 'pendaftaran',
                     'current_academic_year' => '2024/2025',
                     'created_at'            => '2024-07-01 08:00:00',
                 ]);
@@ -108,7 +112,8 @@ class StudentSeeder extends Seeder
                     'level_id'              => 1,
                     'grade'                 => 2,
                     'sub_grade'             => 'A',
-                    'grade_status'          => 'naik kelas',
+                    'grade_status'          => 'inactive',
+                    'grade_note'            => 'naik kelas',
                     'current_academic_year' => '2025/2026',
                     'created_at'            => '2025-07-01 08:00:00',
                 ]);
@@ -120,6 +125,7 @@ class StudentSeeder extends Seeder
                     'grade'                 => 3,
                     'sub_grade'             => 'A',
                     'grade_status'          => 'active',
+                    'grade_note'            => 'naik kelas',
                     'current_academic_year' => '2026/2027',
                     'created_at'            => '2026-07-01 08:00:00',
                 ]);
@@ -147,7 +153,8 @@ class StudentSeeder extends Seeder
                     'level_id'              => 1,
                     'grade'                 => 1,
                     'sub_grade'             => 'B',
-                    'grade_status'          => 'naik kelas',
+                    'grade_status'          => 'inactive',
+                    'grade_note'            => 'pendaftaran',
                     'current_academic_year' => '2025/2026',
                     'created_at'            => '2025-07-01 08:00:00',
                 ]);
@@ -159,6 +166,7 @@ class StudentSeeder extends Seeder
                     'grade'                 => 2,
                     'sub_grade'             => 'B',
                     'grade_status'          => 'active',
+                    'grade_note'            => 'naik kelas',
                     'current_academic_year' => '2026/2027',
                     'created_at'            => '2026-07-01 08:00:00',
                 ]);
@@ -187,6 +195,7 @@ class StudentSeeder extends Seeder
                     'grade'                 => 1,
                     'sub_grade'             => ($i % 2 == 0) ? 'B' : 'A',
                     'grade_status'          => 'active',
+                    'grade_note'            => 'pendaftaran',
                     'current_academic_year' => '2026/2027',
                     'created_at'            => '2026-07-01 08:00:00',
                 ]);

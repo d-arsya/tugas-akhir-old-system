@@ -44,7 +44,7 @@ class CreateAlumnisTable extends Migration
             $table->integer('number_of_sibling')->nullable();
             $table->enum('parent_status', ['father&mother', 'fatherless', 'motherless', 'orphan'])->nullable();
             $table->enum('child_status', ['biological_child', 'step_child', 'adopted_child'])->nullable();
-            $table->integer('phone')->nullable();
+            $table->bigInteger('phone')->nullable();
             
             $table->integer('province_id')->nullable();
             $table->integer('regency_id')->nullable();
