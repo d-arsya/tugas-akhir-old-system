@@ -57,8 +57,8 @@ class RegistrantController extends Controller
      */
     public function academicYearList()
     {
-        $academic_years = AcademicYear::orderByRaw('(year * 1) desc')->orderBy('year', 'desc')->get();
-
+        $academic_years = AcademicYear::orderByRaw("CAST(SPLIT_PART(year, '/', 1) AS INTEGER) DESC")
+    ->get();
         $no = 0;
         $data = array();
         foreach ($academic_years as $index => $academic_year) {
