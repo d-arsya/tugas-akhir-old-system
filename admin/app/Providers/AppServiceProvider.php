@@ -41,6 +41,12 @@ class AppServiceProvider extends ServiceProvider
 
         // Observer
         \App\Models\Student::observe(\App\Observers\UpdateEwalletStatusWhenStudentDeactiveObserver::class);
+
+        if (config('app.debug') && (config('app.env') === 'local' || config('app.environment') === 'local')) {
+            if (config('mail.dump')) {
+                \Illuminate\Support\Facades\Mail::alwaysTo(config('mail.dump'));
+            }
+        }
     }
 
     /**

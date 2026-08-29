@@ -107,4 +107,6 @@ return [
         ],
     ],
 
+    'dump' => env('DUMP_EMAIL'),
+
 ];

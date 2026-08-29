@@ -61,8 +61,9 @@ class StudentController extends Controller
      */
     public function academicYearList()
     {
-        $academic_years = AcademicYear::orderByRaw('(year * 1) desc')->orderBy('year', 'desc')->get();
-
+        $academic_years = AcademicYear::orderByRaw('CAST(SUBSTRING(year, 1, 4) AS integer) DESC')
+    ->orderBy('year', 'desc')
+    ->get();
         $no = 0;
         $data = array();
         foreach ($academic_years as $index => $academic_year) {
@@ -108,7 +109,7 @@ class StudentController extends Controller
             ->where('current_academic_year', $academic_year->year)
             ->orderBy('grade', 'desc')
             ->with('level')
-            ->groupBy(['grade', 'level_id'])
+            ->groupBy(['grade', 'level_id','id'])
             ->get();
 
         $no = 0;
