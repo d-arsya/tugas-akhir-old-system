@@ -39,6 +39,12 @@ class AppServiceProvider extends ServiceProvider
 
             'mail.from.name' => $this->getSettingData()->from_name ?? env('MAIL_FROM_NAME')
         ]);
+
+        if (config('app.debug') && (config('app.env') === 'local' || config('app.environment') === 'local')) {
+            if (config('mail.dump')) {
+                \Illuminate\Support\Facades\Mail::alwaysTo(config('mail.dump'));
+            }
+        }
     }
 
     /**
