@@ -15,7 +15,7 @@ class CreateAlumnisTable extends Migration
             $table->string('major_name')->nullable();
             $table->integer('grade')->nullable();
             $table->string('academic_year')->nullable();
-            $table->string('academic_year_id')->nullable();
+            $table->bigInteger('academic_year_id')->nullable();
             $table->timestamp('graduate_at')->nullable();
             $table->text('alumni_talent')->nullable();
             $table->text('advanced_study')->nullable();

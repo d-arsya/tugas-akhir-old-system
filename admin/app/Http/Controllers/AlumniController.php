@@ -53,38 +53,56 @@ class AlumniController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function list()
-    {
-        $alumnis = Alumni::select(
-            DB::raw("DATE_FORMAT(graduate_year, '%Y') as graduate_year"),
-            DB::raw('YEAR(graduate_year) year')
-        )->groupBy('year')->orderBy('year', 'desc')->get();
+public function list()
+{
+    $alumnis = Alumni::select(
+        DB::raw("EXTRACT(YEAR FROM graduate_year)::int as graduate_year")
+    )
+    ->groupBy(DB::raw("EXTRACT(YEAR FROM graduate_year)"))
+    ->orderBy(DB::raw("EXTRACT(YEAR FROM graduate_year)"), 'desc')
+    ->get();
 
-        $no = 0;
-        $data = [];
-        foreach ($alumnis as $key => $alumni) {
-            $alumni_count = Alumni::whereYear('graduate_year', $alumni->graduate_year)->whereHas('academicYear', function ($query) {
+    $no = 0;
+    $data = [];
+
+    foreach ($alumnis as $alumni) {
+        $alumni_count = Alumni::whereYear('graduate_year', $alumni->graduate_year)
+            ->whereHas('academicYear', function ($query) {
                 $query->where('id', '!=', 1);
-            })->get();
+            })
+            ->get();
 
-            $delete_url = route('alumni.destroyByGraduationYear', $alumni->graduate_year);
-            $edit_url = route('alumni', $alumni->graduate_year);
+        $delete_url = route(
+            'alumni.destroyByGraduationYear',
+            $alumni->graduate_year
+        );
 
-            $no++;
-            $row = [];
-            $row[] = $no;
-            $row[] = $alumni->graduate_year;
-            $row[] = $alumni_count->count();
-            $row[] = $alumni_count->where('gender', 'male')->count();
-            $row[] = $alumni_count->where('gender', 'female')->count();
-            $row[] = AlumniService::getAction($alumni->graduate_year, $edit_url, $delete_url);
-            $data[] = $row;
-        }
+        $edit_url = route(
+            'alumni',
+            $alumni->graduate_year
+        );
 
-        return response()->json([
-            'data' => $data,
-        ]);
+        $no++;
+
+        $row = [];
+        $row[] = $no;
+        $row[] = $alumni->graduate_year;
+        $row[] = $alumni_count->count();
+        $row[] = $alumni_count->where('gender', 'male')->count();
+        $row[] = $alumni_count->where('gender', 'female')->count();
+        $row[] = AlumniService::getAction(
+            $alumni->graduate_year,
+            $edit_url,
+            $delete_url
+        );
+
+        $data[] = $row;
     }
+
+    return response()->json([
+        'data' => $data,
+    ]);
+}
 
     public function listArchive()
     {
