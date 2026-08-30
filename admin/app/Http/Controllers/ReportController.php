@@ -30,7 +30,10 @@ class ReportController extends Controller
     public function income()
     {
         return view('report.income', [
-            'academic_years' => StudentGrade::groupBy('current_academic_year')->orderBy('current_academic_year', 'desc')->get(),
+            'academic_years' => StudentGrade::select('current_academic_year')
+                ->distinct()
+                ->orderBy('current_academic_year', 'desc')
+                ->get(),
             'grades' => Grade::all(),
             'sub_grades' => SubGrade::all(),
         ]);
@@ -53,12 +56,23 @@ class ReportController extends Controller
                 'sub_grade',
                 'current_academic_year',
                 DB::raw(
-                    'GROUP_CONCAT(tbr_student_invoices.name separator ", ") as description'
+                    "STRING_AGG(tbr_student_invoices.name, ', ') as description"
                 ),
                 'student_transactions.created_at',
                 'paid_at'
             ])
-            ->groupBy('student_transactions.id')
+            ->groupBy([
+                'student_transactions.id',
+                'student_transaction_code',
+                'nis',
+                'fullname',
+                'student_transactions.amount',
+                'grade',
+                'sub_grade',
+                'current_academic_year',
+                'student_transactions.created_at',
+                'paid_at',
+            ])
             ->when(!$request->input('order'), function ($query) {
                 $query->orderBy('student_transactions.created_at');
             });

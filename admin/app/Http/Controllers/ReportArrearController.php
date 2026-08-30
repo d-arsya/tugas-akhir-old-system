@@ -27,7 +27,10 @@ class ReportArrearController extends Controller
     public function arrear()
     {
         return view('report.arrear', [
-            'academic_years' => StudentGrade::groupBy('current_academic_year')->orderBy('current_academic_year', 'desc')->get(),
+            'academic_years' => StudentGrade::select('current_academic_year')
+                ->distinct()
+                ->orderBy('current_academic_year', 'desc')
+                ->get(),
             'accountancies' => Accountancy::where('is_student_cost', 1)->get(),
             'grades' => Grade::all(),
             'sub_grades' => SubGrade::all(),
@@ -37,45 +40,7 @@ class ReportArrearController extends Controller
     /** Mengambil data list laporan tunggakan */
     public function arrearList(Request $request)
     {
-        $studentInvoices = StudentInvoice::query()
-            ->valid()
-            ->select([
-                'students.nis',
-                'student_grades.fullname',
-                'student_invoices.id as id',
-                'student_invoices.name',
-                'student_invoices.amount as student_invoice_amount',
-                'student_invoices.due_date',
-                'student_invoices.due_date_academic_year',
-                'student_invoices.due_date_grade',
-                'student_invoices.due_date_sub_grade',
-                'student_invoices.status as status',
-                'student_invoices.payment_method as payment_method',
-                'accountancies.name as acc_name',
-                DB::raw('CASE
-                    WHEN tbr_student_invoices.payment_method = "installment" AND tbr_student_invoices.status = "unpaid"
-                        THEN tbr_student_invoices.amount - payed
-                    ELSE tbr_student_invoices.amount
-                END AS final_amount')
-            ])
-            ->leftJoin('students', 'student_invoices.student_id', 'students.id')
-            ->leftJoin('student_grades', 'students.id', 'student_grades.student_id')
-            ->leftJoin('accountancies', 'student_invoices.accountancy_id', 'accountancies.id')
-            ->leftJoin(
-                DB::raw(
-                    '(
-                SELECT *, SUM(tbr_student_invoice_transactions.pay) as payed
-                FROM tbr_student_invoice_transactions
-                GROUP by student_invoice_id)
-                AS student_invoice_transactions'
-                ),
-                function ($query) {
-                    $query->on('student_invoices.id', '=', 'student_invoice_id');
-                }
-            )
-            ->where('student_invoices.due_date', '<', now())
-            ->where('student_invoices.status', 'unpaid')
-            ->groupBy('student_invoices.id');
+        $studentInvoices = $this->baseArrearQuery();
 
         return DataTables::of($studentInvoices)
             ->editColumn('amount', function (StudentInvoice $studentInvoice) {
@@ -91,48 +56,21 @@ class ReportArrearController extends Controller
             })
             ->addIndexColumn()
             ->with([
-                'total_arrear' => $this->filterArrearDt($studentInvoices, $request)->get()->sum('final_amount'),
+                'total_arrear' => $this->filterArrearDt($this->baseArrearQuery(), $request)->get()->sum('final_amount'),
                 'input' => $request->all()
             ])->toJson();
     }
 
-    /** Filter data list laporan tunggakan */
-    public function filterArrearDt($query, Request $request)
+    /** Query dasar laporan tunggakan */
+    protected function baseArrearQuery()
     {
-        $startDate = formatFromTo($request->input('from'), 'd/m/Y', 'Y-m-d 00:00:00');
-        $endDate = formatFromTo($request->input('to'), 'd/m/Y', 'Y-m-d 00:00:00');
+        $prefix = DB::getTablePrefix();
 
-        return $query
-            ->when($request->input('search.value'), function ($query) use ($request) {
-                $query->where(function ($query) use ($request) {
-                    $query
-                        ->where('nis', 'LIKE', '%' . $request->input('search.value') . '%')
-                        ->orWhere('fullname', 'LIKE', '%' . $request->input('search.value') . '%')
-                        ->orWhere('student_invoices.name', 'LIKE', '%' . $request->input('search.value') . '%')
-                        ->orWhere('student_invoices.amount', 'LIKE', '%' . $request->input('search.value') . '%')
-                        ->orWhere('due_date', 'LIKE', '%' . $request->input('search.value') . '%')
-                        ->orWhere('due_date_grade', 'LIKE', '%' . $request->input('search.value') . '%')
-                        ->orWhere('due_date_sub_grade', 'LIKE', '%' . $request->input('search.value') . '%');
-                });
-            })->when($request->input('academic_year'), function ($query) use ($request) {
-                $query->where('due_date_academic_year', $request->academic_year);
-            })->when($request->input('accountancy'), function ($query) use ($request) {
-                $query->where('accountancies.name', $request->accountancy);
-            })->when($startDate && $endDate, function ($query) use ($startDate, $endDate) {
-                $query
-                    ->whereDate('due_date', '>=', $startDate)
-                    ->whereDate('due_date', '<=', $endDate);
-            })->when($request->input('grade'), function ($query) use ($request) {
-                $query->where('due_date_grade', $request->grade);
-            })->when($request->input('sub_grade'), function ($query) use ($request) {
-                $query->where('due_date_sub_grade', $request->sub_grade);
-            });
-    }
+        $paySubquery = DB::table('student_invoice_transactions')
+            ->select('student_invoice_id', DB::raw('SUM(pay) as payed'))
+            ->groupBy('student_invoice_id');
 
-    /** Export data list laporan tunggakan */
-    public function exportArrear(Request $request)
-    {
-        $studentInvoices = StudentInvoice::query()
+        return StudentInvoice::query()
             ->valid()
             ->select([
                 'students.nis',
@@ -147,32 +85,60 @@ class ReportArrearController extends Controller
                 'student_invoices.status as status',
                 'student_invoices.payment_method as payment_method',
                 'accountancies.name as acc_name',
-                DB::raw('CASE
-                    WHEN tbr_student_invoices.payment_method = "installment" AND tbr_student_invoices.status = "unpaid"
-                        THEN tbr_student_invoices.amount - payed
-                    ELSE tbr_student_invoices.amount
-                END AS final_amount')
+                DB::raw("CASE
+                    WHEN {$prefix}student_invoices.payment_method = 'installment' AND {$prefix}student_invoices.status = 'unpaid'
+                        THEN {$prefix}student_invoices.amount - COALESCE(payed, 0)
+                    ELSE {$prefix}student_invoices.amount
+                END AS final_amount")
             ])
-            ->leftJoin('students', 'student_invoices.student_id', 'students.id')
-            ->leftJoin('student_grades', 'students.id', 'student_grades.student_id')
-            ->leftJoin('accountancies', 'student_invoices.accountancy_id', 'accountancies.id')
-            ->leftJoin(
-                DB::raw(
-                    '(
-                SELECT *, SUM(tbr_student_invoice_transactions.pay) as payed
-                FROM tbr_student_invoice_transactions
-                GROUP by student_invoice_id)
-                AS student_invoice_transactions'
-                ),
-                function ($query) {
-                    $query->on('student_invoices.id', '=', 'student_invoice_id');
-                }
-            )
+            ->leftJoin('students', 'student_invoices.student_id', '=', 'students.id')
+            ->leftJoin('student_grades', 'student_invoices.student_grade_id', '=', 'student_grades.id')
+            ->leftJoin('accountancies', 'student_invoices.accountancy_id', '=', 'accountancies.id')
+            ->leftJoinSub($paySubquery, 'student_invoice_transactions', function ($join) {
+                $join->on('student_invoices.id', '=', 'student_invoice_transactions.student_invoice_id');
+            })
             ->where('student_invoices.due_date', '<', now())
-            ->where('student_invoices.status', 'unpaid')
-            ->groupBy('student_invoices.id');
+            ->where('student_invoices.status', 'unpaid');
+    }
 
-        $report_arrears = $this->filterArrearDt($studentInvoices, $request)->get();
+    /** Filter data list laporan tunggakan */
+    public function filterArrearDt($query, Request $request)
+    {
+        $startDate = formatFromTo($request->input('from'), 'd/m/Y', 'Y-m-d 00:00:00');
+        $endDate = formatFromTo($request->input('to'), 'd/m/Y', 'Y-m-d 00:00:00');
+
+        return $query
+            ->when($request->input('search.value'), function ($query) use ($request) {
+                $search = $request->input('search.value');
+                $query->where(function ($query) use ($search) {
+                    $query
+                        ->where('students.nis', 'LIKE', '%' . $search . '%')
+                        ->orWhere('student_grades.fullname', 'LIKE', '%' . $search . '%')
+                        ->orWhere('student_invoices.name', 'LIKE', '%' . $search . '%')
+                        ->orWhere('student_invoices.amount', 'LIKE', '%' . $search . '%')
+                        ->orWhere('student_invoices.due_date', 'LIKE', '%' . $search . '%')
+                        ->orWhere('student_invoices.due_date_grade', 'LIKE', '%' . $search . '%')
+                        ->orWhere('student_invoices.due_date_sub_grade', 'LIKE', '%' . $search . '%');
+                });
+            })->when($request->input('academic_year'), function ($query) use ($request) {
+                $query->where('student_invoices.due_date_academic_year', $request->academic_year);
+            })->when($request->input('accountancy'), function ($query) use ($request) {
+                $query->where('accountancies.name', $request->accountancy);
+            })->when($startDate && $endDate, function ($query) use ($startDate, $endDate) {
+                $query
+                    ->whereDate('student_invoices.due_date', '>=', $startDate)
+                    ->whereDate('student_invoices.due_date', '<=', $endDate);
+            })->when($request->input('grade'), function ($query) use ($request) {
+                $query->where('student_invoices.due_date_grade', $request->grade);
+            })->when($request->input('sub_grade'), function ($query) use ($request) {
+                $query->where('student_invoices.due_date_sub_grade', $request->sub_grade);
+            });
+    }
+
+    /** Export data list laporan tunggakan */
+    public function exportArrear(Request $request)
+    {
+        $report_arrears = $this->filterArrearDt($this->baseArrearQuery(), $request)->get();
 
         return Excel::download(new ArrearReportExport($report_arrears, $request->all()), 'Laporan Tunggakan Pembayaran Santri.xlsx');
     }
