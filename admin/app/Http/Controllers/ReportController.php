@@ -41,38 +41,7 @@ class ReportController extends Controller
 
     public function detailList(Request $request)
     {
-        $report_details = StudentTransaction::query()
-            ->where('student_transactions.status', 'valid')
-            ->join('student_invoice_transactions', 'student_transactions.id', 'student_invoice_transactions.student_transaction_id')
-            ->join('student_invoices', 'student_invoice_transactions.student_invoice_id', 'student_invoices.id')
-            ->join('student_grades', 'student_transactions.student_grade_id', 'student_grades.id')
-            ->join('students', 'student_grades.student_id', 'students.id')
-            ->select([
-                'student_transaction_code',
-                'nis',
-                'fullname',
-                'student_transactions.amount',
-                'grade',
-                'sub_grade',
-                'current_academic_year',
-                DB::raw(
-                    "STRING_AGG(tbr_student_invoices.name, ', ') as description"
-                ),
-                'student_transactions.created_at',
-                'paid_at'
-            ])
-            ->groupBy([
-                'student_transactions.id',
-                'student_transaction_code',
-                'nis',
-                'fullname',
-                'student_transactions.amount',
-                'grade',
-                'sub_grade',
-                'current_academic_year',
-                'student_transactions.created_at',
-                'paid_at',
-            ])
+        $report_details = $this->baseDetailQuery()
             ->when(!$request->input('order'), function ($query) {
                 $query->orderBy('student_transactions.created_at');
             });
@@ -114,9 +83,50 @@ class ReportController extends Controller
             })
             ->rawColumns(['student_transaction_code', 'description'])
             ->with([
-                'total_income' => $this->filterDetailDt($report_details, $request)->get()->sum('amount'),
+                'total_income' => $this->filterDetailDt($this->baseDetailQuery(), $request)->get()->sum('amount'),
                 'input' => $request->all()
             ])->toJson();
+    }
+
+    protected function baseDetailQuery()
+    {
+        $driver = DB::connection()->getDriverName();
+        $prefix = DB::getTablePrefix();
+
+        $descriptionRaw = $driver === 'pgsql'
+            ? "STRING_AGG({$prefix}student_invoices.name, ', ') as description"
+            : "GROUP_CONCAT({$prefix}student_invoices.name SEPARATOR ', ') as description";
+
+        return StudentTransaction::query()
+            ->where('student_transactions.status', 'valid')
+            ->join('student_invoice_transactions', 'student_transactions.id', '=', 'student_invoice_transactions.student_transaction_id')
+            ->join('student_invoices', 'student_invoice_transactions.student_invoice_id', '=', 'student_invoices.id')
+            ->join('student_grades', 'student_transactions.student_grade_id', '=', 'student_grades.id')
+            ->join('students', 'student_grades.student_id', '=', 'students.id')
+            ->select([
+                'student_transaction_code',
+                'nis',
+                'fullname',
+                'student_transactions.amount',
+                'grade',
+                'sub_grade',
+                'current_academic_year',
+                DB::raw($descriptionRaw),
+                'student_transactions.created_at',
+                'paid_at'
+            ])
+            ->groupBy([
+                'student_transactions.id',
+                'student_transaction_code',
+                'nis',
+                'fullname',
+                'student_transactions.amount',
+                'grade',
+                'sub_grade',
+                'current_academic_year',
+                'student_transactions.created_at',
+                'paid_at',
+            ]);
     }
 
     protected function filterDetailDt($query, Request $request)
@@ -149,26 +159,7 @@ class ReportController extends Controller
 
     public function exportDetail(Request $request)
     {
-        $query_report_details = StudentTransaction::query()
-            ->where('student_transactions.status', 'valid')
-            ->join('student_invoice_transactions', 'student_transactions.id', 'student_invoice_transactions.student_transaction_id')
-            ->join('student_invoices', 'student_invoice_transactions.student_invoice_id', 'student_invoices.id')
-            ->join('student_grades', 'student_transactions.student_grade_id', 'student_grades.id')
-            ->join('students', 'student_grades.student_id', 'students.id')
-            ->select([
-                'student_transaction_code',
-                'nis',
-                'fullname',
-                'student_transactions.amount',
-                'grade',
-                'sub_grade',
-                DB::raw(
-                    'GROUP_CONCAT(tbr_student_invoices.name separator ", ") as description'
-                ),
-                'student_transactions.created_at',
-                'paid_at'
-            ])
-            ->groupBy('student_transactions.id')
+        $query_report_details = $this->baseDetailQuery()
             ->orderBy('student_transactions.created_at');
 
         $report_details = $this->filterDetailDt($query_report_details, $request)->get();
