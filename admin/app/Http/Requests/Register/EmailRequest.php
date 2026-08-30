@@ -82,7 +82,7 @@ class EmailRequest extends FormRequest
      */
     protected function viewResponse(Validator $validator)
     {
-        $academic_year = DB::table('academic_years')->where('status', 1);
+        $academic_year = DB::table('academic_years')->where('status', true);
 
         return view('register.email', [
             'email' => session('email-data'),

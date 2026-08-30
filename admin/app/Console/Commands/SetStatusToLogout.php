@@ -43,7 +43,10 @@ class SetStatusToLogout extends Command
         $auth_logs = AuthenticationLog::query()
             ->where('login_at', '<=', now()->startOfDay())
             ->where('login_status', 'Logged In')
-            ->where('remember_me', 0)->get();
+            ->where(function ($query) {
+                $query->where('remember_me', '0')
+                    ->orWhereNull('remember_me');
+            })->get();
 
         foreach ($auth_logs as $auth_log) {
             $auth_log->duration = Carbon::parse($auth_log->login_at)->diffAsCarbonInterval();

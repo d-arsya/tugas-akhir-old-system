@@ -19,6 +19,7 @@ use App\Traits\Imports\ReusableColumnData;
 use Maatwebsite\Excel\Concerns\WithEvents;
 use Maatwebsite\Excel\Events\BeforeImport;
 use App\Http\Traits\Requests\PersonalRequest;
+use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Concerns\SkipsFailures;
 use Maatwebsite\Excel\Concerns\SkipsEmptyRows;
 use Maatwebsite\Excel\Concerns\SkipsOnFailure;
@@ -273,6 +274,14 @@ class RegistrantsImport implements ToModel, WithValidation, SkipsEmptyRows, With
             {
                 if (!empty($this->disease_histories)) {
                     $this->insertDiseaseHistory();
+                }
+
+                if (DB::getDriverName() === 'pgsql') {
+                    $prefix = DB::getTablePrefix();
+                    foreach (['registrants', 'disease_histories'] as $table) {
+                        $fullTable = $prefix . $table;
+                        DB::statement("SELECT setval(pg_get_serial_sequence('{$fullTable}', 'id'), COALESCE((SELECT MAX(id) FROM {$fullTable}), 1))");
+                    }
                 }
             }
         ];

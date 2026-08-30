@@ -26,22 +26,25 @@ class DbGone
 
             return $next($request);
         } catch (\Throwable $th) {
-            $servername = config('database.connections.pgsql.host');
-            $username = config('database.connections.pgsql.username');
-            $password = config('database.connections.pgsql.password');
-            $db_name = config('database.connections.mysql.database');
+            $driver = config('database.default');
 
-            // Create connection
-            $conn = new mysqli($servername, $username, $password);
-            // Check connection
-            if ($conn->connect_error) {
-                return response()->json("Connection failed: " . $conn->connect_error);
+            if ($driver === 'pgsql') {
+                $connConfig = config('database.connections.pgsql');
+                $dsn = "pgsql:host={$connConfig['host']};port={$connConfig['port']};dbname=postgres";
+                try {
+                    $pdo = new \PDO($dsn, $connConfig['username'], $connConfig['password']);
+                    $pdo->exec("CREATE DATABASE \"{$connConfig['database']}\"");
+                } catch (\Throwable $e) {
+                    return response()->json("Connection failed: " . $e->getMessage());
+                }
+            } else {
+                $connConfig = config('database.connections.mysql');
+                $conn = new mysqli($connConfig['host'] ?? '127.0.0.1', $connConfig['username'], $connConfig['password']);
+                if ($conn->connect_error) {
+                    return response()->json("Connection failed: " . $conn->connect_error);
+                }
+                $conn->query("CREATE DATABASE " . $connConfig['database']);
             }
-
-            // Create database
-            $sql = "CREATE DATABASE " . $db_name;
-
-            $conn->query($sql);
 
             // Roll back all migrations and migrate them again
             Artisan::call('migrate:refresh');

@@ -43,15 +43,28 @@ class BackupDB extends Command
     public function handle()
     {
         $db_name = config('app.name') . '_' . formatDate(now(), 'd_m_Y_H_i_s') . '.sql';
+        $driver = config('database.default');
 
-        \Spatie\DbDumper\Databases\MySql::create()
-            ->setDbName(config('database.connections.mysql.database'))
-            ->setUserName(config('database.connections.mysql.username'))
-            ->setPassword(config('database.connections.mysql.password'))
-            ->setHost(config('database.connections.mysql.host'))
-            ->setPort(config('database.connections.mysql.port'))
-            ->addExtraOption('--skip-ssl')
-            ->dumpToFile(Storage::path('public/' . $db_name));
+        if ($driver === 'pgsql') {
+            $conn = config('database.connections.pgsql');
+            \Spatie\DbDumper\Databases\PostgreSql::create()
+                ->setDbName($conn['database'])
+                ->setUserName($conn['username'])
+                ->setPassword($conn['password'])
+                ->setHost($conn['host'])
+                ->setPort($conn['port'])
+                ->dumpToFile(Storage::path('public/' . $db_name));
+        } else {
+            $conn = config('database.connections.mysql');
+            \Spatie\DbDumper\Databases\MySql::create()
+                ->setDbName($conn['database'])
+                ->setUserName($conn['username'])
+                ->setPassword($conn['password'])
+                ->setHost($conn['host'])
+                ->setPort($conn['port'])
+                ->addExtraOption('--skip-ssl')
+                ->dumpToFile(Storage::path('public/' . $db_name));
+        }
 
         $this->sendEmailBackup(Storage::path('public/' . $db_name));
 

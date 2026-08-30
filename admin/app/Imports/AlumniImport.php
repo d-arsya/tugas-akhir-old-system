@@ -18,6 +18,7 @@ use App\Traits\Imports\ReusableColumnData;
 use Maatwebsite\Excel\Concerns\WithEvents;
 use Maatwebsite\Excel\Events\BeforeImport;
 use App\Http\Traits\Requests\PersonalRequest;
+use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Concerns\SkipsFailures;
 use Maatwebsite\Excel\Concerns\SkipsOnFailure;
 use Maatwebsite\Excel\Concerns\WithHeadingRow;
@@ -194,6 +195,14 @@ class AlumniImport implements ToModel, WithValidation, WithHeadingRow, WithEvent
             AfterImport::class => function (AfterImport $event)
             {
                 DiseaseHistory::insert($this->disease_historeis);
+
+                if (DB::getDriverName() === 'pgsql') {
+                    $prefix = DB::getTablePrefix();
+                    foreach (['alumnis', 'disease_histories'] as $table) {
+                        $fullTable = $prefix . $table;
+                        DB::statement("SELECT setval(pg_get_serial_sequence('{$fullTable}', 'id'), COALESCE((SELECT MAX(id) FROM {$fullTable}), 1))");
+                    }
+                }
             }
         ];
     }
