@@ -61,9 +61,14 @@ class StudentController extends Controller
      */
     public function academicYearList()
     {
-        $academic_years = AcademicYear::orderByRaw('CAST(SUBSTRING(year, 1, 4) AS integer) DESC')
-    ->orderBy('year', 'desc')
-    ->get();
+        $academic_years = AcademicYear::with('registrants')
+            ->get()
+            ->sortByDesc(function ($item) {
+                // Ambil 4 digit angka pertama jika ada
+                preg_match('/\d+/', $item->year, $matches);
+                return isset($matches[0]) ? (int)$matches[0] : 0;
+            })
+            ->values();
         $no = 0;
         $data = array();
         foreach ($academic_years as $index => $academic_year) {
