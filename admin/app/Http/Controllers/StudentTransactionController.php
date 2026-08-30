@@ -60,6 +60,8 @@ class StudentTransactionController extends Controller
         $orderDirection = $request->order[0]['dir'];
 
         if($request->ajax()) {
+            $prefix = DB::getTablePrefix();
+
             return datatables()->of(
                 StudentTransaction::query()
                 ->leftjoin('student_grades', 'student_transactions.student_grade_id', '=', 'student_grades.id')
@@ -71,7 +73,7 @@ class StudentTransactionController extends Controller
                     'student_transactions.paid_at as paid_at',
                     'student_transactions.student_transaction_code as student_transaction_code',
                     'student_transactions.amount as nominal',
-                    DB::raw('count(tbr_student_invoices.id) as item'),
+                    DB::raw("count({$prefix}student_invoices.id) as item"),
                     'student_transactions.desc as keterangan',
                     'students.nis as nomor_induk',
                     'student_grades.fullname as atas_nama',
@@ -80,7 +82,17 @@ class StudentTransactionController extends Controller
                 ])
                 ->where('student_transactions.status', 'valid')
                 ->orderBy($orderColumn, $orderDirection)
-                ->groupBy('student_transactions.student_transaction_code')
+                ->groupBy([
+                    'student_transactions.id',
+                    'student_transactions.paid_at',
+                    'student_transactions.student_transaction_code',
+                    'student_transactions.amount',
+                    'student_transactions.desc',
+                    'students.nis',
+                    'student_grades.fullname',
+                    'student_grades.grade',
+                    'student_grades.sub_grade',
+                ])
             )
             ->addIndexColumn()
             ->addColumn('id_pembayaran', function(StudentTransaction $transaction){
@@ -111,14 +123,15 @@ class StudentTransactionController extends Controller
             ->filter(function ($query) use ($request) {
                 if (!empty($request->input('search.value'))) {
                     Log::info("jalan atas");
+                    $search = $request->input('search.value');
                     $query
-                        ->where('student_transactions.student_transaction_code', 'LIKE', '%' . $request->input('search.value') . '%')
-                        ->orWhere('student_transactions.amount', 'LIKE', '%' . $request->input('search.value') . '%')
-                        ->orWhere('student_transactions.desc', 'LIKE', '%' . $request->input('search.value') . '%')
-                        ->orWhere('student_grades.fullname', 'LIKE', '%' . $request->input('search.value') . '%')
-                        ->orWhere('student_grades.grade', 'LIKE', '%' . $request->input('search.value') . '%')
-                        ->orWhere('student_grades.sub_grade', 'LIKE', '%' . $request->input('search.value') . '%')
-                        ->orWhere('students.nis', 'LIKE', '%' . $request->input('search.value') . '%');
+                        ->where('student_transactions.student_transaction_code', 'LIKE', '%' . $search . '%')
+                        ->orWhereRaw("CAST(student_transactions.amount AS TEXT) LIKE ?", ['%' . $search . '%'])
+                        ->orWhere('student_transactions.desc', 'LIKE', '%' . $search . '%')
+                        ->orWhere('student_grades.fullname', 'LIKE', '%' . $search . '%')
+                        ->orWhere('student_grades.grade', 'LIKE', '%' . $search . '%')
+                        ->orWhere('student_grades.sub_grade', 'LIKE', '%' . $search . '%')
+                        ->orWhere('students.nis', 'LIKE', '%' . $search . '%');
                 }
                 else if(!empty($request->input('from'))) {
                     $startDate = formatFromTo($request->input('from'),'d/m/Y', 'Y-m-d 00:00:00');

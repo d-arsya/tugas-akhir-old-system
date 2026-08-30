@@ -36,10 +36,12 @@ class EwalletTransactionHistoryController extends Controller
     public function list(Request $request): JsonResponse
     {
         try {
+            $prefix = DB::getTablePrefix();
+
             return DataTables::of(
                 EwalletTransaction::select(
                     'ewallet_transactions.*',
-                    DB::raw('SUM(tbr_ewallet_transaction_items.price) as total_items_price')
+                    DB::raw("SUM({$prefix}ewallet_transaction_items.price) as total_items_price")
                 )
                     ->leftJoin('ewallet_transaction_items', 'ewallet_transactions.id', 'ewallet_transaction_items.ewallet_transaction_id')
                     ->groupBy('ewallet_transactions.id')

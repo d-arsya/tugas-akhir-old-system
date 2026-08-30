@@ -51,6 +51,7 @@ class StudentInvoiceController extends Controller
 
         $orderColumn = $this->orderCol($request);
         $orderDirection = $request->order[0]['dir'];
+        $prefix = DB::getTablePrefix();
 
         return datatables()->of(
             StudentGrade::query()
@@ -65,12 +66,21 @@ class StudentInvoiceController extends Controller
                     'student_grades.guardian_fullname as guardian_name',
                     'student_grades.grade as kelas',
                     'student_grades.sub_grade as sub_kelas',
-                    DB::raw('count(CASE WHEN tbr_student_invoices.validity_status = "1" THEN tbr_student_invoices.validity_status END) as tagihan'),
-                    DB::raw('count(CASE WHEN tbr_student_invoices.status = "unpaid" AND tbr_student_invoices.validity_status = "1" THEN tbr_student_invoices.validity_status END) as blm_lunas'),
+                    DB::raw("count(CASE WHEN {$prefix}student_invoices.validity_status = '1' THEN {$prefix}student_invoices.validity_status END) as tagihan"),
+                    DB::raw("count(CASE WHEN {$prefix}student_invoices.status = 'unpaid' AND {$prefix}student_invoices.validity_status = '1' THEN {$prefix}student_invoices.validity_status END) as blm_lunas"),
                 ])
                 ->where('student_grades.grade_status', '=', 'active')
                 ->orderBy($orderColumn, $orderDirection)
-                ->groupBy(DB::Raw('IFNULL( tbr_students.nis , 0 )'))
+                ->groupBy([
+                    'student_grades.id',
+                    'students.id',
+                    'students.nis',
+                    'student_grades.fullname',
+                    'student_grades.father_fullname',
+                    'student_grades.guardian_fullname',
+                    'student_grades.grade',
+                    'student_grades.sub_grade',
+                ])
         )
             ->addIndexColumn()
             ->addColumn('ortu_wali', function (StudentGrade $studentGrade) {
@@ -218,6 +228,7 @@ class StudentInvoiceController extends Controller
 
         $paid_button = $request->input('paid');
         $unpaid_button = $request->input('unpaid');
+        $prefix = DB::getTablePrefix();
 
         return datatables()->of(
             StudentInvoice::query()
@@ -232,7 +243,7 @@ class StudentInvoiceController extends Controller
                     'student_invoices.status as status_biaya',
                     'student_invoices.payment_method as method_biaya',
                     'student_invoices.unique_id',
-                    DB::raw('IFNULL(SUM(CASE WHEN tbr_student_transactions.status = "valid" THEN tbr_student_invoice_transactions.pay ELSE 0 END), 0) as dibayar_tagihan'),
+                    DB::raw("COALESCE(SUM(CASE WHEN {$prefix}student_transactions.status = 'valid' THEN {$prefix}student_invoice_transactions.pay ELSE 0 END), 0) as dibayar_tagihan"),
                     'student_invoices.due_date as due_date',
                 ])
                 ->where('student_grades.id', $studentGrade->id)
@@ -318,12 +329,13 @@ class StudentInvoiceController extends Controller
             })
             ->filter(function ($query) use ($request) {
                 if (!empty($request->input('search.value'))) {
+                    $search = $request->input('search.value');
                     $query
-                        ->where('student_invoices.name', 'LIKE', '%' . $request->input('search.value') . '%')
-                        ->orWhere('student_invoices.amount', 'LIKE', '%' . $request->input('search.value') . '%')
-                        ->orWhere('student_invoices.status', 'LIKE', '%' . $request->input('search.value') . '%')
-                        ->orWhere('student_invoices.payment_method', 'LIKE', '%' . $request->input('search.value') . '%')
-                        ->orWhere('student_invoices.due_date', 'LIKE', '%' . $request->input('search.value') . '%');
+                        ->where('student_invoices.name', 'LIKE', '%' . $search . '%')
+                        ->orWhereRaw("CAST(student_invoices.amount AS TEXT) LIKE ?", ['%' . $search . '%'])
+                        ->orWhere('student_invoices.status', 'LIKE', '%' . $search . '%')
+                        ->orWhere('student_invoices.payment_method', 'LIKE', '%' . $search . '%')
+                        ->orWhereRaw("CAST(student_invoices.due_date AS TEXT) LIKE ?", ['%' . $search . '%']);
                 } else if (!empty($request->input('cost'))) {
                     Log::info($request->input('cost'));
                     $query

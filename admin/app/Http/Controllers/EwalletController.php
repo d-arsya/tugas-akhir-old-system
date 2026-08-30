@@ -114,6 +114,7 @@ class EwalletController extends Controller
 
         $start = $request->input('start');
         $limit = $request->input('length');
+        $prefix = DB::getTablePrefix();
 
         $ewallet = Ewallet::select([
             'ewallets.id',
@@ -121,11 +122,11 @@ class EwalletController extends Controller
             'ewallets.ewalletable_id',
             'ewallets.ewalletable_type',
             'ewallets.is_active',
-            DB::raw('CASE
-                WHEN tbr_ewallets.ewalletable_type = "App\Models\Student" THEN tbr_student_grades.fullname
-                ELSE tbr_merchants.name
-            END as ewallet_user_name'),
-            DB::raw('COUNT(tbr_ewallet_transactions.id) as ewallet_transactions_count'),
+            DB::raw("CASE
+                WHEN {$prefix}ewallets.ewalletable_type = 'App\\Models\\Student' THEN {$prefix}student_grades.fullname
+                ELSE {$prefix}merchants.name
+            END as ewallet_user_name"),
+            DB::raw("COUNT({$prefix}ewallet_transactions.id) as ewallet_transactions_count"),
         ])
             ->leftJoin('ewallet_transactions', 'ewallets.id', '=', 'ewallet_transactions.ewallet_id')
             ->leftJoin('ewallet_transaction_details', 'ewallet_transactions.id', '=', 'ewallet_transaction_details.ewallet_transaction_id')
@@ -141,7 +142,7 @@ class EwalletController extends Controller
                 $join->on('ewallets.ewalletable_id', '=', 'merchants.id')
                     ->where('ewallets.ewalletable_type', 'App\Models\Merchant');
             })
-            ->groupBy('ewallets.id');
+            ->groupBy(['ewallets.id', 'student_grades.fullname', 'merchants.name']);
 
         $data['recordsTotal'] = $ewallet->get()->count();
 
@@ -184,6 +185,8 @@ class EwalletController extends Controller
 
     public function ewalletListAmar(Request $request)
     {
+        $prefix = DB::getTablePrefix();
+
         return datatables()->of(
             Ewallet::select([
                 'ewallets.id',
@@ -193,7 +196,7 @@ class EwalletController extends Controller
                 'ewallets.ewalletable_name',
                 'ewallets.is_active',
                 'ewallets.total_balance',
-                DB::raw('COUNT(tbr_ewallet_transactions.id) as ewallet_transactions_count'),
+                DB::raw("COUNT({$prefix}ewallet_transactions.id) as ewallet_transactions_count"),
             ])
                 ->leftJoin('ewallet_transactions', 'ewallets.id', '=', 'ewallet_transactions.ewallet_id')
                 ->groupBy('ewallets.id')

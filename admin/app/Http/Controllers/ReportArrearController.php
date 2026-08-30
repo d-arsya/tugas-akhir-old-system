@@ -115,8 +115,8 @@ class ReportArrearController extends Controller
                         ->where('students.nis', 'LIKE', '%' . $search . '%')
                         ->orWhere('student_grades.fullname', 'LIKE', '%' . $search . '%')
                         ->orWhere('student_invoices.name', 'LIKE', '%' . $search . '%')
-                        ->orWhere('student_invoices.amount', 'LIKE', '%' . $search . '%')
-                        ->orWhere('student_invoices.due_date', 'LIKE', '%' . $search . '%')
+                        ->orWhereRaw("CAST(student_invoices.amount AS TEXT) LIKE ?", ['%' . $search . '%'])
+                        ->orWhereRaw("CAST(student_invoices.due_date AS TEXT) LIKE ?", ['%' . $search . '%'])
                         ->orWhere('student_invoices.due_date_grade', 'LIKE', '%' . $search . '%')
                         ->orWhere('student_invoices.due_date_sub_grade', 'LIKE', '%' . $search . '%');
                 });

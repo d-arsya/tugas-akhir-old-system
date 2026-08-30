@@ -106,10 +106,11 @@ class LocationController extends Controller
             })
             ->filter(function ($query) {
                 if (!empty(request()->input('search.value'))) {
+                    $search = request()->input('search.value');
                     $query
-                        ->where('districts.id', 'LIKE', '%' . request()->input('search.value') . '%')
-                        ->orWhere('districts.name', 'LIKE', '%' . request()->input('search.value') . '%')
-                        ->orWhere('regencies.name', 'LIKE', '%' . request()->input('search.value') . '%');
+                        ->whereRaw("CAST(districts.id AS TEXT) LIKE ?", ['%' . $search . '%'])
+                        ->orWhere('districts.name', 'LIKE', '%' . $search . '%')
+                        ->orWhere('regencies.name', 'LIKE', '%' . $search . '%');
                 }
             })
             ->rawColumns(['copy'])->make(true);

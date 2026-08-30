@@ -135,15 +135,16 @@ class ReportController extends Controller
         $endDate = formatFromTo($request->input('to'), 'd/m/Y', 'Y-m-d 00:00:00');
 
         return $query->when($request->input('search.value'), function ($query) use ($request) {
-            $query->where(function ($query) use ($request) {
+            $search = $request->input('search.value');
+            $query->where(function ($query) use ($search) {
                 $query
-                    ->where('student_transactions.student_transaction_code', 'LIKE', '%' . $request->input('search.value') . '%')
-                    ->orWhere('student_transactions.amount', 'LIKE', '%' . $request->input('search.value') . '%')
-                    ->orWhere('student_transactions.desc', 'LIKE', '%' . $request->input('search.value') . '%')
-                    ->orWhere('student_grades.fullname', 'LIKE', '%' . $request->input('search.value') . '%')
-                    ->orWhere('student_grades.grade', 'LIKE', '%' . $request->input('search.value') . '%')
-                    ->orWhere('student_grades.sub_grade', 'LIKE', '%' . $request->input('search.value') . '%')
-                    ->orWhere('students.nis', 'LIKE', '%' . $request->input('search.value') . '%');
+                    ->where('student_transactions.student_transaction_code', 'LIKE', '%' . $search . '%')
+                    ->orWhereRaw("CAST(student_transactions.amount AS TEXT) LIKE ?", ['%' . $search . '%'])
+                    ->orWhere('student_transactions.desc', 'LIKE', '%' . $search . '%')
+                    ->orWhere('student_grades.fullname', 'LIKE', '%' . $search . '%')
+                    ->orWhere('student_grades.grade', 'LIKE', '%' . $search . '%')
+                    ->orWhere('student_grades.sub_grade', 'LIKE', '%' . $search . '%')
+                    ->orWhere('students.nis', 'LIKE', '%' . $search . '%');
             });
         })->when($request->input('academic_year'), function ($query) use ($request) {
             $query->where('current_academic_year', $request->academic_year);

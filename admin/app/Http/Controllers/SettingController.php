@@ -153,12 +153,27 @@ class SettingController extends Controller
     public function downloadDB()
     {
         $db_name = config('app.name') . '_' . formatDate(now(), 'd_m_Y_H_i_s') . '.sql';
+        $driver = config('database.default');
 
-        \Spatie\DbDumper\Databases\MySql::create()
-            ->setDbName(config('database.connections.mysql.database'))
-            ->setUserName(config('database.connections.mysql.username'))
-            ->setPassword(config('database.connections.mysql.password'))
-            ->dumpToFile(Storage::path('public/' . $db_name));
+        if ($driver === 'pgsql') {
+            $conn = config('database.connections.pgsql');
+            \Spatie\DbDumper\Databases\PostgreSql::create()
+                ->setDbName($conn['database'])
+                ->setUserName($conn['username'])
+                ->setPassword($conn['password'])
+                ->setHost($conn['host'])
+                ->setPort($conn['port'])
+                ->dumpToFile(Storage::path('public/' . $db_name));
+        } else {
+            $conn = config('database.connections.mysql');
+            \Spatie\DbDumper\Databases\MySql::create()
+                ->setDbName($conn['database'])
+                ->setUserName($conn['username'])
+                ->setPassword($conn['password'])
+                ->setHost($conn['host'] ?? '127.0.0.1')
+                ->setPort($conn['port'] ?? 3306)
+                ->dumpToFile(Storage::path('public/' . $db_name));
+        }
 
         return response()
             ->download(Storage::path('public/' . $db_name))
