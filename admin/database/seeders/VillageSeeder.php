@@ -124,6 +124,7 @@ class VillageSeeder extends Seeder
 
                                 if ($districtId) {
                                     $name = trim((string) $record['village']);
+                                    $code = trim((string) $record['code']);
 
                                     if ($name !== '') {
                                         $uniqueKey = $districtId . '|' . strtolower($name);
@@ -132,6 +133,9 @@ class VillageSeeder extends Seeder
                                             $insertRows[$uniqueKey] = [
                                                 'district_id' => $districtId,
                                                 'name' => $name,
+                                                'code' => $code,
+                                                'created_at' => now(),
+                                                'updated_at' => now(),
                                             ];
                                         }
                                     }

@@ -17,6 +17,7 @@ class CreateVillagesTable extends Migration
             $table->id();
             $table->unsignedBigInteger('district_id');
             $table->string('name')->nullable();
+            $table->string('code')->nullable();
             $table->timestamps();
 
             $table->index('district_id');
