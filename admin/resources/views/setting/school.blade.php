@@ -45,7 +45,7 @@
                                     <div
                                         class="tbr_logo_preview"
                                         id="logoPreview"
-                                        style="background-image: url('{{ Storage::url($school->logo) }}')">
+                                        style="background-image: url('{{ storage_url($school->logo) }}')">
                                     </div>
                                 @endif
                                 <div
@@ -83,7 +83,7 @@
                                     <div
                                         class="tbr_favicon_preview"
                                         id="faviconPreview"
-                                        style="background-image: url('{{ Storage::url($school->favicon) }}')">
+                                        style="background-image: url('{{ storage_url($school->favicon) }}')">
                                     </div>
                                 @endif
                                 <div

@@ -3,7 +3,7 @@
         <div class="card tbr_card mb-4">
             <div class="card-body p-4">
                 <div class="tbr_user_image">
-                    <img src="{{ optional($student->studentGrades()->firstwhere('grade_status', 'active'))->attach_photo ? Storage::url($student->studentGrades()->firstwhere('grade_status', 'active')->attach_photo) : asset('assets/svg/etc/No-Photo.svg') }}"
+                    <img src="{{ optional($student->studentGrades()->firstwhere('grade_status', 'active'))->attach_photo ? storage_url($student->studentGrades()->firstwhere('grade_status', 'active')->attach_photo) : asset('assets/svg/etc/No-Photo.svg') }}"
                         alt="{{ optional($student->studentGrades()->firstwhere('grade_status', 'active'))->fullname }}">
                     <span class="tbr_label tbr_label_center tbr_label-solid-primary">Santri</span>
                     @if ($ewallet->is_active)

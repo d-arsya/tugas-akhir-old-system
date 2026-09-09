@@ -135,7 +135,7 @@
                         </label>
                         <div class="col-lg-8">
                             @if($merchant->photo)
-                            <img id="preview-merchant-photo" src="{{ config('app.merchant_url') . '/storage/' . $merchant->photo }}"
+                            <img id="preview-merchant-photo" src="{{ storage_url($merchant->photo, config('app.merchant_url')) }}"
                             class="rounded-circle object-fit-cover ms-5" width="90px" height="90px">
                             @else
                             <img id="preview-merchant-photo" src="{{ asset("/assets/svg/etc/ic_no-photo.svg") }}"

@@ -5,7 +5,7 @@
 @if ($setting_school->logo == null)
     {{ config('app.name') }}
 @else
-    <img src="{{ config('app.url') . Storage::url($setting_school->logo) }}" alt="{{ config('app.name') }}">
+    <img src="{{ storage_url($setting_school->logo, config('app.url')) }}" alt="{{ config('app.name') }}">
 @endif
 @endcomponent
 @endslot

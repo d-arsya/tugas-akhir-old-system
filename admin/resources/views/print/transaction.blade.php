@@ -9,7 +9,7 @@
         <meta name="msvalidate.01" content="" />
         <meta name="robots" content="">
         <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-        <link rel="shortcut icon" href="{{ $setting_school->favicon ? Storage::url($setting_school->favicon) : null }}" type="image/x-icon" />
+        <link rel="shortcut icon" href="{{ $setting_school->favicon ? storage_url($setting_school->favicon) : null }}" type="image/x-icon" />
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
@@ -235,7 +235,7 @@
                     <div class="col-xs-3">
                         <div class="company-info">
                             @if ($setting_school->logo)
-                                <img class="mb-1" src="{{ Storage::url($setting_school->logo) }}" alt="{{ $setting_school->name }}">
+                                <img class="mb-1" src="{{ storage_url($setting_school->logo) }}" alt="{{ $setting_school->name }}">
                             @else
                                 <h2 class="tbr_brand_heading">{{ config('app.name') }}</h2>
                             @endif

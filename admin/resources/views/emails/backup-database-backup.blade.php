@@ -3,7 +3,7 @@
 @slot('header')
 @component('mail::header', ['url' => config('app.url')])
 @if ($setting_school->logo)
-<img src="{{ config('app.url') . Storage::url($setting_school->logo) }}" alt="{{ $setting_school->name }}">
+<img src="{{ storage_url($setting_school->logo, config('app.url')) }}" alt="{{ $setting_school->name }}">
 @else
 <p>{{ config('app.name') }}</p>
 @endif

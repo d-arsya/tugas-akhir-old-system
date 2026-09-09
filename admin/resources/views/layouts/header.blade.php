@@ -2,7 +2,7 @@
     <div class="logo-container">
         <a href="{{ url('/') }}" class="logo">
             @if ($setting_school->logo)
-                <img src="{{ Storage::url($setting_school->logo) }}" alt="{{ $setting_school->name }}">
+                <img src="{{ storage_url($setting_school->logo) }}" alt="{{ $setting_school->name }}">
             @else
                 <h2>{{ config('app.name') }}</h1>
             @endif

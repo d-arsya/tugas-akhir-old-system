@@ -67,7 +67,7 @@ class MerchantService
             return "<div class=\"tbr_dt_photo\" style=\"background-image: url(" . asset('assets/svg/etc/No-Photo.svg') . ")\"></div>";
         }
 
-        return "<div class=\"tbr_dt_photo\" style=\"background-image: url(" . Storage::url($url) . ")\"></div>";
+        return "<div class=\"tbr_dt_photo\" style=\"background-image: url(" . storage_url($url) . ")\"></div>";
     }
 
     /**

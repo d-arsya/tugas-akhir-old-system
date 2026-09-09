@@ -12,7 +12,7 @@
             <div class="card tbr_card mb-4">
                 <div class="card-body p-4">
                     <div class="tbr_user_image">
-                        <img src="{{ $student->studentGradesTrashed()->firstwhere('grade_status', 'active')->attach_photo ? Storage::url($student->studentGradesTrashed()->firstwhere('grade_status', 'active')->attach_photo) : asset('assets/svg/etc/No-Photo.svg') }}" alt="{{ $student->studentGradesTrashed()->firstwhere('grade_status', 'active')->fullname }}">
+                        <img src="{{ $student->studentGradesTrashed()->firstwhere('grade_status', 'active')->attach_photo ? storage_url($student->studentGradesTrashed()->firstwhere('grade_status', 'active')->attach_photo) : asset('assets/svg/etc/No-Photo.svg') }}" alt="{{ $student->studentGradesTrashed()->firstwhere('grade_status', 'active')->fullname }}">
                         <span class="tbr_label tbr_label-solid-primary">{{ $student->academicYear->year }}</span>
                     </div>
 

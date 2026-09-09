@@ -102,7 +102,7 @@
                 <div class="row clearfix">
                     <div class="col-xs-6">
                         @if ($setting_school->logo)
-                            <img class="mb-1" src="{{ storage_path('app/public/'.$setting_school->logo) }}" alt="{{ $setting_school->name }}">
+                            <img class="mb-1" src="{{ storage_file_path($setting_school->logo) }}" alt="{{ $setting_school->name }}">
                         @else
                             <h2 class="tbr_brand_heading">{{ config('app.name') }}</h2>
                         @endif

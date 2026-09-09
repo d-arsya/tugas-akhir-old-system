@@ -43,7 +43,7 @@ Lihat contoh form pertama "attach_certificate" --}}
             <div class="tbr_attachment_preview d-flex justify-content-center align-items-center {{ !$registrant->registered_by_admin ? 'disabled' : '' }}">
                 @if ($registrant->attach_certificate)
                     <a
-                        href="{{ Storage::url($registrant->attach_certificate) }}"
+                        href="{{ storage_url($registrant->attach_certificate) }}"
                         target="_self"
                         download
                         data-toggle="tooltip"
@@ -73,7 +73,7 @@ Lihat contoh form pertama "attach_certificate" --}}
                 @endif
                 @if ($registrant->attach_certificate)
                     <a
-                        href="{{ Storage::url($registrant->attach_certificate) }}"
+                        href="{{ storage_url($registrant->attach_certificate) }}"
                         target="_blank"
                         data-toggle="tooltip"
                         data-placement="top"
@@ -146,7 +146,7 @@ Lihat contoh form pertama "attach_certificate" --}}
             <div class="tbr_attachment_preview d-flex justify-content-center align-items-center {{ !$registrant->registered_by_admin ? 'disabled' : '' }}">
                 @if ($registrant->attach_photo)
                     <a
-                        href="{{ Storage::url($registrant->attach_photo) }}"
+                        href="{{ storage_url($registrant->attach_photo) }}"
                         target="_self"
                         download
                         data-toggle="tooltip"
@@ -176,7 +176,7 @@ Lihat contoh form pertama "attach_certificate" --}}
                 @endif
                 @if ($registrant->attach_photo)
                     <a
-                        href="{{ Storage::url($registrant->attach_photo) }}"
+                        href="{{ storage_url($registrant->attach_photo) }}"
                         target="_blank"
                         data-toggle="tooltip"
                         data-placement="top"
@@ -250,7 +250,7 @@ Lihat contoh form pertama "attach_certificate" --}}
             <div class="tbr_attachment_preview d-flex justify-content-center align-items-center {{ !$registrant->registered_by_admin ? 'disabled' : '' }}">
                 @if ($registrant->attach_family_card)
                     <a
-                        href="{{ Storage::url($registrant->attach_family_card) }}"
+                        href="{{ storage_url($registrant->attach_family_card) }}"
                         target="_self"
                         download
                         data-toggle="tooltip"
@@ -280,7 +280,7 @@ Lihat contoh form pertama "attach_certificate" --}}
                 @endif
                 @if ($registrant->attach_family_card)
                     <a
-                        href="{{ Storage::url($registrant->attach_family_card) }}"
+                        href="{{ storage_url($registrant->attach_family_card) }}"
                         target="_blank"
                         data-toggle="tooltip"
                         data-placement="top"
@@ -353,7 +353,7 @@ Lihat contoh form pertama "attach_certificate" --}}
             <div class="tbr_attachment_preview d-flex justify-content-center align-items-center {{ !$registrant->registered_by_admin ? 'disabled' : '' }}">
                 @if ($registrant->attach_ksp)
                     <a
-                        href="{{ Storage::url($registrant->attach_ksp) }}"
+                        href="{{ storage_url($registrant->attach_ksp) }}"
                         target="_self"
                         download
                         data-toggle="tooltip"
@@ -383,7 +383,7 @@ Lihat contoh form pertama "attach_certificate" --}}
                 @endif
                 @if ($registrant->attach_ksp)
                     <a
-                        href="{{ Storage::url($registrant->attach_ksp) }}"
+                        href="{{ storage_url($registrant->attach_ksp) }}"
                         target="_blank"
                         data-toggle="tooltip"
                         data-placement="top"
@@ -456,7 +456,7 @@ Lihat contoh form pertama "attach_certificate" --}}
             <div class="tbr_attachment_preview d-flex justify-content-center align-items-center {{ !$registrant->registered_by_admin ? 'disabled' : '' }}">
                 @if ($registrant->attach_kip)
                     <a
-                        href="{{ Storage::url($registrant->attach_kip) }}"
+                        href="{{ storage_url($registrant->attach_kip) }}"
                         target="_self"
                         download
                         data-toggle="tooltip"
@@ -486,7 +486,7 @@ Lihat contoh form pertama "attach_certificate" --}}
                 @endif
                 @if ($registrant->attach_kip)
                     <a
-                        href="{{ Storage::url($registrant->attach_kip) }}"
+                        href="{{ storage_url($registrant->attach_kip) }}"
                         target="_blank"
                         data-toggle="tooltip"
                         data-placement="top"
@@ -559,7 +559,7 @@ Lihat contoh form pertama "attach_certificate" --}}
             <div class="tbr_attachment_preview d-flex justify-content-center align-items-center {{ !$registrant->registered_by_admin ? 'disabled' : '' }}">
                 @if ($registrant->attach_report_card)
                     <a
-                        href="{{ Storage::url($registrant->attach_report_card) }}"
+                        href="{{ storage_url($registrant->attach_report_card) }}"
                         target="_self"
                         download
                         data-toggle="tooltip"
@@ -589,7 +589,7 @@ Lihat contoh form pertama "attach_certificate" --}}
                 @endif
                 @if ($registrant->attach_report_card)
                     <a
-                        href="{{ Storage::url($registrant->attach_report_card) }}"
+                        href="{{ storage_url($registrant->attach_report_card) }}"
                         target="_blank"
                         data-toggle="tooltip"
                         data-placement="top"
@@ -662,7 +662,7 @@ Lihat contoh form pertama "attach_certificate" --}}
             <div class="tbr_attachment_preview d-flex justify-content-center align-items-center {{ !$registrant->registered_by_admin ? 'disabled' : '' }}">
                 @if ($registrant->attach_birth_certificate)
                     <a
-                        href="{{ Storage::url($registrant->attach_birth_certificate) }}"
+                        href="{{ storage_url($registrant->attach_birth_certificate) }}"
                         target="_self"
                         download
                         data-toggle="tooltip"
@@ -692,7 +692,7 @@ Lihat contoh form pertama "attach_certificate" --}}
                 @endif
                 @if ($registrant->attach_birth_certificate)
                     <a
-                        href="{{ Storage::url($registrant->attach_birth_certificate) }}"
+                        href="{{ storage_url($registrant->attach_birth_certificate) }}"
                         target="_blank"
                         data-toggle="tooltip"
                         data-placement="top"

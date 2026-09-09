@@ -9,7 +9,7 @@
         <meta name="msvalidate.01" content="" />
         <meta name="robots" content="">
         <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-        <link rel="shortcut icon" href="{{ $setting_school->favicon ? Storage::url($setting_school->favicon) : null }}" type="image/x-icon" />
+        <link rel="shortcut icon" href="{{ $setting_school->favicon ? storage_url($setting_school->favicon) : null }}" type="image/x-icon" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="{{ asset('/porto/vendor/bootstrap/css/bootstrap-3.4.1.min.css') }}" />
         <style rel="stylesheet">
@@ -206,7 +206,7 @@
                     <div class="col-xs-6">
                         <div class="company-info">
                             @if ($setting_school->logo)
-                                <img class="mb-1 invoice-logo" style="margin-top: -10px; margin-bottom: 5px;" src="{{ Storage::url($setting_school->logo) }}" alt="{{ $setting_school->name }}">
+                                <img class="mb-1 invoice-logo" style="margin-top: -10px; margin-bottom: 5px;" src="{{ storage_url($setting_school->logo) }}" alt="{{ $setting_school->name }}">
                             @else
                                 <h2 class="tbr_brand_heading">{{ config('app.name') }}</h2>
                             @endif
@@ -225,7 +225,7 @@
             <div class="invoice-body" style="width: 100%; padding: 0 0 20px 100px;">
                 <div class="tbr_person_wrap">
                     @if ($alumni->attach_photo)
-                        <img src="{{ Storage::url($alumni->attach_photo) }}" alt="{{ $alumni->fullname }}">
+                        <img src="{{ storage_url($alumni->attach_photo) }}" alt="{{ $alumni->fullname }}">
                         @else
                         <img src="{{ asset('/assets/svg/etc/No-Photo.svg') }}" alt="{{ $alumni->fullname }}">
                     @endif

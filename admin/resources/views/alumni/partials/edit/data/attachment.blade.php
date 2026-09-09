@@ -39,7 +39,7 @@ Lihat contoh form pertama "attach_certificate" --}}
             <div class="tbr_attachment_preview d-flex justify-content-center align-items-center {{ $alumni->attach_certificate ? '' : 'disabled' }}">
                 @if ($alumni->attach_certificate)
                     <a
-                        href="{{ Storage::url($alumni->attach_certificate) }}"
+                        href="{{ storage_url($alumni->attach_certificate) }}"
                         target="_self"
                         download
                         data-toggle="tooltip"
@@ -69,7 +69,7 @@ Lihat contoh form pertama "attach_certificate" --}}
                 @endif
                 @if ($alumni->attach_certificate)
                     <a
-                        href="{{ Storage::url($alumni->attach_certificate) }}"
+                        href="{{ storage_url($alumni->attach_certificate) }}"
                         target="_blank"
                         data-toggle="tooltip"
                         data-placement="top"
@@ -137,7 +137,7 @@ Lihat contoh form pertama "attach_certificate" --}}
             <div class="tbr_attachment_preview d-flex justify-content-center align-items-center {{ $alumni->attach_photo ? '' : 'disabled' }}">
                 @if ($alumni->attach_photo)
                     <a
-                        href="{{ Storage::url($alumni->attach_photo) }}"
+                        href="{{ storage_url($alumni->attach_photo) }}"
                         target="_self"
                         download
                         data-toggle="tooltip"
@@ -167,7 +167,7 @@ Lihat contoh form pertama "attach_certificate" --}}
                 @endif
                 @if ($alumni->attach_photo)
                     <a
-                        href="{{ Storage::url($alumni->attach_photo) }}"
+                        href="{{ storage_url($alumni->attach_photo) }}"
                         target="_blank"
                         data-toggle="tooltip"
                         data-placement="top"
@@ -236,7 +236,7 @@ Lihat contoh form pertama "attach_certificate" --}}
             <div class="tbr_attachment_preview d-flex justify-content-center align-items-center {{ $alumni->attach_family_card ? '' : 'disabled' }}">
                 @if ($alumni->attach_family_card)
                     <a
-                        href="{{ Storage::url($alumni->attach_family_card) }}"
+                        href="{{ storage_url($alumni->attach_family_card) }}"
                         target="_self"
                         download
                         data-toggle="tooltip"
@@ -266,7 +266,7 @@ Lihat contoh form pertama "attach_certificate" --}}
                 @endif
                 @if ($alumni->attach_family_card)
                     <a
-                        href="{{ Storage::url($alumni->attach_family_card) }}"
+                        href="{{ storage_url($alumni->attach_family_card) }}"
                         target="_blank"
                         data-toggle="tooltip"
                         data-placement="top"
@@ -334,7 +334,7 @@ Lihat contoh form pertama "attach_certificate" --}}
             <div class="tbr_attachment_preview d-flex justify-content-center align-items-center {{ $alumni->attach_ksp ? '' : 'disabled' }}">
                 @if ($alumni->attach_ksp)
                     <a
-                        href="{{ Storage::url($alumni->attach_ksp) }}"
+                        href="{{ storage_url($alumni->attach_ksp) }}"
                         target="_self"
                         download
                         data-toggle="tooltip"
@@ -364,7 +364,7 @@ Lihat contoh form pertama "attach_certificate" --}}
                 @endif
                 @if ($alumni->attach_ksp)
                     <a
-                        href="{{ Storage::url($alumni->attach_ksp) }}"
+                        href="{{ storage_url($alumni->attach_ksp) }}"
                         target="_blank"
                         data-toggle="tooltip"
                         data-placement="top"
@@ -432,7 +432,7 @@ Lihat contoh form pertama "attach_certificate" --}}
             <div class="tbr_attachment_preview d-flex justify-content-center align-items-center {{ $alumni->attach_kip ? '' : 'disabled' }}">
                 @if ($alumni->attach_kip)
                     <a
-                        href="{{ Storage::url($alumni->attach_kip) }}"
+                        href="{{ storage_url($alumni->attach_kip) }}"
                         target="_self"
                         download
                         data-toggle="tooltip"
@@ -462,7 +462,7 @@ Lihat contoh form pertama "attach_certificate" --}}
                 @endif
                 @if ($alumni->attach_kip)
                     <a
-                        href="{{ Storage::url($alumni->attach_kip) }}"
+                        href="{{ storage_url($alumni->attach_kip) }}"
                         target="_blank"
                         data-toggle="tooltip"
                         data-placement="top"
@@ -530,7 +530,7 @@ Lihat contoh form pertama "attach_certificate" --}}
             <div class="tbr_attachment_preview d-flex justify-content-center align-items-center {{ $alumni->attach_report_card ? '' : 'disabled' }}">
                 @if ($alumni->attach_report_card)
                     <a
-                        href="{{ Storage::url($alumni->attach_report_card) }}"
+                        href="{{ storage_url($alumni->attach_report_card) }}"
                         target="_self"
                         download
                         data-toggle="tooltip"
@@ -560,7 +560,7 @@ Lihat contoh form pertama "attach_certificate" --}}
                 @endif
                 @if ($alumni->attach_report_card)
                     <a
-                        href="{{ Storage::url($alumni->attach_report_card) }}"
+                        href="{{ storage_url($alumni->attach_report_card) }}"
                         target="_blank"
                         data-toggle="tooltip"
                         data-placement="top"
@@ -628,7 +628,7 @@ Lihat contoh form pertama "attach_certificate" --}}
             <div class="tbr_attachment_preview d-flex justify-content-center align-items-center {{ $alumni->attach_birth_certificate ? '' : 'disabled' }}">
                 @if ($alumni->attach_birth_certificate)
                     <a
-                        href="{{ Storage::url($alumni->attach_birth_certificate) }}"
+                        href="{{ storage_url($alumni->attach_birth_certificate) }}"
                         target="_self"
                         download
                         data-toggle="tooltip"
@@ -658,7 +658,7 @@ Lihat contoh form pertama "attach_certificate" --}}
                 @endif
                 @if ($alumni->attach_birth_certificate)
                     <a
-                        href="{{ Storage::url($alumni->attach_birth_certificate) }}"
+                        href="{{ storage_url($alumni->attach_birth_certificate) }}"
                         target="_blank"
                         data-toggle="tooltip"
                         data-placement="top"

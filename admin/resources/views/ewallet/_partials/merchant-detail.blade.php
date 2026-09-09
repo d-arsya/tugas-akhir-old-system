@@ -3,7 +3,7 @@
         <div class="card tbr_card mb-4">
             <div class="card-body p-4">
                 <div class="tbr_user_image">
-                    <img src="{{ $student->photo ? env('MERCHANT_URL') . '/storage/' . $student->photo : asset('assets/svg/etc/No-Photo.svg') }}"
+                    <img src="{{ $student->photo ? storage_url($student->photo, env('MERCHANT_URL')) : asset('assets/svg/etc/No-Photo.svg') }}"
                         alt="{{ $student->name }}">
                     <span class="tbr_label tbr_label_center tbr_label-solid-warning">Merchant</span>
                     @if ($ewallet->is_active)

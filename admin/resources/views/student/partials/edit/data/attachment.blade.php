@@ -34,7 +34,7 @@
             <div class="tbr_attachment_preview d-flex justify-content-center align-items-center {{-- {{ !$student_grade->registered_by_admin ? 'disabled' : '' }} --}}">
                 @if ($student_grade->attach_certificate)
                     <a
-                        href="{{ Storage::url($student_grade->attach_certificate) }}"
+                        href="{{ storage_url($student_grade->attach_certificate) }}"
                         target="_self"
                         download
                         data-toggle="tooltip"
@@ -64,7 +64,7 @@
                 @endif
                 @if ($student_grade->attach_certificate)
                     <a
-                        href="{{ Storage::url($student_grade->attach_certificate) }}"
+                        href="{{ storage_url($student_grade->attach_certificate) }}"
                         target="_blank"
                         data-toggle="tooltip"
                         data-placement="top"
@@ -132,7 +132,7 @@
             <div class="tbr_attachment_preview d-flex justify-content-center align-items-center {{-- {{ !$student_grade->registered_by_admin ? 'disabled' : '' }} --}}">
                 @if ($student_grade->attach_photo)
                     <a
-                        href="{{ Storage::url($student_grade->attach_photo) }}"
+                        href="{{ storage_url($student_grade->attach_photo) }}"
                         target="_self"
                         download
                         data-toggle="tooltip"
@@ -162,7 +162,7 @@
                 @endif
                 @if ($student_grade->attach_photo)
                     <a
-                        href="{{ Storage::url($student_grade->attach_photo) }}"
+                        href="{{ storage_url($student_grade->attach_photo) }}"
                         target="_blank"
                         data-toggle="tooltip"
                         data-placement="top"
@@ -231,7 +231,7 @@
             <div class="tbr_attachment_preview d-flex justify-content-center align-items-center {{-- {{ !$student_grade->registered_by_admin ? 'disabled' : '' }} --}}">
                 @if ($student_grade->attach_family_card)
                     <a
-                        href="{{ Storage::url($student_grade->attach_family_card) }}"
+                        href="{{ storage_url($student_grade->attach_family_card) }}"
                         target="_self"
                         download
                         data-toggle="tooltip"
@@ -261,7 +261,7 @@
                 @endif
                 @if ($student_grade->attach_family_card)
                     <a
-                        href="{{ Storage::url($student_grade->attach_family_card) }}"
+                        href="{{ storage_url($student_grade->attach_family_card) }}"
                         target="_blank"
                         data-toggle="tooltip"
                         data-placement="top"
@@ -329,7 +329,7 @@
             <div class="tbr_attachment_preview d-flex justify-content-center align-items-center {{-- {{ !$student_grade->registered_by_admin ? 'disabled' : '' }} --}}">
                 @if ($student_grade->attach_ksp)
                     <a
-                        href="{{ Storage::url($student_grade->attach_ksp) }}"
+                        href="{{ storage_url($student_grade->attach_ksp) }}"
                         target="_self"
                         download
                         data-toggle="tooltip"
@@ -359,7 +359,7 @@
                 @endif
                 @if ($student_grade->attach_ksp)
                     <a
-                        href="{{ Storage::url($student_grade->attach_ksp) }}"
+                        href="{{ storage_url($student_grade->attach_ksp) }}"
                         target="_blank"
                         data-toggle="tooltip"
                         data-placement="top"
@@ -427,7 +427,7 @@
             <div class="tbr_attachment_preview d-flex justify-content-center align-items-center {{-- {{ !$student_grade->registered_by_admin ? 'disabled' : '' }} --}}">
                 @if ($student_grade->attach_kip)
                     <a
-                        href="{{ Storage::url($student_grade->attach_kip) }}"
+                        href="{{ storage_url($student_grade->attach_kip) }}"
                         target="_self"
                         download
                         data-toggle="tooltip"
@@ -457,7 +457,7 @@
                 @endif
                 @if ($student_grade->attach_kip)
                     <a
-                        href="{{ Storage::url($student_grade->attach_kip) }}"
+                        href="{{ storage_url($student_grade->attach_kip) }}"
                         target="_blank"
                         data-toggle="tooltip"
                         data-placement="top"
@@ -525,7 +525,7 @@
             <div class="tbr_attachment_preview d-flex justify-content-center align-items-center {{-- {{ !$student_grade->registered_by_admin ? 'disabled' : '' }} --}}">
                 @if ($student_grade->attach_report_card)
                     <a
-                        href="{{ Storage::url($student_grade->attach_report_card) }}"
+                        href="{{ storage_url($student_grade->attach_report_card) }}"
                         target="_self"
                         download
                         data-toggle="tooltip"
@@ -555,7 +555,7 @@
                 @endif
                 @if ($student_grade->attach_report_card)
                     <a
-                        href="{{ Storage::url($student_grade->attach_report_card) }}"
+                        href="{{ storage_url($student_grade->attach_report_card) }}"
                         target="_blank"
                         data-toggle="tooltip"
                         data-placement="top"
@@ -623,7 +623,7 @@
             <div class="tbr_attachment_preview d-flex justify-content-center align-items-center {{-- {{ !$student_grade->registered_by_admin ? 'disabled' : '' }} --}}">
                 @if ($student_grade->attach_birth_certificate)
                     <a
-                        href="{{ Storage::url($student_grade->attach_birth_certificate) }}"
+                        href="{{ storage_url($student_grade->attach_birth_certificate) }}"
                         target="_self"
                         download
                         data-toggle="tooltip"
@@ -653,7 +653,7 @@
                 @endif
                 @if ($student_grade->attach_birth_certificate)
                     <a
-                        href="{{ Storage::url($student_grade->attach_birth_certificate) }}"
+                        href="{{ storage_url($student_grade->attach_birth_certificate) }}"
                         target="_blank"
                         data-toggle="tooltip"
                         data-placement="top"

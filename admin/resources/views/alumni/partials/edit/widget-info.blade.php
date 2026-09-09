@@ -1,7 +1,7 @@
 <div class="card tbr_card mb-3 mb-lg-0">
     <div class="card-body">
         <div class="tbr_user_image">
-            <img src="{{ $alumni->attach_photo ? Storage::url($alumni->attach_photo) : asset('assets/svg/etc/No-Photo.svg') }}" alt="{{ $alumni->fullname }}">
+            <img src="{{ $alumni->attach_photo ? storage_url($alumni->attach_photo) : asset('assets/svg/etc/No-Photo.svg') }}" alt="{{ $alumni->fullname }}">
             @if ($alumni->registration_path == "reguler")
                 <span class="tbr_label tbr_label-solid-secondary">{{ $alumni->registration_path }}</span>
             @elseif ($alumni->registration_path == "indent")

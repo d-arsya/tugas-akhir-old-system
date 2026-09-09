@@ -35,12 +35,12 @@
                     <div class="tbr_user_image">
                         @if($ewallet->ewalletable_type == 'App\Models\Merchant')
                             <img
-                            src="{{ $student->photo ? env('MERCHANT_URL'). "/storage/" .$student->photo : asset('assets/svg/etc/No-Photo.svg') }}"
+                            src="{{ $student->photo ? storage_url($student->photo, env('MERCHANT_URL')) : asset('assets/svg/etc/No-Photo.svg') }}"
                             alt="{{ $student->name }}">
                             <span class="tbr_label tbr_label_center tbr_label-solid-warning">Merchant</span>
                         @elseif($ewallet->ewalletable_type == 'App\Models\Student')
                             <img
-                            src="{{ optional($student->studentGrades()->firstwhere('grade_status', 'active'))->attach_photo ? Storage::url($student->studentGrades()->firstwhere('grade_status', 'active')->attach_photo) : asset('assets/svg/etc/No-Photo.svg') }}"
+                            src="{{ optional($student->studentGrades()->firstwhere('grade_status', 'active'))->attach_photo ? storage_url($student->studentGrades()->firstwhere('grade_status', 'active')->attach_photo) : asset('assets/svg/etc/No-Photo.svg') }}"
                             alt="{{ optional($student->studentGrades()->firstwhere('grade_status', 'active'))->fullname }}">
                             <span class="tbr_label tbr_label_center tbr_label-solid-primary">Santri</span>
                         @endif

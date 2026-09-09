@@ -123,13 +123,13 @@
                     </div>
                     @if ($ewalletTransaction->payment_attachment)
                         <div class="d-flex flex-column">
-                            <img class="img-fluid shadow-sm m-4" src="{{ Storage::url($ewalletTransaction->payment_attachment) }}" alt="">
+                            <img class="img-fluid shadow-sm m-4" src="{{ storage_url($ewalletTransaction->payment_attachment) }}" alt="">
                             <div class="d-flex justify-content-center">
                                 <div class="tbr_attachment_preview d-flex justify-content-center align-items-center ">
-                                    <a href="{{ Storage::url($ewalletTransaction->payment_attachment) }}" target="_self" download="" data-toggle="tooltip" data-placement="top" title="" data-html="true" class="mr-2" data-original-title="Lihat bukti transfer dengan cara mendownload.">
+                                    <a href="{{ storage_url($ewalletTransaction->payment_attachment) }}" target="_self" download="" data-toggle="tooltip" data-placement="top" title="" data-html="true" class="mr-2" data-original-title="Lihat bukti transfer dengan cara mendownload.">
                                         <img src="{{ asset('assets/svg/icons/preview_download.svg') }}" alt="Download">
                                     </a>
-                                    <a href="{{ Storage::url($ewalletTransaction->payment_attachment) }}" target="_blank" data-toggle="tooltip" data-placement="top" title="" data-html="true" data-original-title="Lihat bukti transfer pada tab baru.">
+                                    <a href="{{ storage_url($ewalletTransaction->payment_attachment) }}" target="_blank" data-toggle="tooltip" data-placement="top" title="" data-html="true" data-original-title="Lihat bukti transfer pada tab baru.">
                                         <img src="{{ asset('assets/svg/icons/preview_new_tab.svg') }}" alt="New Tab">
                                     </a>
                                 </div>

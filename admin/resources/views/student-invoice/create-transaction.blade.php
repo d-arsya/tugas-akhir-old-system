@@ -12,7 +12,7 @@
             <div class="card tbr_card">
                 <div class="card-body p-4">
                     <div class="tbr_user_image">
-                        <img src="{{ $studentGrade->attach_photo ? Storage::url($studentGrade->attach_photo) : asset('assets/svg/etc/No-Photo.svg') }}" alt="{{ $studentGrade->fullname }}">
+                        <img src="{{ $studentGrade->attach_photo ? storage_url($studentGrade->attach_photo) : asset('assets/svg/etc/No-Photo.svg') }}" alt="{{ $studentGrade->fullname }}">
                         <span class="tbr_label tbr_label-solid-primary">{{ $studentGrade->student->academicYear->year }}</span>
                     </div>
 

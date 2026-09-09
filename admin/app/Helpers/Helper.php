@@ -9,6 +9,7 @@ use Illuminate\Support\Str;
 use App\Models\AcademicYear;
 use App\Models\Grade;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
 
 if (!function_exists('formatDate')) {
     /**
@@ -984,5 +985,59 @@ if (!function_exists('getGradeId')) {
     function getGradeId($grade)
     {
         return Grade::where('label', $grade)->first()->id;
+    }
+}
+
+if (!function_exists('storage_url')) {
+    /**
+     * Dynamically resolve file path to full public URL (supports local storage and S3 URLs)
+     *
+     * @param string|null $path
+     * @param string|null $baseUrl Optional base URL prefix for cross-domain local storage
+     * @return string
+     */
+    function storage_url(?string $path, ?string $baseUrl = null): string
+    {
+        if (empty($path)) {
+            return '';
+        }
+
+        // If path is already a full S3 or HTTP/HTTPS URL, return as-is
+        if (Str::startsWith($path, ['http://', 'https://'])) {
+            return $path;
+        }
+
+        // Clean any leading 'storage/' or '/storage/' prefix
+        $cleanPath = preg_replace('/^\/?storage\//', '', $path);
+        $url = Storage::url($cleanPath);
+
+        // Prepend cross-domain base URL if specified and URL is relative
+        if ($baseUrl && !Str::startsWith($url, ['http://', 'https://'])) {
+            return rtrim($baseUrl, '/') . '/' . ltrim($url, '/');
+        }
+
+        return $url;
+    }
+}
+
+if (!function_exists('storage_file_path')) {
+    /**
+     * Dynamically resolve file path for PDF generation / local filesystem reads
+     *
+     * @param string|null $path
+     * @return string
+     */
+    function storage_file_path(?string $path): string
+    {
+        if (empty($path)) {
+            return '';
+        }
+
+        if (Str::startsWith($path, ['http://', 'https://'])) {
+            return $path;
+        }
+
+        $cleanPath = preg_replace('/^\/?storage\//', '', $path);
+        return storage_path('app/public/' . $cleanPath);
     }
 }

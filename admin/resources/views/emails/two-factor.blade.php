@@ -23,7 +23,7 @@
 @if ($setting->logo == null)
     {{ config('app.name') }}
 @else
-    <img src="{{ config('app.url') . Storage::url($setting->logo) }}" alt="{{ config('app.name') }}">
+    <img src="{{ storage_url($setting->logo, config('app.url')) }}" alt="{{ config('app.name') }}">
 @endif
 @endcomponent
 @endslot
