@@ -107,17 +107,14 @@ class StudentInvoiceController extends Controller
                 return $actions;
             })
             ->filter(function ($query) use ($request) {
-                if (!empty($request->input('search.value'))) {
-                    $query
-                        ->where('students.nis', 'LIKE', '%' . $request->input('search.value') . '%')
-                        ->orWhere(function($query) use($request) {
-                            $query
-                            ->orWhere('student_grades.fullname', 'LIKE', '%' . $request->input('search.value') . '%')
-                            ->orWhere('student_grades.father_fullname', 'LIKE', '%' . $request->input('search.value') . '%')
-                            ->orWhere('student_grades.grade', 'LIKE', '%' . $request->input('search.value') . '%')
-                            ->orWhere('student_grades.sub_grade', 'LIKE', '%' . $request->input('search.value') . '%')
-                            ->orWhere('students.nis', 'LIKE', '%' . $request->input('search.value') . '%');
-                        });
+                $searchValue = trim((string) $request->input('search.value'));
+
+                if ($searchValue !== '') {
+                    if (ctype_digit($searchValue)) {
+                        $query->where('students.nis', 'LIKE', "%{$searchValue}%");
+                    } else {
+                        $query->where('student_grades.fullname', 'ILIKE', "%{$searchValue}%");
+                    }
                 }
 
                 if (!empty($request->input('kelas')) && !empty($request->input('sub_kelas'))) {
@@ -134,7 +131,6 @@ class StudentInvoiceController extends Controller
                     $query
                         ->where('student_grades.sub_grade', '=', $request->input('sub_kelas'));
                 }
-                
             })
             ->rawColumns(['action'])
             ->make(true);
@@ -450,7 +446,7 @@ class StudentInvoiceController extends Controller
         $amount = [];
         $cost_remain = 0;
         foreach ($transactions->studentInvoiceTransations as $key => $transaction) {
-            if($transaction->studentTransaction->status == 'valid') {
+            if ($transaction->studentTransaction->status == 'valid') {
                 $amount[] = $transaction->pay;
             } else {
                 $amount[] = 0;
@@ -483,13 +479,9 @@ class StudentInvoiceController extends Controller
 
                 if ($invoices->due_date > Carbon::now() && count(array_unique($check)) === 1) {
                     $data[] = $invoice;
-                }
-
-                else if ($invoices->due_date < Carbon::now() && count(array_unique($check)) === 1) {
+                } else if ($invoices->due_date < Carbon::now() && count(array_unique($check)) === 1) {
                     $data[] = $invoice;
-                }
-
-                else if ($invoices->due_date < Carbon::now()  && count(array_unique($check)) === 2) {
+                } else if ($invoices->due_date < Carbon::now()  && count(array_unique($check)) === 2) {
                     return response()->json([
                         'message' => 'Tunggakan tidak bisa dibayarkan satu transaksi dengan tagihan lain (tunggakan = tagihan melewati jatuh tempo).'
                     ], 500);
@@ -559,15 +551,11 @@ class StudentInvoiceController extends Controller
                 return response()->json([
                     'message' => 'Nominal yang diinputkan kurang dari total biaya tagihan. <br> Angsuran hanya diperuntukkan satu tagihan saja.'
                 ], 500);
-            }
-
-            else if ($request->total_amount > 0 && intval(str_replace(".", "", $request->amount === 0))) {
+            } else if ($request->total_amount > 0 && intval(str_replace(".", "", $request->amount === 0))) {
                 return response()->json([
                     'message' => 'Nominal yang diinputkan tidak boleh bernilai 0.'
                 ], 500);
-            }
-
-            else if (intval(str_replace(".", "", $request->amount)) < $request->total_amount && $invoice_count === 1) {
+            } else if (intval(str_replace(".", "", $request->amount)) < $request->total_amount && $invoice_count === 1) {
                 $student_transaction = StudentTransaction::create([
                     'student_transaction_code' => $this->generateTransactionId(),
                     'student_grade_id' => $request->student_grade_id,
@@ -583,13 +571,11 @@ class StudentInvoiceController extends Controller
                     ]);
 
                     $student_transaction->studentInvoices()->attach($invoice_id, [
-                        'amount' =>$request->amounts[$key],
-                        'pay' =>intval(str_replace(".", "", $request->amount)),
+                        'amount' => $request->amounts[$key],
+                        'pay' => intval(str_replace(".", "", $request->amount)),
                     ]);
                 }
-            }
-
-            else {
+            } else {
                 $student_transaction = StudentTransaction::create([
                     'student_transaction_code' => $this->generateTransactionId(),
                     'student_grade_id' => $request->student_grade_id,
@@ -605,9 +591,7 @@ class StudentInvoiceController extends Controller
                         $student_invoice->update([
                             'status' => 'paid'
                         ]);
-                    }
-
-                    else {
+                    } else {
                         $student_invoice->update([
                             'status' => 'paid',
                             'payment_method' => 'cash'
@@ -655,8 +639,9 @@ class StudentInvoiceController extends Controller
         $total_pay = array_sum($total);
         $total_balance =  $total_amount - $total_pay;
 
-        return view('student-invoice.detail-history',
-            compact('studentGrade', 'transaction', 'invoices', 'total', 'total_amount', 'total_balance','total_pay', 'amount')
+        return view(
+            'student-invoice.detail-history',
+            compact('studentGrade', 'transaction', 'invoices', 'total', 'total_amount', 'total_balance', 'total_pay', 'amount')
         );
     }
 
@@ -712,7 +697,7 @@ class StudentInvoiceController extends Controller
                 $amount = [];
                 $remain = 0;
                 foreach ($invoice->studentInvoiceTransations as $key => $invoiceTransaction) {
-                    if($invoiceTransaction->studentTransaction->status == 'valid') {
+                    if ($invoiceTransaction->studentTransaction->status == 'valid') {
                         $amount[] = $invoiceTransaction->pay;
                     } else {
                         $amount[] = 0;
@@ -720,21 +705,25 @@ class StudentInvoiceController extends Controller
 
                     $total = array_sum($amount);
                     $remain = $invoice->amount - $total;
-                    if ($invoice->status == 'paid'
+                    if (
+                        $invoice->status == 'paid'
                         && $invoice->payment_method == 'installment'
-                        && $remain < $invoice->amount) {
+                        && $remain < $invoice->amount
+                    ) {
                         $invoice->update([
                             'status' => 'unpaid',
                         ]);
                         $remain = 0;
                     }
 
-                    if ($invoice->status == 'paid'
+                    if (
+                        $invoice->status == 'paid'
                         && $invoice->payment_method == 'cash'
                         && $remain == $invoice->amount
                         || $invoice->status == 'unpaid'
                         && $invoice->payment_method == 'installment'
-                        && $remain == $invoice->amount) {
+                        && $remain == $invoice->amount
+                    ) {
                         $invoice->update([
                             'status' => 'unpaid',
                             'payment_method' => null,

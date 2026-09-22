@@ -120,13 +120,13 @@ class StudentTransactionController extends Controller
 
                 return $actions;
             })
-            ->filter(function ($query) use ($request) {
+            ->filter(function ($query) use ($request, $prefix) {
                 if (!empty($request->input('search.value'))) {
                     Log::info("jalan atas");
                     $search = $request->input('search.value');
                     $query
                         ->where('student_transactions.student_transaction_code', 'LIKE', '%' . $search . '%')
-                        ->orWhereRaw("CAST(student_transactions.amount AS TEXT) LIKE ?", ['%' . $search . '%'])
+                        ->orWhereRaw("CAST({$prefix}student_transactions.amount AS TEXT) LIKE ?", ['%' . $search . '%'])
                         ->orWhere('student_transactions.desc', 'LIKE', '%' . $search . '%')
                         ->orWhere('student_grades.fullname', 'LIKE', '%' . $search . '%')
                         ->orWhere('student_grades.grade', 'LIKE', '%' . $search . '%')

@@ -12,6 +12,9 @@
             <div class="card tbr_card">
                 <div class="card-body p-4">
                     <div class="row mb-2">
+                        <div class="col-md-3">
+                            <input class="form-control" type="text" name="search_filter" id="search_filter" placeholder="Search">
+                        </div>
                         <div class="col-md-2">
                             <div class="w-md-75 mb-2">
                                 <select name="show_entry" id="show_entry" data-plugin-SelectTwo>
@@ -46,9 +49,6 @@
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="col-md-3">
-                            <input class="form-control" type="text" name="search_filter" id="search_filter" placeholder="Search">
                         </div>
                     </div>
                     <table id="student-table" class="table tbr_table table-hover" data-plugin-options='{"searchPlaceholder": "Search"}' style="min-width: 950px;">
