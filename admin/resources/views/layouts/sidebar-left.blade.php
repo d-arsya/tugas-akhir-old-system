@@ -16,7 +16,7 @@
                 <ul class="nav nav-main">
                     @canany(['do-as-superadmin', 'do-as-admin'], auth()->user())
                     <li class="tbr_dashboard">
-                        <a class="nav-link" href="{{ route('dashboard.index') }}" anim="ripple">
+                        <a class="nav-link" href="{{ config('services.new_admin.app_url') ? rtrim(config('services.new_admin.app_url'), '/') . '/dashboard' : route('dashboard.index') }}" anim="ripple">
                             <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="Group_6822" data-name="Group 6822" width="24" height="24" viewBox="0 0 24 24">
                                 <defs>
                                     <linearGradient id="tbr_general" x1="0.5" x2="0.5" y2="1" gradientUnits="objectBoundingBox">

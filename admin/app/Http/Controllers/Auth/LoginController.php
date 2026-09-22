@@ -11,6 +11,8 @@ use Illuminate\Http\Response;
 use App\Http\Controllers\Controller;
 use App\Notifications\TwoFactorCode;
 use Illuminate\Support\Facades\Cookie;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Validation\ValidationException;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
@@ -161,6 +163,65 @@ class LoginController extends Controller
 
         $cookieLifetime = 10080; // Seminggu
         Cookie::queue(Cookie::make('status', 'admin', $cookieLifetime));
+
+        $this->attemptSsoHandshake($request);
+    }
+
+    /**
+     * Proxy the just-submitted credentials to the new admin API's own login
+     * endpoint and relay its Set-Cookie response onto ours, so the new app
+     * treats the browser as already logged in. Never throws — failure here
+     * must not break Laravel's own login.
+     *
+     * @param \Illuminate\Http\Request $request
+     *
+     * @return void
+     */
+    private function attemptSsoHandshake(Request $request)
+    {
+        $apiUrl = config('services.new_admin.api_url');
+
+        if (empty($apiUrl)) {
+            return;
+        }
+
+        try {
+            $jar = new \GuzzleHttp\Cookie\CookieJar();
+
+            $response = Http::asJson()
+                ->timeout(3)
+                ->withOptions(['cookies' => $jar])
+                ->post(rtrim($apiUrl, '/') . '/admin/auth/login', [
+                    'email' => $request->input($this->username()),
+                    'password' => $request->input('password'),
+                ]);
+
+            if ($response->failed()) {
+                Log::warning('SSO handshake with new admin API failed', ['status' => $response->status()]);
+
+                return;
+            }
+
+            foreach ($jar->toArray() as $cookie) {
+                $minutes = isset($cookie['Expires'])
+                    ? max(1, (int) ceil(($cookie['Expires'] - time()) / 60))
+                    : 0;
+
+                Cookie::queue(Cookie::make(
+                    $cookie['Name'],
+                    $cookie['Value'],
+                    $minutes,
+                    $cookie['Path'] ?? '/',
+                    $cookie['Domain'] ?? null,
+                    $cookie['Secure'] ?? false,
+                    $cookie['HttpOnly'] ?? true,
+                    false,
+                    $cookie['SameSite'] ?? 'Lax'
+                ));
+            }
+        } catch (\Throwable $e) {
+            Log::warning('SSO handshake with new admin API errored', ['message' => $e->getMessage()]);
+        }
     }
 
     /**
@@ -200,5 +261,7 @@ class LoginController extends Controller
     protected function loggedOut(Request $request)
     {
         Cookie::queue(Cookie::forget('status'));
+        Cookie::queue(Cookie::forget('access_token'));
+        Cookie::queue(Cookie::forget('refresh_token'));
     }
 }

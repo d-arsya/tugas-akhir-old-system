@@ -2,8 +2,6 @@ name: Deploy Laravel Apps Staging
 
 on:
   push:
-    branches:
-      - staging
 
 jobs:
   docker-build:

@@ -30,4 +30,9 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    'new_admin' => [
+        'api_url' => env('NEW_ADMIN_API_URL'),
+        'app_url' => env('NEW_ADMIN_APP_URL'),
+    ],
+
 ];
