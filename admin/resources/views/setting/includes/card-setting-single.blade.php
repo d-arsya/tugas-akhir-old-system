@@ -108,10 +108,37 @@
             </header>
             <div class="card-body">
                 <div class="form-group">
+                    <label class="control-label text-lg-right d-flex m-0" for="custom_name-{{ $data->id }}">
+                        Keterangan
+                        <span class="help-block ml-2">required</span>
+                    </label>
+                    <div class="row">
+                        <div class="col">
+                            <div class="d-flex align-items-start">
+                                <textarea
+                                    name="custom_name"
+                                    id="custom_name-{{ $data->id }}"
+                                    class="form-control tbr_disables_resizing"
+                                    rows="3"
+                                    data-default="{{ $data->default }}"
+                                    spellcheck="false"
+                                >{{ $data->custom_name ?? $data->default }}</textarea>
+                                <button type="button" class="btn tbr_btn tbr_btn-light-primary p-2 ml-3" id="reset-custom-name" anim="ripple">
+                                    <svg xmlns="http://www.w3.org/2000/svg" id="Group_5176" data-name="Group 5176" width="24" height="24" viewBox="0 0 24 24">
+                                        <rect id="Rectangle_2304" data-name="Rectangle 2304" width="24" height="24" fill="none"/>
+                                        <path id="Path_798" data-name="Path 798" d="M8.433,7.174l.975.683a.5.5,0,0,1-.13.884L5.891,9.858A.5.5,0,0,1,5.234,9.4l-.1-3.557a.5.5,0,0,1,.787-.423l.806.565A8,8,0,1,1,4,12H6A6,6,0,1,0,8.433,7.174Z" fill="#e4007e"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
                     <div class="custom-control custom-checkbox">
                         <input type="hidden" name="registrant_required" value="0">
-                        <input type="checkbox" class="custom-control-input form-check-input" name="registrant_required" id="registrant_required" value="1" {{ $data->registrant_required ? 'checked' : '' }}>
-                        <label class="custom-control-label form-check-label" for="registrant_required">
+                        <input type="checkbox" class="custom-control-input form-check-input" name="registrant_required" id="registrant_required-{{ $data->id }}" value="1" {{ $data->registrant_required ? 'checked' : '' }}>
+                        <label class="custom-control-label form-check-label" for="registrant_required-{{ $data->id }}">
                             Required
                             <p class="mb-0 tbr_text-grey">Form ini wajib untuk diisi oleh pendaftar.</p>
                         </label>
@@ -121,8 +148,8 @@
                 <div class="form-group">
                     <div class="custom-control custom-checkbox">
                         <input type="hidden" name="admin_required" value="0">
-                        <input type="checkbox" class="custom-control-input form-check-input" name="admin_required" id="admin_required" value="1" {{ $data->admin_required ? 'checked' : '' }}>
-                        <label class="custom-control-label form-check-label" for="admin_required">
+                        <input type="checkbox" class="custom-control-input form-check-input" name="admin_required" id="admin_required-{{ $data->id }}" value="1" {{ $data->admin_required ? 'checked' : '' }}>
+                        <label class="custom-control-label form-check-label" for="admin_required-{{ $data->id }}">
                             Admin Required
                             <p class="mb-0 tbr_text-grey">Pada saat admin menambahkan pendaftar atau santri.</p>
                         </label>

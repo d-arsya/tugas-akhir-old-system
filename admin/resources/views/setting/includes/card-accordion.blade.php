@@ -48,7 +48,7 @@
             </header>
             <div class="card-body">
                 <div class="form-group mb-1">
-                    <label class="control-label text-lg-right d-flex m-0" for="custom_name">
+                    <label class="control-label text-lg-right d-flex m-0" for="custom_name-{{ $data->id }}">
                         Keterangan
                         <span class="help-block ml-2">required</span>
                     </label>
@@ -57,7 +57,7 @@
                             <div class="d-flex align-items-start">
                                 <textarea
                                     name="custom_name"
-                                    id="custom_name"
+                                    id="custom_name-{{ $data->id }}"
                                     class="form-control tbr_disables_resizing"
                                     rows="3"
                                     data-default="{{ $data->default }}"

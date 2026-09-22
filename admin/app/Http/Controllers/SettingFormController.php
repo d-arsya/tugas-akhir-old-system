@@ -17,10 +17,12 @@ class SettingFormController extends Controller
      */
     public function index()
     {
-        $setting_forms = SettingForm::all();
+        $setting_forms = SettingForm::orderBy('id')->get();
 
         return view('setting.form', [
-            'personal_datas' => $setting_forms->where('group', 'personal data'),
+            'personal_datas' => $setting_forms->whereIn('id', range(1, 13)),
+            'previous_schools' => $setting_forms->whereIn('id', range(19, 21)),
+            'identity_numbers' => $setting_forms->whereIn('id', range(14, 18)),
             'health_datas' => $setting_forms->where('sub_group', 'data kesehatan kamu'),
             'achievments' => $setting_forms->where('sub_group', 'prestasi belajar yang pernah kamu raih'),
             'religious_achievments' => $setting_forms->where('sub_group', 'prestasi dinniyah'),

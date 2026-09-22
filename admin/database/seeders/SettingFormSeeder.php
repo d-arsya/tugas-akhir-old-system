@@ -637,11 +637,11 @@ class SettingFormSeeder extends Seeder
                 'admin_required' => 1
             ],
             [
-                'type' => 'basic input',
+                'type' => 'address group',
                 'helper' => 'Provinsi, Kabupaten, Kecamatan, Kelurahan, Jalan, RT, RW, Dusun',
                 'group' => 'family data',
                 'sub_group' => 'alamat orang tua',
-                'default' => '',
+                'default' => 'Alamat Tempat Tinggal Orang Tua',
                 'custom_name' => null,
                 'status' => 1,
                 'visibility' => 1,

@@ -67,27 +67,44 @@
                     @foreach ($personal_datas as $personal_data)
                         @include('setting.includes.card-setting', ['data' => $personal_data])
                     @endforeach
+                    @if (count($previous_schools) > 0)
+                        <div class="d-flex align-items-center mt-4 mb-3">
+                            <span class="tbr_weight-medium text-dark" style="font-size: 15px; font-weight: 600;">Data Sekolah Asal</span>
+                        </div>
+                        @foreach ($previous_schools as $previous_school)
+                            @include('setting.includes.card-setting', ['data' => $previous_school])
+                        @endforeach
+                    @endif
                 </div>
                 <div class="tab-pane tbr_form_builder fade" id="identity" role="tabpanel" aria-labelledby="identity-tab">
+                    {{-- Data identitas tambahan --}}
+                    @if (count($identity_numbers) > 0)
+                        <div class="d-flex align-items-center mt-2 mb-3">
+                            <span class="tbr_weight-medium text-dark" style="font-size: 15px; font-weight: 600;">Nomor Identitas Tambahan</span>
+                        </div>
+                        @foreach ($identity_numbers as $identity_number)
+                            @include('setting.includes.card-setting', ['data' => $identity_number])
+                        @endforeach
+                    @endif
                     {{-- Data kesehatan kamu XD --}}
                     @foreach ($health_datas as $health_data)
-                        @if ($loop->first)
-                            @include('setting.includes.card-accordion', ['data' => $health_data, 'top' => true, 'alphabet' => $alphabet_identity[0]])
+                        @if ($health_data->type == 'accordion label')
+                            @include('setting.includes.card-accordion', ['data' => $health_data, 'top' => false, 'alphabet' => $alphabet_identity[0]])
                         @else
                             @include('setting.includes.card-setting', ['data' => $health_data])
                         @endif
                     @endforeach
                     {{-- Prestasi yang telah kamu raih --}}
                     @foreach ($achievments as $achievment)
-                        @if ($loop->first)
+                        @if ($achievment->type == 'accordion label')
                             @include('setting.includes.card-accordion', ['data' => $achievment, 'top' => false, 'alphabet' => $alphabet_identity[1]])
                         @else
-                            @include('setting.includes.card-setting-single', ['data' => $achievment])
+                            @include('setting.includes.card-setting', ['data' => $achievment])
                         @endif
                     @endforeach
                     {{-- Prestasi dinniyah --}}
                     @foreach ($religious_achievments as $religious_achievment)
-                        @if ($loop->first)
+                        @if ($religious_achievment->type == 'accordion label')
                             @include('setting.includes.card-accordion', ['data' => $religious_achievment, 'top' => false, 'alphabet' => $alphabet_identity[2]])
                         @else
                             @include('setting.includes.card-setting', ['data' => $religious_achievment])
@@ -95,20 +112,20 @@
                     @endforeach
                     {{-- Bakat menonjol --}}
                     @foreach ($gifts as $gift)
-                        @if ($loop->first)
+                        @if ($gift->type == 'accordion label')
                             @include('setting.includes.card-accordion', ['data' => $gift, 'top' => false, 'alphabet' => $alphabet_identity[3]])
                         @else
-                            @include('setting.includes.card-setting-single', ['data' => $gift])
+                            @include('setting.includes.card-setting', ['data' => $gift])
                         @endif
                     @endforeach
                 </div>
                 <div class="tab-pane tbr_form_builder fade" id="familiy" role="tabpanel" aria-labelledby="familiy-tab">
                     {{-- Data ayah dan ibu kandung --}}
                     @foreach ($family_datas as $index => $family_data)
-                        @if ($loop->first)
+                        @if ($family_data->type == 'accordion label')
                             @include('setting.includes.card-accordion', ['data' => $family_data, 'top' => true, 'alphabet' => $alphabet_family[0]])
                         @else
-                            @if ($index == 8)
+                            @if ($family_data->id == 44)
                                 <div class="d-flex my-3 py-1"></div>
                             @endif
                             @include('setting.includes.card-setting', ['data' => $family_data])
@@ -116,17 +133,17 @@
                     @endforeach
                     {{-- Data alamat orang tua --}}
                     @foreach ($family_address as $address)
-                        @if ($loop->first)
+                        @if ($address->type == 'accordion label')
                             @include('setting.includes.card-accordion', ['data' => $address, 'top' => false, 'alphabet' => $alphabet_family[1]])
                         @else
-                            @include('setting.includes.card-setting-single', ['data' => $address])
+                            @include('setting.includes.card-setting', ['data' => $address])
                         @endif
                     @endforeach
                 </div>
                 <div class="tab-pane tbr_form_builder fade" id="guardian" role="tabpanel" aria-labelledby="guardian-tab">
                     {{-- Data identitas wali --}}
                     @foreach ($guardian_datas as $guardian_data)
-                        @if ($loop->first)
+                        @if ($guardian_data->type == 'accordion label')
                             @include('setting.includes.card-accordion', ['data' => $guardian_data, 'top' => true, 'alphabet' => $alphabet_guardian[0]])
                         @else
                             @include('setting.includes.card-setting', ['data' => $guardian_data])
@@ -134,10 +151,10 @@
                     @endforeach
                     {{-- Alamat wali --}}
                     @foreach ($guardian_address as $address)
-                        @if ($loop->first)
+                        @if ($address->type == 'accordion label')
                             @include('setting.includes.card-accordion', ['data' => $address, 'top' => false, 'alphabet' => $alphabet_guardian[1]])
                         @else
-                            @include('setting.includes.card-setting-single', ['data' => $address])
+                            @include('setting.includes.card-setting', ['data' => $address])
                         @endif
                     @endforeach
                 </div>
