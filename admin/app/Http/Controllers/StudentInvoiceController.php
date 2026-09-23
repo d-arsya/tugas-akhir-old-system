@@ -69,17 +69,11 @@ class StudentInvoiceController extends Controller
                     DB::raw("count(CASE WHEN {$prefix}student_invoices.validity_status = '1' THEN {$prefix}student_invoices.validity_status END) as tagihan"),
                     DB::raw("count(CASE WHEN {$prefix}student_invoices.status = 'unpaid' AND {$prefix}student_invoices.validity_status = '1' THEN {$prefix}student_invoices.validity_status END) as blm_lunas"),
                 ])
-                ->where('student_grades.grade_status', '=', 'active')
                 ->orderBy($orderColumn, $orderDirection)
                 ->groupBy([
                     'student_grades.id',
                     'students.id',
                     'students.nis',
-                    'student_grades.fullname',
-                    'student_grades.father_fullname',
-                    'student_grades.guardian_fullname',
-                    'student_grades.grade',
-                    'student_grades.sub_grade',
                 ])
         )
             ->addIndexColumn()
