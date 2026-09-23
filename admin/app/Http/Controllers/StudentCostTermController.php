@@ -264,7 +264,7 @@ class StudentCostTermController extends Controller
         ->leftJoin('students', 'student_capabilities.student_id', '=', 'students.id')
         ->leftJoin('student_grades', 'students.id', '=', 'student_grades.student_id')
         ->where('student_grades.current_academic_year', $academic_year->year)
-        ->where('student_grades.grade', $grade->level)
+        ->where('student_grades.grade', $grade->label)
         ->orderBy('student_capabilities.created_at', 'DESC')->first();
 
         return view('student-cost-term.edit', [
