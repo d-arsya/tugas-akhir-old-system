@@ -14,6 +14,8 @@ class CreateStudentInvoiceTransactionsTable extends Migration
             $table->integer('pay')->nullable();
             $table->integer('amount')->nullable();
             $table->timestamps();
+
+            $table->index('student_invoice_id', 'idx_student_invoice_transactions_invoice_id');
         });
     }
 

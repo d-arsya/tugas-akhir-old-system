@@ -13,6 +13,8 @@ class CreateStudentCostCapabilitiesTable extends Migration
             $table->integer('accountancy_id')->nullable();
             $table->integer('amount')->nullable();
             $table->timestamps();
+
+            $table->index('student_cap_id', 'idx_student_cost_capabilities_student_cap_id');
         });
     }
 

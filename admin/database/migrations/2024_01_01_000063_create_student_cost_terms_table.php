@@ -20,6 +20,8 @@ class CreateStudentCostTermsTable extends Migration
             $table->string('grade')->nullable();
             $table->boolean('applied')->nullable();
             $table->timestamps();
+
+            $table->index(['academic_year_id', 'grade', 'accountancy_id'], 'idx_student_cost_terms_lookup');
         });
     }
 

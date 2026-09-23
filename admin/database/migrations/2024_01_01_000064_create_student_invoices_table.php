@@ -25,6 +25,10 @@ class CreateStudentInvoicesTable extends Migration
             $table->boolean('validity_status')->nullable();
             $table->bigInteger('student_grade_id')->nullable();
             $table->timestamps();
+
+            $table->index('unique_id', 'idx_student_invoices_unique_id');
+            $table->index('student_grade_id', 'idx_student_invoices_student_grade_id');
+            $table->index('accountancy_id', 'idx_student_invoices_accountancy_id');
         });
     }
 

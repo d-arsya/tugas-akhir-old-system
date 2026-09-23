@@ -15,6 +15,8 @@ class CreateStudentCapabilitiesTable extends Migration
             $table->string('note')->nullable();
             $table->timestamps();
             $table->bigInteger('student_grade_id')->nullable();
+
+            $table->index('student_grade_id', 'idx_student_capabilities_student_grade_id');
         });
     }
 
