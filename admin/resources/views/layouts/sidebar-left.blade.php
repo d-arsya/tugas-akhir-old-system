@@ -16,7 +16,7 @@
                 <ul class="nav nav-main">
                     @canany(['do-as-superadmin', 'do-as-admin'], auth()->user())
                     <li class="tbr_dashboard">
-                        <a class="nav-link" href="{{ config('services.new_admin.app_url') ? rtrim(config('services.new_admin.app_url'), '/') . '/dashboard' : route('dashboard.index') }}" anim="ripple">
+                        <a class="nav-link" href="{{ admin_menu_url('dashboard') }}" anim="ripple">
                             <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="Group_6822" data-name="Group 6822" width="24" height="24" viewBox="0 0 24 24">
                                 <defs>
                                     <linearGradient id="tbr_general" x1="0.5" x2="0.5" y2="1" gradientUnits="objectBoundingBox">
@@ -35,7 +35,7 @@
 
                     @canany(['do-as-superadmin', 'do-as-bendahara'], auth()->user())
                         <li class="tbr_report">
-                            <a class="nav-link" href="{{ route('report.index') }}" anim="ripple">
+                            <a class="nav-link" href="{{ admin_menu_url('report') }}" anim="ripple">
                                 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="Group_7057" data-name="Group 7057" width="24" height="24" viewBox="0 0 24 24">
                                     <defs>
                                         <linearGradient id="tbr_report" x1="0.5" x2="0.5" y2="1" gradientUnits="objectBoundingBox">
@@ -73,7 +73,7 @@
                             </a>
                             <ul class="nav nav-children">
                                 <li class="tbr_ewallet__account">
-                                    <a href="{{ route('ewallet') }}">
+                                    <a href="{{ admin_menu_url('ewallet_account') }}">
                                         <img src="{{ asset('assets/svg/icons/menu/circle.svg') }}" alt="Arrow">
                                         <span>Akun Dompet</span>
                                         @if ($unread_transaction > 0)
@@ -82,7 +82,7 @@
                                     </a>
                                 </li>
                                 <li class="tbr_ewallet__transaction_history">
-                                    <a href="{{ route('ewallet.transaction.history') }}">
+                                    <a href="{{ admin_menu_url('ewallet_history') }}">
                                         <img src="{{ asset('assets/svg/icons/menu/circle.svg') }}" alt="Arrow">
                                         <span>Riwayat Transaksi</span>
                                     </a>
@@ -116,13 +116,13 @@
                                 </a>
                                 <ul class="nav nav-children">
                                     <li class="tbr_academic__student_all">
-                                        <a href="{{ route('student.index') }}">
+                                        <a href="{{ admin_menu_url('academic_student_all') }}">
                                             <img src="{{ asset('assets/svg/icons/menu/circle.svg') }}" alt="Arrow">
                                             <span>Data Santri</span>
                                         </a>
                                     </li>
                                     <li class="tbr_academic__student_add">
-                                        <a href="{{ route('student.create.data.personal', ['sidebar' => true]) }}">
+                                        <a href="{{ admin_menu_url('academic_student_add') }}">
                                             <img src="{{ asset('assets/svg/icons/menu/circle.svg') }}" alt="Arrow">
                                             <span>Tambah</span>
                                         </a>
@@ -136,13 +136,13 @@
                                 </a>
                                 <ul class="nav nav-children">
                                     <li class="tbr_academic__alumni_all">
-                                        <a href="{{ route('alumni.index') }}">
+                                        <a href="{{ admin_menu_url('academic_alumni_all') }}">
                                             <img src="{{ asset('assets/svg/icons/menu/circle.svg') }}" alt="Arrow">
                                             <span>Data Alumni</span>
                                         </a>
                                     </li>
                                     <li>
-                                        <a href="{{ route('coming.soon') }}">
+                                        <a href="{{ admin_menu_url('academic_alumni_dashboard') }}">
                                             <img src="{{ asset('assets/svg/icons/menu/circle.svg') }}" alt="Arrow">
                                             <span>Dashboard</span>
                                         </a>
@@ -156,13 +156,13 @@
                                 </a>
                                 <ul class="nav nav-children">
                                     <li class="tbr_academic__registrant_all">
-                                        <a href="{{ route('registrant.index') }}">
+                                        <a href="{{ admin_menu_url('academic_registrant_all') }}">
                                             <img src="{{ asset('assets/svg/icons/menu/circle.svg') }}" alt="Arrow">
                                             <span>Data PSB</span>
                                         </a>
                                     </li>
                                     <li class="tbr_academic__registrant_add">
-                                        <a href="{{ route('registrant.create.data.personal') }}">
+                                        <a href="{{ admin_menu_url('academic_registrant_add') }}">
                                             <img src="{{ asset('assets/svg/icons/menu/circle.svg') }}" alt="Arrow">
                                             <span>Tambah</span>
                                         </a>
@@ -193,19 +193,19 @@
                             </a>
                             <ul class="nav nav-children">
                                 <li class="tbr_finance__student_bill">
-                                    <a href="{{ route('studentInvoice.index') }}">
+                                    <a href="{{ admin_menu_url('finance_bill') }}">
                                         <img src="{{ asset('assets/svg/icons/menu/circle.svg') }}" alt="Arrow">
                                         <span>Tagihan</span>
                                     </a>
                                 </li>
                                 <li class="tbr_finance__student_capability">
-                                    <a href="{{ route('studentCapability.academicYear') }}">
+                                    <a href="{{ admin_menu_url('finance_capability') }}">
                                         <img src="{{ asset('assets/svg/icons/menu/circle.svg') }}" alt="Arrow">
                                         <span>Kesanggupan</span>
                                     </a>
                                 </li>
                                 <li class="tbr_finance__history">
-                                    <a href="{{ route('studentTransaction.index') }}">
+                                    <a href="{{ admin_menu_url('finance_history') }}">
                                         <img src="{{ asset('assets/svg/icons/menu/circle.svg') }}" alt="Arrow">
                                         <span>Riwayat</span>
                                     </a>
@@ -239,13 +239,13 @@
                                         </a>
                                         <ul class="nav nav-children">
                                             <li class="tbr_master__academic_year_all">
-                                                <a href="{{ route('academic-year.index') }}">
+                                                <a href="{{ admin_menu_url('master_academic_year_all') }}">
                                                     <img src="{{ asset('assets/svg/icons/menu/circle.svg') }}" alt="Arrow">
                                                     <span>Semua</span>
                                                 </a>
                                             </li>
                                             <li class="tbr_master__academic_year_add">
-                                                <a href="{{ route('academic-year.create') }}">
+                                                <a href="{{ admin_menu_url('master_academic_year_add') }}">
                                                     <img src="{{ asset('assets/svg/icons/menu/circle.svg') }}" alt="Arrow">
                                                     <span>Tambah</span>
                                                 </a>
@@ -261,13 +261,13 @@
                                         </a>
                                         <ul class="nav nav-children">
                                             <li class="tbr_master__student_cost">
-                                                <a href="{{ route('studentCost.index') }}">
+                                                <a href="{{ admin_menu_url('master_student_cost') }}">
                                                     <img src="{{ asset('assets/svg/icons/menu/circle.svg') }}" alt="Arrow">
                                                     <span>Biaya Santri</span>
                                                 </a>
                                             </li>
                                             <li class="tbr_master__finance_category">
-                                                <a href="{{ route('accountancy.index') }}">
+                                                <a href="{{ admin_menu_url('master_finance_category') }}">
                                                     <img src="{{ asset('assets/svg/icons/menu/circle.svg') }}" alt="Arrow">
                                                     <span>Akun</span>
                                                 </a>
@@ -283,19 +283,19 @@
                                     </a>
                                     <ul class="nav nav-children">
                                         <li class="tbr_master__grade">
-                                            <a href="{{ route('grade.index') }}">
+                                            <a href="{{ admin_menu_url('master_grade') }}">
                                                 <img src="{{ asset('assets/svg/icons/menu/circle.svg') }}" alt="Arrow">
                                                 <span>Kelas</span>
                                             </a>
                                         </li>
                                         <li class="tbr_master__major">
-                                            <a href="{{ route('major.index') }}">
+                                            <a href="{{ admin_menu_url('master_major') }}">
                                                 <img src="{{ asset('assets/svg/icons/menu/circle.svg') }}" alt="Arrow">
                                                 <span>Jurusan</span>
                                             </a>
                                         </li>
                                         <li class="tbr_master__level">
-                                            <a href="{{ route('level.index') }}">
+                                            <a href="{{ admin_menu_url('master_level') }}">
                                                 <img src="{{ asset('assets/svg/icons/menu/circle.svg') }}" alt="Arrow">
                                                 <span>Jenjang</span>
                                             </a>
@@ -311,13 +311,13 @@
                                     </a>
                                     <ul class="nav nav-children">
                                         <li class="tbr_master__merchant_all">
-                                            <a href="{{ route('merchant.index') }}">
+                                            <a href="{{ admin_menu_url('master_merchant_all') }}">
                                                 <img src="{{ asset('assets/svg/icons/menu/circle.svg') }}" alt="Arrow">
                                                 <span>Data Merchant</span>
                                             </a>
                                         </li>
                                         <li class="tbr_master__merchant_add">
-                                            <a href="{{ route('merchant.create') }}"> 
+                                            <a href="{{ admin_menu_url('master_merchant_add') }}"> 
                                                 <img src="{{ asset('assets/svg/icons/menu/circle.svg') }}" alt="Arrow">
                                                 <span>Tambah</span>
                                             </a>
@@ -354,13 +354,13 @@
                                     </a>
                                     <ul class="nav nav-children">
                                         <li class="tbr_other__user_all">
-                                            <a href="{{ route('user.index') }}">
+                                            <a href="{{ admin_menu_url('other_user_all') }}">
                                                 <img src="{{ asset('assets/svg/icons/menu/circle.svg') }}" alt="Arrow">
                                                 <span>Semua</span>
                                             </a>
                                         </li>
                                         <li class="tbr_other__user_add">
-                                            <a href="{{ route('user.create') }}">
+                                            <a href="{{ admin_menu_url('other_user_add') }}">
                                                 <img src="{{ asset('assets/svg/icons/menu/circle.svg') }}" alt="Arrow">
                                                 <span>Tambah</span>
                                             </a>
@@ -376,33 +376,33 @@
                                 <ul class="nav nav-children">
                                     @canany(['do-as-superadmin', 'do-as-admin'], auth()->user())
                                         <li class="tbr_other__setting_announcement">
-                                            <a href="{{ route('setting.announcement.index') }}">
+                                            <a href="{{ admin_menu_url('other_setting_announcement') }}">
                                                 <img src="{{ asset('assets/svg/icons/menu/circle.svg') }}" alt="Arrow">
                                                 <span>Pengumuman PSB</span>
                                             </a>
                                         </li>
                                         <li class="tbr_other__setting_form_registrant">
-                                            <a href="{{ route('setting.form.index') }}">
+                                            <a href="{{ admin_menu_url('other_setting_form') }}">
                                                 <img src="{{ asset('assets/svg/icons/menu/circle.svg') }}" alt="Arrow">
                                                 <span>Form Data Santri</span>
                                             </a>
                                         </li>
                                         <li class="tbr_other__setting_profile_school">
-                                            <a href="{{ route('setting.school.index') }}">
+                                            <a href="{{ admin_menu_url('other_setting_school') }}">
                                                 <img src="{{ asset('assets/svg/icons/menu/circle.svg') }}" alt="Arrow">
                                                 <span>Profil Pondok</span>
                                             </a>
                                         </li>
                                     @endcanany
                                     <li class="tbr_other__setting_profile">
-                                        <a href="{{ route('setting.myProfile') }}">
+                                        <a href="{{ admin_menu_url('other_setting_profile') }}">
                                             <img src="{{ asset('assets/svg/icons/menu/circle.svg') }}" alt="Arrow">
                                             <span>Profil Saya</span>
                                         </a>
                                     </li>
                                     @can('do-as-superadmin', auth()->user())
                                         <li class="tbr_other__setting_system">
-                                            <a href="{{ route('setting.setting') }}">
+                                            <a href="{{ admin_menu_url('other_setting_system') }}">
                                                 <img src="{{ asset('assets/svg/icons/menu/circle.svg') }}" alt="Arrow">
                                                 <span>Sistem</span>
                                             </a>
@@ -412,7 +412,7 @@
                             </li>
                             @can('do-as-superadmin', auth()->user())
                                 <li class="tbr_other__authentication_log">
-                                    <a href="{{ route('auth-log.index') }}">
+                                    <a href="{{ admin_menu_url('other_auth_log') }}">
                                         <img src="{{ asset('assets/svg/icons/menu/circle.svg') }}" alt="Arrow">
                                         <span>Authentication Log</span>
                                     </a>

@@ -1041,3 +1041,36 @@ if (!function_exists('storage_file_path')) {
         return storage_path('app/public/' . $cleanPath);
     }
 }
+
+if (!function_exists('admin_menu_url')) {
+    /**
+     * Resolve URL for sidebar menu item based on version condition (new vs legacy).
+     *
+     * @param string $key
+     * @param array $extraParams
+     * @return string
+     */
+    function admin_menu_url(string $key, array $extraParams = []): string
+    {
+        $item = config("admin_menu.items.{$key}");
+        if (!$item) {
+            return '#';
+        }
+
+        $condition = $item['condition'] ?? 'legacy';
+        $newAppUrl = config('services.new_admin.app_url');
+
+        if ($condition === 'new' && !empty($newAppUrl)) {
+            $newPath = $item['new_path'] ?? '';
+            return rtrim($newAppUrl, '/') . '/' . ltrim($newPath, '/');
+        }
+
+        $legacyRoute = $item['legacy_route'] ?? null;
+        if ($legacyRoute) {
+            $params = array_merge($item['legacy_params'] ?? [], $extraParams);
+            return route($legacyRoute, $params);
+        }
+
+        return '#';
+    }
+}
