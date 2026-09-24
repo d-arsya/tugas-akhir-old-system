@@ -70,6 +70,12 @@ return [
         'array' => [
             'transport' => 'array',
         ],
+
+        'rest-api' => [
+            'transport' => 'rest-api',
+            'url'       => env('MAIL_SERVICE_URL'),
+            'api_key'   => env('MAIL_SERVICE_KEY'),
+        ],
     ],
 
     /*
