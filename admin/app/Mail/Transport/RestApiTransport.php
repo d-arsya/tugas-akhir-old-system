@@ -87,7 +87,7 @@ class RestApiTransport implements Swift_Transport
             'subject' => $message->getSubject(),
         ];
 
-        // Extract HTML and plain-text body parts
+        // Extract HTML and plain-text body parts from children
         foreach ($message->getChildren() as $part) {
             if ($part instanceof \Swift_MimePart) {
                 if ($part->getContentType() === 'text/html') {
@@ -98,13 +98,12 @@ class RestApiTransport implements Swift_Transport
             }
         }
 
-        // Top-level body (some messages put HTML directly on the message)
+        // Top-level body — for Blade/Markdown emails the body is always HTML.
+        // SwiftMailer reports the message content-type as "multipart/alternative"
+        // (not "text/html") when children exist, so checking content-type here is
+        // unreliable. We always treat the top-level body as HTML.
         if (!isset($payload['html']) && $message->getBody()) {
-            if ($message->getContentType() === 'text/html') {
-                $payload['html'] = $message->getBody();
-            } else {
-                $payload['text'] = $message->getBody();
-            }
+            $payload['html'] = $message->getBody();
         }
 
         if (!isset($payload['html']) && !isset($payload['text'])) {
