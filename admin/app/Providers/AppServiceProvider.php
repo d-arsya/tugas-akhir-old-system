@@ -30,11 +30,12 @@ class AppServiceProvider extends ServiceProvider
             \Illuminate\Support\Facades\URL::forceScheme('https');
         }
 
-        // Register the REST API mail transport
-        Mail::extend('rest-api', function () {
+        // Register the REST API mail transport (SwiftMailer-compatible, Laravel 8)
+        Mail::extend('rest-api', function ($app) {
             return new RestApiTransport(
                 url: config('mail.mailers.rest-api.url'),
                 apiKey: config('mail.mailers.rest-api.api_key'),
+                eventDispatcher: $app->make(\Swift_Events_SimpleEventDispatcher::class),
             );
         });
 

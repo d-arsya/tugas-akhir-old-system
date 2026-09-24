@@ -5,12 +5,13 @@ namespace App\Mail\Transport;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\RequestException;
 use Illuminate\Support\Facades\Log;
-use Symfony\Component\Mailer\Envelope;
-use Symfony\Component\Mailer\SentMessage;
-use Symfony\Component\Mailer\Transport\AbstractTransport;
-use Symfony\Component\Mime\MessageConverter;
+use Swift_Events_EventDispatcher;
+use Swift_Events_EventListener;
+use Swift_Events_SendEvent;
+use Swift_Mime_SimpleMessage;
+use Swift_Transport;
 
-class RestApiTransport extends AbstractTransport
+class RestApiTransport implements Swift_Transport
 {
     /**
      * REST email service endpoint.
@@ -27,76 +28,107 @@ class RestApiTransport extends AbstractTransport
     private ?string $apiKey;
 
     /**
-     * @param string      $url    REST service endpoint URL
-     * @param string|null $apiKey Optional API key
+     * SwiftMailer event dispatcher (required by the interface).
+     *
+     * @var Swift_Events_EventDispatcher
      */
-    public function __construct(string $url, ?string $apiKey = null)
+    private Swift_Events_EventDispatcher $eventDispatcher;
+
+    /**
+     * @param string                       $url             REST service endpoint URL
+     * @param string|null                  $apiKey          Optional API key
+     * @param Swift_Events_EventDispatcher $eventDispatcher Injected by Laravel's SwiftMailer factory
+     */
+    public function __construct(
+        string $url,
+        ?string $apiKey,
+        Swift_Events_EventDispatcher $eventDispatcher
+    ) {
+        $this->url             = $url;
+        $this->apiKey          = $apiKey;
+        $this->eventDispatcher = $eventDispatcher;
+    }
+
+    public function isStarted(): bool
     {
-        parent::__construct();
-        $this->url    = $url;
-        $this->apiKey = $apiKey;
+        return true;
+    }
+
+    public function start(): void {}
+
+    public function stop(): void {}
+
+    public function ping(): bool
+    {
+        return true;
     }
 
     /**
-     * Send the email via REST API.
+     * Send the message via REST API.
+     *
+     * @param Swift_Mime_SimpleMessage $message
+     * @param string[]|null            $failedRecipients
+     * @return int Number of accepted recipients
      */
-    protected function doSend(SentMessage $message): void
+    public function send(Swift_Mime_SimpleMessage $message, &$failedRecipients = null): int
     {
-        $email = MessageConverter::toEmail($message->getOriginalMessage());
+        // Fire beforeSendPerformed event
+        if ($evt = $this->eventDispatcher->createSendEvent($this, $message)) {
+            $this->eventDispatcher->dispatchEvent($evt, 'beforeSendPerformed');
+            if ($evt->bubbleCancelled()) {
+                return 0;
+            }
+        }
 
-        // Collect recipients (to, cc, bcc)
-        $to = array_map(
-            fn ($addr) => $addr->getAddress(),
-            $email->getTo()
-        );
-
-        $cc = array_map(
-            fn ($addr) => $addr->getAddress(),
-            $email->getCc()
-        );
-
-        $bcc = array_map(
-            fn ($addr) => $addr->getAddress(),
-            $email->getBcc()
-        );
+        $to = array_keys((array) $message->getTo());
 
         $payload = [
             'to'      => count($to) === 1 ? $to[0] : $to,
-            'subject' => $email->getSubject(),
+            'subject' => $message->getSubject(),
         ];
 
-        if ($html = $email->getHtmlBody()) {
-            $payload['html'] = $html;
+        // Extract HTML and plain-text body parts
+        foreach ($message->getChildren() as $part) {
+            if ($part instanceof \Swift_MimePart) {
+                if ($part->getContentType() === 'text/html') {
+                    $payload['html'] = $part->getBody();
+                } elseif ($part->getContentType() === 'text/plain') {
+                    $payload['text'] = $part->getBody();
+                }
+            }
         }
 
-        if ($text = $email->getTextBody()) {
-            $payload['text'] = $text;
-        } elseif (!isset($payload['html'])) {
-            $payload['text'] = $email->getSubject();
+        // Top-level body (some messages put HTML directly on the message)
+        if (!isset($payload['html']) && $message->getBody()) {
+            if ($message->getContentType() === 'text/html') {
+                $payload['html'] = $message->getBody();
+            } else {
+                $payload['text'] = $message->getBody();
+            }
         }
 
-        if (!empty($cc)) {
-            $payload['ccs'] = $cc;
+        if (!isset($payload['html']) && !isset($payload['text'])) {
+            $payload['text'] = $message->getSubject();
         }
 
-        if (!empty($bcc)) {
-            $payload['bccs'] = $bcc;
-        }
+        // CC / BCC
+        $cc  = array_keys((array) $message->getCc());
+        $bcc = array_keys((array) $message->getBcc());
+        if (!empty($cc))  $payload['ccs']  = $cc;
+        if (!empty($bcc)) $payload['bccs'] = $bcc;
 
-        // Handle file attachments — encode as base64 inline
+        // File attachments — encoded as base64 inline
         $attachments = [];
-        foreach ($email->getAttachments() as $part) {
-            $disposition = $part->getPreparedHeaders()->get('content-disposition');
-            $filename    = $disposition ? $disposition->getParameter('filename') : null;
-
-            $attachments[] = [
-                'filename' => $filename ?? 'attachment',
-                'content'  => base64_encode($part->getBody()),
-                'encoding' => 'base64',
-                'mimetype' => $part->getMediaType() . '/' . $part->getMediaSubType(),
-            ];
+        foreach ($message->getChildren() as $child) {
+            if ($child instanceof \Swift_Attachment) {
+                $attachments[] = [
+                    'filename' => $child->getFilename(),
+                    'content'  => base64_encode($child->getBody()),
+                    'encoding' => 'base64',
+                    'mimetype' => $child->getContentType(),
+                ];
+            }
         }
-
         if (!empty($attachments)) {
             $payload['attachments'] = $attachments;
         }
@@ -105,6 +137,8 @@ class RestApiTransport extends AbstractTransport
         if ($this->apiKey) {
             $headers['X-ROJA-EMAIL-KEY'] = $this->apiKey;
         }
+
+        $recipientCount = count($to) + count($cc) + count($bcc);
 
         try {
             $client = new Client(['timeout' => 10]);
@@ -117,6 +151,11 @@ class RestApiTransport extends AbstractTransport
                 'to'      => $payload['to'],
                 'subject' => $payload['subject'],
             ]);
+
+            if ($evt) {
+                $evt->setResult(Swift_Events_SendEvent::RESULT_SUCCESS);
+                $this->eventDispatcher->dispatchEvent($evt, 'sendPerformed');
+            }
         } catch (RequestException $e) {
             $responseBody = $e->hasResponse()
                 ? (string) $e->getResponse()->getBody()
@@ -128,12 +167,19 @@ class RestApiTransport extends AbstractTransport
                 'error'   => $responseBody,
             ]);
 
+            if ($evt) {
+                $evt->setResult(Swift_Events_SendEvent::RESULT_FAILED);
+                $this->eventDispatcher->dispatchEvent($evt, 'sendPerformed');
+            }
+
             throw $e;
         }
+
+        return $recipientCount;
     }
 
-    public function __toString(): string
+    public function registerPlugin(Swift_Events_EventListener $plugin): void
     {
-        return 'rest-api';
+        $this->eventDispatcher->bindEventListener($plugin);
     }
 }
