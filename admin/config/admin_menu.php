@@ -28,12 +28,12 @@ return [
 
         // E-Wallet (Dompet)
         'ewallet_account' => [
-            'condition'    => 'legacy',
+            'condition'    => 'new',
             'new_path'     => '/ewallets',
             'legacy_route' => 'ewallet',
         ],
         'ewallet_history' => [
-            'condition'    => 'legacy',
+            'condition'    => 'new',
             'new_path'     => '/ewallet-transactions',
             'legacy_route' => 'ewallet.transaction.history',
         ],
