@@ -40,33 +40,33 @@ return [
 
         // Academic (Santri, Alumni, PSB)
         'academic_student_all' => [
-            'condition'    => 'legacy',
+            'condition'    => 'new',
             'new_path'     => '/students',
             'legacy_route' => 'student.index',
         ],
         'academic_student_add' => [
-            'condition'     => 'legacy',
+            'condition'     => 'new',
             'new_path'      => '/students/create',
             'legacy_route'  => 'student.create.data.personal',
             'legacy_params' => ['sidebar' => true],
         ],
         'academic_alumni_all' => [
-            'condition'    => 'legacy',
+            'condition'    => 'new',
             'new_path'     => '/alumni',
             'legacy_route' => 'alumni.index',
         ],
         'academic_alumni_dashboard' => [
-            'condition'    => 'legacy',
+            'condition'    => 'new',
             'new_path'     => '/alumni/dashboard',
             'legacy_route' => 'coming.soon',
         ],
         'academic_registrant_all' => [
-            'condition'    => 'legacy',
+            'condition'    => 'new',
             'new_path'     => '/registrants',
             'legacy_route' => 'registrant.index',
         ],
         'academic_registrant_add' => [
-            'condition'    => 'legacy',
+            'condition'    => 'new',
             'new_path'     => '/registrants/create',
             'legacy_route' => 'registrant.create.data.personal',
         ],
