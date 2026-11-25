@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="76" height="76" viewBox="0 0 76 76">
+  <g id="Group_8508" data-name="Group 8508" transform="translate(10735 14261)">
+    <g id="Group_8445" data-name="Group 8445" transform="translate(-10735 -14260.978)">
+      <rect id="Rectangle_4954" data-name="Rectangle 4954" width="76" height="76" transform="translate(0 -0.022)" fill="none"/>
+      <circle id="Ellipse_549" data-name="Ellipse 549" cx="5.5" cy="5.5" r="5.5" transform="translate(60 33.478)" fill="#6866e9" opacity="0.3"/>
+      <rect id="Rectangle_4955" data-name="Rectangle 4955" width="56.983" height="22.16" rx="1" transform="matrix(0.966, -0.259, 0.259, 0.966, 7.6, 17.249)" fill="#6866e9" opacity="0.3"/>
+      <path id="Path_1828" data-name="Path 1828" d="M66.26,21.011a11.156,11.156,0,1,0,0,20.165v7.449A6.4,6.4,0,0,1,59.834,55H8.426A6.4,6.4,0,0,1,2,48.625V10.375A6.4,6.4,0,0,1,8.426,4H59.834a6.4,6.4,0,0,1,6.426,6.375Z" transform="translate(4 8)" fill="#6866e9" fill-rule="evenodd"/>
+    </g>
+    <g id="Layer_2" data-name="Layer 2" transform="translate(-10726 -14224)">
+      <g id="arrow-upward">
+        <rect id="Rectangle_4956" data-name="Rectangle 4956" width="24" height="24" transform="translate(24 24) rotate(180)" fill="#fff" opacity="0"/>
+        <path id="Path_1829" data-name="Path 1829" d="M5.23,10.64a1,1,0,0,0,1.41.13L11,7.14V19a1,1,0,0,0,2,0V7.14l4.36,3.63a1,1,0,0,0,1.28-1.54l-6-5-.15-.09-.13-.07a1,1,0,0,0-.72,0l-.13.07-.15.09-6,5a1,1,0,0,0-.13,1.41Z" fill="#fff"/>
+      </g>
+    </g>
+  </g>
+</svg>

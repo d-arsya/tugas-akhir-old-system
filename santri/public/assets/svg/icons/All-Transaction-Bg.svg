@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="321" height="169" viewBox="0 0 321 169">
+  <defs>
+    <clipPath id="clip-path">
+      <path id="Rectangle_3029" data-name="Rectangle 3029" d="M30,0H321a0,0,0,0,1,0,0V169a0,0,0,0,1,0,0H0a0,0,0,0,1,0,0V30A30,30,0,0,1,30,0Z" transform="translate(430 168)" fill="#fff"/>
+    </clipPath>
+  </defs>
+  <g id="Mask_Group_7" data-name="Mask Group 7" transform="translate(-430 -168)" clip-path="url(#clip-path)">
+    <g id="Group_7802" data-name="Group 7802" transform="translate(420 158)" opacity="0.06">
+      <rect id="Rectangle_3023" data-name="Rectangle 3023" width="95" height="95" fill="none"/>
+      <rect id="Rectangle_3024" data-name="Rectangle 3024" width="40" height="48" rx="6" transform="translate(8 8)" fill="#6866e9" opacity="0.4"/>
+      <path id="Path_963" data-name="Path 963" d="M9.917,6H73.25a7.917,7.917,0,0,1,7.917,7.917v47.5a7.917,7.917,0,0,1-7.917,7.917H9.917A7.917,7.917,0,0,1,2,61.417v-47.5A7.917,7.917,0,0,1,9.917,6ZM65.333,45.583a7.917,7.917,0,1,0-7.917-7.917A7.917,7.917,0,0,0,65.333,45.583Z" transform="translate(5.917 17.75)" fill="#6866e9" fill-rule="evenodd"/>
+    </g>
+  </g>
+</svg>
