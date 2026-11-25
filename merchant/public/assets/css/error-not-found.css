@@ -1,0 +1,80 @@
+body {
+    background-color: #F9F9F9;
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    color: #3F4254;
+}
+
+.tbr_section_error {
+    background-image: url('../svg/etc/Error-Database.svg');
+    background-size: 100%;
+    background-position: top center;
+    background-repeat: no-repeat;
+    width: 100%;
+    min-height: 100vh;
+    padding: 100px 0;
+}
+
+.tbr_error_card {
+    background-color: #FFFFFF;
+    min-height: 100px;
+    border-radius: 30px;
+    padding: 10px 30px;
+    -webkit-box-shadow: 0px 3px 30px 0px rgba(0, 0, 0, 0.08);
+    -moz-box-shadow: 0px 3px 30px 0px rgba(0, 0, 0, 0.08);
+    box-shadow: 0px 3px 30px 0px rgba(0, 0, 0, 0.08);
+}
+
+.tbr_error_title {
+    font-size: 130px;
+    font-weight: 700;
+}
+
+.tbr_error_subtitle {
+    font-size: 30px;
+    font-weight: 600;
+    margin-bottom: 30px;
+}
+
+.tbr_error_service_unavailable {
+    font-size: 40px;
+    font-weight: 700;
+    margin-bottom: 30px;
+}
+
+.tbr_error_service_unavailable_desc {
+    font-size: 20px;
+    font-weight: 600;
+    opacity: 0.8;
+    color: #3F4254;
+}
+
+@media only screen and (max-width: 992px) {
+    .tbr_error_card {
+        text-align: center;
+        padding: 40px 30px;
+    }
+
+    .tbr_error_title {
+        font-size: 70px;
+        margin: 10px 0;
+    }
+
+    .tbr_error_subtitle {
+        font-size: 20px;
+        margin-bottom: 0;
+        line-height: 30px;
+    }
+
+    .tbr_error_service_unavailable {
+        font-size: 26px;
+    }
+
+    .tbr_error_service_unavailable_desc {
+        font-size: 18px;
+    }
+
+    .tbr_error_card svg {
+        height: 150px;
+    }
+}

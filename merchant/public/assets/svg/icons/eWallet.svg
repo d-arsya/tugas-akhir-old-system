@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72">
+  <g id="Group_6705" data-name="Group 6705" transform="translate(-448 -202)">
+    <circle id="Ellipse_321" data-name="Ellipse 321" cx="36" cy="36" r="36" transform="translate(448 202)" fill="#6866e9" opacity="0.15"/>
+    <g id="Group_6704" data-name="Group 6704" transform="translate(466 220)">
+      <rect id="Rectangle_3023" data-name="Rectangle 3023" width="36" height="36" fill="none"/>
+      <rect id="Rectangle_3024" data-name="Rectangle 3024" width="15" height="18" rx="2" transform="translate(3 3)" fill="#6866e9" opacity="0.3"/>
+      <path id="Path_963" data-name="Path 963" d="M4.972,6H28.752a2.972,2.972,0,0,1,2.972,2.972V26.807a2.972,2.972,0,0,1-2.972,2.972H4.972A2.972,2.972,0,0,1,2,26.807V8.972A2.972,2.972,0,0,1,4.972,6ZM25.779,20.862a2.972,2.972,0,1,0-2.972-2.972A2.972,2.972,0,0,0,25.779,20.862Z" transform="translate(0.972 2.917)" fill="#6866e9" fill-rule="evenodd"/>
+    </g>
+  </g>
+</svg>
