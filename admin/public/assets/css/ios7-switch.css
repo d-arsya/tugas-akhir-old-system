@@ -1,0 +1,24 @@
+.ios-switch {
+    background-color: var(--bg-primary);
+}
+
+.ios-switch .state-background {
+    border: none;
+    background-image: none;
+    background-color: var(--bg-primary);
+}
+
+.ios-switch .handle {
+    box-shadow: none;
+    background-color: var(--bg-inverse);
+}
+
+.ios-switch.on .handle {
+    background-color: var(--bg-inverse);
+    left: 2px;
+}
+
+.switch.tbr_switch-secondary .ios-switch .on-background {
+    background-color: var(--secondary);
+    background-image: none;
+}

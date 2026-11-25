@@ -1,0 +1,167 @@
+html body {
+	background-image: url('../images/Auth-Bg.jpg');
+	background-size: cover;
+	background-position: top center;
+	background-repeat: no-repeat;
+}
+
+@media only screen and (min-width: 768px) {
+	html.tbr_auth_backgound {
+		overflow: auto !important;
+	}
+}
+
+@media only screen and (min-width: 992px) {
+	html.tbr_auth_backgound .body-sign .center-sign {
+		padding: 30px 0;
+	}
+}
+
+html.tbr_auth_backgound body {
+	background-position: top center !important;
+	background-size: cover !important;
+	background-repeat: no-repeat !important;
+}
+
+html .body-sign .card-sign .card-body {
+	padding: 0;
+	border: none;
+	border-radius: 15px;
+	box-shadow: 0 8px 60px 0 rgba(36, 36, 36, 0.11), 0 12px 90px 0 rgba(36, 36, 36, 0.11);
+	overflow: hidden;
+	background-color: transparent;
+}
+
+@media only screen and (max-width: 480px) {
+	html .tbr_login_aside img { width: auto; }
+}
+
+html .body-sign .card-sign .card-body .tbr_login_aside,
+html .body-sign .card-sign .card-body .tbr_login_form {
+	padding: 60px 40px;
+	width: 100%;
+}
+
+@media only screen and (min-width: 768px) {
+	html .body-sign .card-sign .card-body .tbr_login_aside,
+	html .body-sign .card-sign .card-body .tbr_login_form {
+		min-height: 493px;
+	}
+}
+
+html .tbr_login_form {
+	display: flex;
+	flex-direction: column;
+}
+
+html.tbr_auth_backgound .body-sign {
+	max-width: 860px;
+}
+
+html .body-sign .card-sign .card-body .tbr_login_aside {
+	height: 100%;
+	background-position: left center !important;
+	background-repeat: no-repeat !important;
+	background-size: cover !important;
+	background-color: rgba(228, 0, 126, 0.9);
+	color: var(--white) !important;
+}
+
+html .tbr_login_aside * {
+	color: var(--white) !important;
+}
+
+html .body-sign .card-sign .card-body .tbr_login_aside,
+html .body-sign .card-sign .card-body .tbr_login_aside p,
+html .body-sign .card-sign .card-body .tbr_login_aside h1 {
+	color: var(--body-txt-color);
+}
+
+html .body-sign .card-sign .card-body .tbr_login_aside h1 {
+	color: var(--body-txt-color);
+	font-size: 56px;
+	font-weight: 100;
+	letter-spacing: 4px;
+}
+
+html .tbr_auth_title {
+	font-family : 'Montserrat Bold';
+	color: var(--secondary);
+	font-size: 20px;
+	margin-bottom: 16px;
+}
+
+@media only screen and (max-width: 992px) {
+	html .body-sign .card-sign .card-body .tbr_login_aside h1 {
+		color: var(--body-txt-color);
+		font-size: 32px;
+		margin-bottom: 0 !important;
+	}
+
+	html .body-sign .card-sign .card-body .tbr_login_aside {
+		padding: 20px 20px 20px;
+		min-height: auto;
+	}
+
+	html .body-sign .card-sign .card-body .tbr_login_form {
+		padding: 20px;
+	}
+
+	html .list_social_media {
+		left: 20px !important;
+	}
+
+	html .tbr_btn_float {
+		display: none;
+	}
+
+	html .body-sign .center-sign {
+		padding-top: 15px;
+		padding-bottom: 15px;
+	}
+}
+
+html .body-sign .card-sign .card-body .tbr_login_form {
+	background-color: var(--bg-login);
+}
+
+html .tbr_login_form_auto {
+	margin: auto 0;
+}
+
+html .body-sign .card-sign .card-body .tbr_login_form .form-control {
+	border-color: var(--bg-login-form) !important;
+}
+
+html .tbr_auth_svg_icon img {
+	width: 150px;
+	height: auto;
+}
+
+html .tbr_login_aside h2 {
+	font-size: 40px !important;
+	margin-bottom: 20px;
+}
+
+html .tbr_blockquote {
+	font-weight: 300;
+	font-style: italic;
+	font-size: 16px;
+	line-height: 28px;
+	border-bottom: none;
+	padding: 0;
+	border: none !important;
+}
+
+html .body-sign .card-sign .card-body .tbr_login_form .form-control,
+html .custom-checkbox .custom-control-label::before {
+	background-color: var(--bg-login-form);
+}
+
+html .custom-checkbox .custom-control-input:checked~.custom-control-label::after {
+	box-shadow: var(--box-shadow-h-offset) var(--box-shadow-v-offset) var(--box-shadow-blur) rgba(var(--rgb-secondary), var(--box-shadow-opacity));
+}
+
+html .tbr_login_form .form-group [name="xemail"] {
+	background-color: var(--light) !important;
+}

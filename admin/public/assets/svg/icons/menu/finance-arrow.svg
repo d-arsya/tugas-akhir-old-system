@@ -1,0 +1,12 @@
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="20" height="20" viewBox="0 0 20 20">
+  <defs>
+    <linearGradient id="linear-gradient" x1="0.5" x2="0.5" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#c694f9"/>
+      <stop offset="1" stop-color="#ab64f4"/>
+    </linearGradient>
+  </defs>
+  <g id="arrow-forward">
+    <rect id="Rectangle_2996" data-name="Rectangle 2996" width="20" height="20" transform="translate(0 20) rotate(-90)" opacity="0" fill="url(#linear-gradient)"/>
+    <path id="Path_1005" data-name="Path 1005" d="M4.821,11.572h9.743l-2.982,3.582a.823.823,0,1,0,1.265,1.052l4.107-4.929a.978.978,0,0,0,.074-.123c0-.041.041-.066.058-.107a.789.789,0,0,0,0-.591c0-.041-.041-.066-.058-.107a.977.977,0,0,0-.074-.123L12.848,5.3a.823.823,0,1,0-1.265,1.052l2.982,3.582H4.821a.821.821,0,0,0,0,1.643Z" transform="translate(-0.714 -0.893)" fill="url(#linear-gradient)"/>
+  </g>
+</svg>

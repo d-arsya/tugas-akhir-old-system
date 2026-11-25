@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="160.713" height="145.967" viewBox="0 0 160.713 145.967">
+  <defs>
+    <filter id="Intersection_1" x="0" y="0" width="160.713" height="145.967" filterUnits="userSpaceOnUse">
+      <feOffset dy="3" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feFlood flood-color="#9dceff" flood-opacity="0.161"/>
+      <feComposite operator="in" in2="blur"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+  </defs>
+  <g id="Group_7982" data-name="Group 7982" transform="translate(-5447.287 -11379.033)" opacity="0.3">
+    <g transform="matrix(1, 0, 0, 1, 5447.29, 11379.03)" filter="url(#Intersection_1)">
+      <path id="Intersection_1-2" data-name="Intersection 1" d="M923.3,156a10,10,0,0,1-8.665-14.991l62.2-107.968a10,10,0,0,1,17.33,0L1056,140.377V146a10,10,0,0,1-10,10Z" transform="translate(-904.29 -22.03)" fill="#f8374b" opacity="0.3"/>
+    </g>
+    <g id="Group_7981" data-name="Group 7981" transform="translate(5520.966 11428.157)">
+      <rect id="Rectangle_3192" data-name="Rectangle 3192" width="13.355" height="48.968" rx="6.677" fill="#f8374b"/>
+      <rect id="Rectangle_3193" data-name="Rectangle 3193" width="13.355" height="13.355" rx="6.677" transform="translate(0 53.419)" fill="#f8374b"/>
+    </g>
+  </g>
+</svg>

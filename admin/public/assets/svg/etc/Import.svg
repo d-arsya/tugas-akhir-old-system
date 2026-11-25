@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="34" height="34" viewBox="0 0 34 34">
+  <defs>
+    <linearGradient id="linear-gradient" x1="0.5" y1="1" x2="0.5" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#e4007e"/>
+      <stop offset="1" stop-color="#f8374b"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-2" x1="0.5" y1="1" x2="0.5" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#ffe5f2"/>
+      <stop offset="1" stop-color="#ffe5f2"/>
+    </linearGradient>
+  </defs>
+  <g id="import" transform="translate(-0.001)">
+    <g id="Group_6509" data-name="Group 6509" transform="translate(0.001)">
+      <g id="Group_6508" data-name="Group 6508">
+        <path id="Path_959" data-name="Path 959" d="M16.3,7.676a1,1,0,0,0,1.411,0l2.987-2.987A1,1,0,0,0,19.285,3.28L18,4.568V1A1,1,0,1,0,16,1V4.568L14.717,3.28a1,1,0,1,0-1.409,1.409ZM33.7,8.4a.963.963,0,0,0-1.394,0l-1.713,1.693H21.981L17,12.205l-4.98-2.112H3.408L1.694,8.4A.963.963,0,0,0,.3,8.4a.963.963,0,0,0,0,1.395l1.693,1.713v19.5A2.984,2.984,0,0,0,4.981,34H29.021a2.984,2.984,0,0,0,2.988-2.988v-19.5L33.7,9.795A.963.963,0,0,0,33.7,8.4Z" transform="translate(-0.001)" fill="url(#linear-gradient)"/>
+      </g>
+    </g>
+    <g id="Group_6511" data-name="Group 6511" transform="translate(11.851 10.058)">
+      <g id="Group_6510" data-name="Group 6510" transform="translate(0 0)">
+        <path id="Path_960" data-name="Path 960" d="M191.12,159.084V152H181v7.084a1.013,1.013,0,0,0,1.457.911l3.6-1.8,3.6,1.8A1.009,1.009,0,0,0,191.12,159.084Zm5.06,7.084h-8.1a1.011,1.011,0,0,0-1.012,1.012v4.048a1.011,1.011,0,0,0,1.012,1.012h8.1a1.011,1.011,0,0,0,1.012-1.012v-4.048A1.011,1.011,0,0,0,196.181,166.169Z" transform="translate(-181 -152)" fill="url(#linear-gradient-2)"/>
+      </g>
+    </g>
+  </g>
+</svg>

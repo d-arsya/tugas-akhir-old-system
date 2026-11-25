@@ -1,0 +1,1175 @@
+{{-- Dynamic Form --}}
+@if (getInputStatus($setting_forms, 1))
+    <div class="form-group">
+        <label
+            class="control-label text-lg-right d-flex m-0"
+            for="fullname"
+        >
+            {{ getInputLabel($setting_forms, 1) }}
+            <span class="help-block ml-2">{{ formInfoText($setting_forms, 1) }}</span>
+        </label>
+        <input
+            type="text"
+            name="fullname"
+            id="fullname"
+            class="form-control @error('fullname') is-invalid @enderror"
+            spellcheck="false"
+            value="{{ $student_grade->fullname }}"
+            {{-- {{ !$student_grade->registered_by_admin ? 'disabled' : '' }} --}}
+        >
+        @error('fullname')
+            <span
+                class="invalid-feedback"
+                role="alert"
+            >
+                {{ $message }}
+            </span>
+        @enderror
+    </div>
+@endif
+
+{{-- Dynamic Form --}}
+@if (getInputStatus($setting_forms, 2))
+    <div class="form-group">
+        <label
+            class="control-label text-lg-right d-flex m-0"
+            for="shortname"
+        >
+            {{ getInputLabel($setting_forms, 2) }}
+            <span class="help-block ml-2">{{ formInfoText($setting_forms, 2) }}</span>
+        </label>
+        <input
+            type="text"
+            name="shortname"
+            id="shortname"
+            class="form-control @error('shortname') is-invalid @enderror"
+            spellcheck="false"
+            value="{{ $student_grade->shortname }}"
+            {{-- {{ !$student_grade->registered_by_admin ? 'disabled' : '' }} --}}
+        >
+        @error('shortname')
+            <span
+                class="invalid-feedback"
+                role="alert"
+            >
+                {{ $message }}
+            </span>
+        @enderror
+    </div>
+@endif
+
+{{-- Dynamic Form --}}
+@if (getInputStatus($setting_forms, 3))
+    <div class="form-group">
+        <label
+            class="control-label text-lg-right d-flex m-0"
+            for="religion"
+        >
+            {{ getInputLabel($setting_forms, 3) }}
+            <span class="help-block ml-2">{{ formInfoText($setting_forms, 3) }}</span>
+        </label>
+        <select
+            name="religion"
+            id="religion"
+            class="form-control @error('religion') is-invalid @enderror"
+            data-plugin-selectTwo
+            {{-- {{ !$student_grade->registered_by_admin ? 'disabled' : '' }} --}}
+        >
+            <option
+                value=""
+                title="Select"
+                selected
+            >Select</option>
+            <option
+                {{ $student_grade->religion == 'islam' ? 'selected' : '' }}
+                value="islam"
+            >Islam</option>
+            <option
+                {{ $student_grade->religion == 'kristen' ? 'selected' : '' }}
+                value="kristen"
+            >Kristen</option>
+            <option
+                {{ $student_grade->religion == 'katolik' ? 'selected' : '' }}
+                value="katolik"
+            >Katolik</option>
+            <option
+                {{ $student_grade->religion == 'hindu' ? 'selected' : '' }}
+                value="hindu"
+            >Hindu</option>
+            <option
+                {{ $student_grade->religion == 'buddha' ? 'selected' : '' }}
+                value="buddha"
+            >Buddha</option>
+            <option
+                {{ $student_grade->religion == 'konghucu' ? 'selected' : '' }}
+                value="konghucu"
+            >Konghucu</option>
+        </select>
+        @error('religion')
+            <span
+                class="invalid-feedback"
+                role="alert"
+            >
+                {{ $message }}
+            </span>
+        @enderror
+    </div>
+@endif
+
+{{-- Dynamic Form --}}
+@if (getInputStatus($setting_forms, 4))
+    <div class="form-group">
+        <label
+            class="control-label text-lg-right d-flex m-0"
+            for="gender"
+        >
+            {{ getInputLabel($setting_forms, 4) }}
+            <span class="help-block ml-2">{{ formInfoText($setting_forms, 4) }}</span>
+        </label>
+        <div class="mt-2">
+            <div class="custom-control custom-radio custom-control-inline mr-4">
+                <input
+                    type="radio"
+                    id="male"
+                    name="gender"
+                    class="custom-control-input"
+                    value="male"
+                    {{ $student_grade->gender != 'female' ? 'checked' : '' }}
+                    {{-- {{ !$student_grade->registered_by_admin ? 'disabled' : '' }} --}}
+                >
+                <label
+                    class="custom-control-label"
+                    for="male"
+                >Laki - Laki</label>
+            </div>
+            <div class="custom-control custom-radio custom-control-inline">
+                <input
+                    type="radio"
+                    id="female"
+                    name="gender"
+                    class="custom-control-input"
+                    value="female"
+                    {{ $student_grade->gender == 'female' ? 'checked' : '' }}
+                    {{-- {{ !$student_grade->registered_by_admin ? 'disabled' : '' }} --}}
+                >
+                <label
+                    class="custom-control-label"
+                    for="female"
+                >Perempuan</label>
+            </div>
+        </div>
+        @error('gender')
+            <span
+                class="invalid-feedback"
+                role="alert"
+            >
+                {{ $message }}
+            </span>
+        @enderror
+    </div>
+@endif
+
+{{-- Dynamic Form --}}
+@if (getInputStatus($setting_forms, 5))
+    <div class="form-group">
+        <label
+            class="control-label text-lg-right d-flex m-0"
+            for="place_of_birth"
+        >
+            {{ getInputLabel($setting_forms, 5) }}
+            <span class="help-block ml-2">{{ formInfoText($setting_forms, 5) }}</span>
+        </label>
+        <input
+            type="text"
+            name="place_of_birth"
+            id="place_of_birth"
+            class="form-control @error('place_of_birth') is-invalid @enderror"
+            spellcheck="false"
+            value="{{ $student_grade->place_of_birth }}"
+            {{-- {{ !$student_grade->registered_by_admin ? 'disabled' : '' }} --}}
+        >
+        @error('place_of_birth')
+            <span
+                class="invalid-feedback"
+                role="alert"
+            >
+                {{ $message }}
+            </span>
+        @enderror
+    </div>
+@endif
+
+{{-- Dynamic Form --}}
+@if (getInputStatus($setting_forms, 6))
+    <div class="form-group">
+        <label
+            class="control-label text-lg-right d-flex m-0"
+            for="date_of_birth"
+        >
+            {{ getInputLabel($setting_forms, 6) }}
+            <span class="help-block ml-2">{{ formInfoText($setting_forms, 6) }}</span>
+        </label>
+        <div class="input-group tbr_fix_ig">
+            <input
+                type="text"
+                name="date_of_birth"
+                id="date_of_birth"
+                class="form-control @error('date_of_birth') is-invalid @enderror"
+                spellcheck="false"
+                data-plugin-datepicker
+                value="{{ formatDate($student_grade->date_of_birth, 'd-m-Y') }}"
+                {{-- {{ !$student_grade->registered_by_admin ? 'disabled' : '' }} --}}
+            >
+            <div class="input-group-append p-0">
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                >
+                    <g
+                        id="Layer_2"
+                        data-name="Layer 2"
+                        opacity="0.5"
+                    >
+                        <g id="calendar">
+                            <rect
+                                id="Rectangle_2009"
+                                data-name="Rectangle 2009"
+                                width="24"
+                                height="24"
+                                fill="#abb4be"
+                                opacity="0"
+                            />
+                            <path
+                                id="Path_757"
+                                data-name="Path 757"
+                                d="M18,4H17V3a1,1,0,0,0-2,0V4H9V3A1,1,0,0,0,7,3V4H6A3,3,0,0,0,3,7V19a3,3,0,0,0,3,3H18a3,3,0,0,0,3-3V7a3,3,0,0,0-3-3ZM6,6H7V7A1,1,0,0,0,9,7V6h6V7a1,1,0,0,0,2,0V6h1a1,1,0,0,1,1,1v4H5V7A1,1,0,0,1,6,6ZM18,20H6a1,1,0,0,1-1-1V13H19v6A1,1,0,0,1,18,20Z"
+                                fill="#abb4be"
+                            />
+                            <circle
+                                id="Ellipse_260"
+                                data-name="Ellipse 260"
+                                cx="1"
+                                cy="1"
+                                r="1"
+                                transform="translate(7 15)"
+                                fill="#abb4be"
+                            />
+                            <path
+                                id="Path_758"
+                                data-name="Path 758"
+                                d="M16,15H12a1,1,0,0,0,0,2h4a1,1,0,0,0,0-2Z"
+                                fill="#abb4be"
+                            />
+                        </g>
+                    </g>
+                </svg>
+            </div>
+            @error('date_of_birth')
+                <span
+                    class="invalid-feedback"
+                    role="alert"
+                >
+                    {{ $message }}
+                </span>
+            @enderror
+        </div>
+    </div>
+@endif
+
+{{-- Dynamic Form --}}
+@if (getInputStatus($setting_forms, 7))
+    <div class="form-group">
+        <label
+            class="control-label text-lg-right d-flex m-0"
+            for="nationality"
+        >
+            {{ getInputLabel($setting_forms, 7) }}
+            <span class="help-block ml-2">{{ formInfoText($setting_forms, 7) }}</span>
+        </label>
+        <div class="mt-2">
+            <div class="custom-control custom-radio custom-control-inline mr-4">
+                <input
+                    type="radio"
+                    id="wni"
+                    name="nationality"
+                    class="custom-control-input"
+                    value="wni"
+                    {{ $student_grade->nationality != 'wna' ? 'checked' : '' }}
+                    {{-- {{ !$student_grade->registered_by_admin ? 'disabled' : '' }} --}}
+                >
+                <label
+                    class="custom-control-label"
+                    for="wni"
+                >WNI</label>
+            </div>
+            <div class="custom-control custom-radio custom-control-inline">
+                <input
+                    type="radio"
+                    id="wna"
+                    name="nationality"
+                    class="custom-control-input"
+                    value="wna"
+                    {{ $student_grade->nationality == 'wna' ? 'checked' : '' }}
+                    {{-- {{ !$student_grade->registered_by_admin ? 'disabled' : '' }} --}}
+                >
+                <label
+                    class="custom-control-label"
+                    for="wna"
+                >WNA</label>
+            </div>
+        </div>
+        @error('nationality')
+            <span
+                class="invalid-feedback"
+                role="alert"
+            >
+                {{ $message }}
+            </span>
+        @enderror
+    </div>
+@endif
+
+{{-- Dynamic Form --}}
+@if (getInputStatus($setting_forms, 8))
+    <div class="form-group">
+        <label
+            class="control-label text-lg-right d-flex m-0"
+            for="live_with"
+        >
+            {{ getInputLabel($setting_forms, 8) }}
+            <span class="help-block ml-2">{{ formInfoText($setting_forms, 8) }}</span>
+        </label>
+        <div class="mt-2">
+            <div class="custom-control custom-radio custom-control-inline mr-4">
+                <input
+                    type="radio"
+                    id="parent"
+                    name="live_with"
+                    class="custom-control-input"
+                    value="parent"
+                    {{ $student_grade->live_with != 'guardian' ? 'checked' : '' }}
+                    {{-- {{ !$student_grade->registered_by_admin ? 'disabled' : '' }} --}}
+                >
+                <label
+                    class="custom-control-label"
+                    for="parent"
+                >Orang Tua</label>
+            </div>
+            <div class="custom-control custom-radio custom-control-inline">
+                <input
+                    type="radio"
+                    id="guardian"
+                    name="live_with"
+                    class="custom-control-input"
+                    value="guardian"
+                    {{ $student_grade->live_with == 'guardian' ? 'checked' : '' }}
+                    {{-- {{ !$student_grade->registered_by_admin ? 'disabled' : '' }} --}}
+                >
+                <label
+                    class="custom-control-label"
+                    for="guardian"
+                >Wali</label>
+            </div>
+        </div>
+        @error('live_with')
+            <span
+                class="invalid-feedback"
+                role="alert"
+            >
+                {{ $message }}
+            </span>
+        @enderror
+    </div>
+@endif
+
+{{-- Dynamic Form --}}
+@if (getInputStatus($setting_forms, 9))
+    <div class="form-group mb-2">
+        <label
+            class="control-label text-lg-right d-flex m-0"
+            for="sibling_order"
+        >
+            {{ getInputLabel($setting_forms, 9) }}
+            <span class="help-block ml-2">{{ formInfoText($setting_forms, 9) }}</span>
+        </label>
+        <div class="row">
+            <div class="col-xl-5 col-lg-5 col-md-6 col-6 mb-2 mb-2">
+                <input
+                    type="number"
+                    min="1"
+                    name="sibling_order"
+                    id="sibling_order"
+                    class="form-control @error('sibling_order') is-invalid @enderror"
+                    spellcheck="false"
+                    placeholder="Ke"
+                    value="{{ $student_grade->sibling_order }}"
+                    {{-- {{ !$student_grade->registered_by_admin ? 'disabled' : '' }} --}}
+                >
+                @error('sibling_order')
+                    <span
+                        class="invalid-feedback"
+                        role="alert"
+                    >
+                        {{ $message }}
+                    </span>
+                @enderror
+            </div>
+            <div class="col-xl-5 col-lg-5 col-md-6 col-6 mb-2 mb-2">
+                <input
+                    type="number"
+                    min="1"
+                    name="number_of_sibling"
+                    id="number_of_sibling"
+                    class="form-control @error('number_of_sibling') is-invalid @enderror"
+                    spellcheck="false"
+                    placeholder="Dari"
+                    value="{{ $student_grade->number_of_sibling }}"
+                    {{-- {{ !$student_grade->registered_by_admin ? 'disabled' : '' }} --}}
+                >
+                @error('number_of_sibling')
+                    <span
+                        class="invalid-feedback"
+                        role="alert"
+                    >
+                        {{ $message }}
+                    </span>
+                @enderror
+            </div>
+        </div>
+    </div>
+@endif
+
+{{-- Dynamic Form --}}
+@if (getInputStatus($setting_forms, 10))
+    <div class="form-group">
+        <label
+            class="control-label text-lg-right d-flex m-0"
+            for="parent_status"
+        >
+            {{ getInputLabel($setting_forms, 10) }}
+            <span class="help-block ml-2">{{ formInfoText($setting_forms, 10) }}</span>
+        </label>
+        <select
+            name="parent_status"
+            id="parent_status"
+            class="form-control @error('parent_status') is-invalid @enderror"
+            data-plugin-selectTwo
+            {{-- {{ !$student_grade->registered_by_admin ? 'disabled' : '' }} --}}
+        >
+            <option
+                value=""
+                title="Select"
+                selected
+            >Select</option>
+            <option
+                value="father&mother"
+                {{ $student_grade->parent_status == 'father&mother' ? 'selected' : '' }}
+            >Ayah & Ibu</option>
+            <option
+                value="fatherless"
+                {{ $student_grade->parent_status == 'fatherless' ? 'selected' : '' }}
+            >Yatim</option>
+            <option
+                value="motherless"
+                {{ $student_grade->parent_status == 'motherless' ? 'selected' : '' }}
+            >Piatu</option>
+            <option
+                value="orphan"
+                {{ $student_grade->parent_status == 'orphan' ? 'selected' : '' }}
+            >Yatim Piatu</option>
+        </select>
+        @error('parent_status')
+            <span
+                class="invalid-feedback"
+                role="alert"
+            >
+                {{ $message }}
+            </span>
+        @enderror
+    </div>
+@endif
+
+{{-- Dynamic Form --}}
+@if (getInputStatus($setting_forms, 11))
+    <div class="form-group">
+        <label
+            class="control-label text-lg-right d-flex m-0"
+            for="child_status"
+        >
+            {{ getInputLabel($setting_forms, 11) }}
+            <span class="help-block ml-2">{{ formInfoText($setting_forms, 11) }}</span>
+        </label>
+        <select
+            name="child_status"
+            id="child_status"
+            class="form-control @error('child_status') is-invalid @enderror"
+            data-plugin-selectTwo
+            {{-- {{ !$student_grade->registered_by_admin ? 'disabled' : '' }} --}}
+        >
+            <option
+                value=""
+                title="Select"
+                selected
+            >Select</option>
+            <option
+                {{ $student_grade->child_status == 'biological_child' ? 'selected' : '' }}
+                value="biological_child"
+            >Anak Kandung</option>
+            <option
+                {{ $student_grade->child_status == 'step_child' ? 'selected' : '' }}
+                value="step_child"
+            >Anak Tiri</option>
+            <option
+                {{ $student_grade->child_status == 'adopted_child' ? 'selected' : '' }}
+                value="adopted_child"
+            >Anak Angkat</option>
+        </select>
+        @error('child_status')
+            <span
+                class="invalid-feedback"
+                role="alert"
+            >
+                {{ $message }}
+            </span>
+        @enderror
+    </div>
+@endif
+
+{{-- Dynamic Form --}}
+@if (getInputStatus($setting_forms, 12))
+    <div class="form-group">
+        <label
+            class="control-label text-lg-right d-flex m-0"
+            for="phone"
+        >
+            {{ getInputLabel($setting_forms, 12) }}
+            <span class="help-block ml-2">{{ formInfoText($setting_forms, 12) }}</span>
+        </label>
+        <div class="input-group tbr_fix_ig">
+            <div class="input-group-prepend tbr_text-grey">62</div>
+            <input
+                type="number"
+                min="1"
+                name="phone"
+                id="phone"
+                class="form-control @error('phone') is-invalid @enderror"
+                spellcheck="false"
+                value="{{ $student_grade->phone }}"
+                {{-- {{ !$student_grade->registered_by_admin ? 'disabled' : '' }} --}}
+            >
+            @error('phone')
+                <span
+                    class="invalid-feedback"
+                    role="alert"
+                >
+                    {{ $message }}
+                </span>
+            @enderror
+        </div>
+    </div>
+@endif
+
+{{-- Dynamic Form --}}
+@if (getInputStatus($setting_forms, 13))
+    <div class="form-group mb-2">
+        <label
+            class="control-label text-lg-right d-flex m-0"
+            for="province_id"
+        >
+            {{ getInputLabel($setting_forms, 13) }}
+            <span class="help-block ml-2">{{ formInfoText($setting_forms, 13) }}</span>
+        </label>
+    </div>
+
+    <div class="form-group mb-2">
+        <select
+            name="province_id"
+            id="province_id"
+            class="form-control @error('province_id') is-invalid @enderror"
+            data-plugin-selectTwo
+            {{-- {{ !$student_grade->registered_by_admin ? 'disabled' : '' }} --}}
+        >
+            <option
+                value=""
+                title="Select"
+                selected
+            >Provinsi</option>
+            @foreach ($provinces as $province)
+                <option
+                    value="{{ $province->id }}"
+                    {{ $student_grade->province_id == $province->id ? 'selected' : '' }}
+                >
+                    {{ $province->name }}
+                </option>
+            @endforeach
+        </select>
+        @error('province_id')
+            <span
+                class="invalid-feedback"
+                role="alert"
+            >
+                {{ $message }}
+            </span>
+        @enderror
+    </div>
+
+    <div class="form-group mb-2">
+        <select
+            name="regency_id"
+            id="regency_id"
+            class="form-control @error('regency_id') is-invalid @enderror"
+            data-plugin-selectTwo
+            {{-- {{ !$student_grade->registered_by_admin ? 'disabled' : '' }} --}}
+        >
+            <option
+                value=""
+                title="Select"
+                selected
+            >Kabupaten</option>
+            @foreach ($regencies as $regency)
+                <option
+                    value="{{ $regency->id }}"
+                    {{ $student_grade->regency_id == $regency->id ? 'selected' : '' }}
+                >
+                    {{ $regency->name }}
+                </option>
+            @endforeach
+        </select>
+        @error('regency_id')
+            <span
+                class="invalid-feedback"
+                role="alert"
+            >
+                {{ $message }}
+            </span>
+        @enderror
+    </div>
+
+    <div class="form-group mb-2">
+        <select
+            name="district_id"
+            id="district_id"
+            class="form-control @error('district_id') is-invalid @enderror"
+            data-plugin-selectTwo
+            {{-- {{ !$student_grade->registered_by_admin ? 'disabled' : '' }} --}}
+        >
+            <option
+                value=""
+                title="Select"
+                selected
+            >Kecamatan</option>
+            @foreach ($districts as $district)
+                <option
+                    value="{{ $district->id }}"
+                    {{ $student_grade->district_id == $district->id ? 'selected' : '' }}
+                >
+                    {{ $district->name }}
+                </option>
+            @endforeach
+        </select>
+        @error('district_id')
+            <span
+                class="invalid-feedback"
+                role="alert"
+            >
+                {{ $message }}
+            </span>
+        @enderror
+    </div>
+
+    <div class="form-group mb-2">
+        <input
+            type="text"
+            name="village"
+            id="village"
+            class="form-control @error('village') is-invalid @enderror"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Kelurahan"
+            value="{{ $student_grade->village }}"
+            {{-- {{ !$student_grade->registered_by_admin ? 'disabled' : '' }} --}}
+        >
+        @error('village')
+            <span
+                class="invalid-feedback"
+                role="alert"
+            >
+                {{ $message }}
+            </span>
+        @enderror
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group mb-2">
+                <input
+                    type="text"
+                    name="street"
+                    id="street"
+                    class="form-control @error('street') is-invalid @enderror"
+                    autocomplete="off"
+                    spellcheck="false"
+                    placeholder="Jalan"
+                    value="{{ $student_grade->street }}"
+                    {{-- {{ !$student_grade->registered_by_admin ? 'disabled' : '' }} --}}
+                >
+                @error('street')
+                    <span
+                        class="invalid-feedback"
+                        role="alert"
+                    >
+                        {{ $message }}
+                    </span>
+                @enderror
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-group mb-2">
+                <input
+                    type="text"
+                    name="rt"
+                    id="rt"
+                    class="form-control @error('rt') is-invalid @enderror"
+                    autocomplete="off"
+                    spellcheck="false"
+                    placeholder="RT"
+                    value="{{ $student_grade->rt }}"
+                    {{-- {{ !$student_grade->registered_by_admin ? 'disabled' : '' }} --}}
+                >
+                @error('rt')
+                    <span
+                        class="invalid-feedback"
+                        role="alert"
+                    >
+                        {{ $message }}
+                    </span>
+                @enderror
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-group mb-2">
+                <input
+                    type="text"
+                    name="rw"
+                    id="rw"
+                    class="form-control @error('rw') is-invalid @enderror"
+                    autocomplete="off"
+                    spellcheck="false"
+                    placeholder="RW"
+                    value="{{ $student_grade->rw }}"
+                    {{-- {{ !$student_grade->registered_by_admin ? 'disabled' : '' }} --}}
+                >
+                @error('rw')
+                    <span
+                        class="invalid-feedback"
+                        role="alert"
+                    >
+                        {{ $message }}
+                    </span>
+                @enderror
+            </div>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <input
+            type="text"
+            name="sub_village"
+            id="sub_village"
+            class="form-control @error('sub_village') is-invalid @enderror"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Dusun"
+            value="{{ $student_grade->sub_village }}"
+            {{-- {{ !$student_grade->registered_by_admin ? 'disabled' : '' }} --}}
+        >
+        @error('sub_village')
+            <span
+                class="invalid-feedback"
+                role="alert"
+            >
+                {{ $message }}
+            </span>
+        @enderror
+    </div>
+@endif
+
+{{-- Dynamic Form --}}
+@if (getInputStatus($setting_forms, 14))
+    <div class="form-group">
+        <label
+            class="control-label text-lg-right d-flex m-0"
+            for="nisn"
+        >
+            {{ getInputLabel($setting_forms, 14) }}
+            <span class="help-block ml-2">{{ formInfoText($setting_forms, 14) }}</span>
+        </label>
+        <input
+            type="text"
+            name="nisn"
+            id="nisn"
+            class="form-control @error('nisn') is-invalid @enderror"
+            spellcheck="false"
+            value="{{ $student_grade->nisn }}"
+            {{-- {{ !$student_grade->registered_by_admin ? 'disabled' : '' }} --}}
+        >
+        @error('nisn')
+            <span
+                class="invalid-feedback"
+                role="alert"
+            >
+                {{ $message }}
+            </span>
+        @enderror
+    </div>
+@endif
+
+{{-- Dynamic Form --}}
+@if (getInputStatus($setting_forms, 15))
+    <div class="form-group">
+        <label
+            class="control-label text-lg-right d-flex m-0"
+            for="nik"
+        >
+            {{ getInputLabel($setting_forms, 15) }}
+            <span class="help-block ml-2">{{ formInfoText($setting_forms, 15) }}</span>
+        </label>
+        <input
+            type="text"
+            name="nik"
+            id="nik"
+            class="form-control @error('nik') is-invalid @enderror"
+            spellcheck="false"
+            value="{{ $student_grade->nik }}"
+            {{-- {{ !$student_grade->registered_by_admin ? 'disabled' : '' }} --}}
+        >
+        @error('nik')
+            <span
+                class="invalid-feedback"
+                role="alert"
+            >
+                {{ $message }}
+            </span>
+        @enderror
+    </div>
+@endif
+
+{{-- Dynamic Form --}}
+@if (getInputStatus($setting_forms, 16))
+    <div class="form-group">
+        <label
+            class="control-label text-lg-right d-flex m-0"
+            for="ksp"
+        >
+            {{ getInputLabel($setting_forms, 16) }}
+            <span class="help-block ml-2">{{ formInfoText($setting_forms, 16) }}</span>
+        </label>
+        <input
+            type="text"
+            name="ksp"
+            id="ksp"
+            class="form-control @error('ksp') is-invalid @enderror"
+            spellcheck="false"
+            value="{{ $student_grade->ksp }}"
+            {{-- {{ !$student_grade->registered_by_admin ? 'disabled' : '' }} --}}
+        >
+        @error('ksp')
+            <span
+                class="invalid-feedback"
+                role="alert"
+            >
+                {{ $message }}
+            </span>
+        @enderror
+    </div>
+@endif
+
+{{-- Dynamic Form --}}
+@if (getInputStatus($setting_forms, 17))
+    <div class="form-group">
+        <label
+            class="control-label text-lg-right d-flex m-0"
+            for="kip"
+        >
+            {{ getInputLabel($setting_forms, 17) }}
+            <span class="help-block ml-2">{{ formInfoText($setting_forms, 17) }}</span>
+        </label>
+        <input
+            type="text"
+            name="kip"
+            id="kip"
+            class="form-control @error('kip') is-invalid @enderror"
+            spellcheck="false"
+            value="{{ $student_grade->kip }}"
+            {{-- {{ !$student_grade->registered_by_admin ? 'disabled' : '' }} --}}
+        >
+        @error('kip')
+            <span
+                class="invalid-feedback"
+                role="alert"
+            >
+                {{ $message }}
+            </span>
+        @enderror
+    </div>
+@endif
+
+{{-- Dynamic Form --}}
+@if (getInputStatus($setting_forms, 18))
+    <div class="form-group">
+        <label
+            class="control-label text-lg-right d-flex m-0"
+            for="certificate_number"
+        >
+            {{ getInputLabel($setting_forms, 18) }}
+            <span class="help-block ml-2">{{ formInfoText($setting_forms, 18) }}</span>
+        </label>
+        <input
+            type="text"
+            name="certificate_number"
+            id="certificate_number"
+            class="form-control @error('certificate_number') is-invalid @enderror"
+            spellcheck="false"
+            value="{{ $student_grade->certificate_number }}"
+            {{-- {{ !$student_grade->registered_by_admin ? 'disabled' : '' }} --}}
+        >
+        @error('certificate_number')
+            <span
+                class="invalid-feedback"
+                role="alert"
+            >
+                {{ $message }}
+            </span>
+        @enderror
+    </div>
+@endif
+
+{{-- Dynamic Form --}}
+@if (getInputStatus($setting_forms, 19))
+    <div class="form-group">
+        <label
+            class="control-label text-lg-right d-flex m-0"
+            for="school_name"
+        >
+            {{ getInputLabel($setting_forms, 19) }}
+            <span class="help-block ml-2">{{ formInfoText($setting_forms, 19) }}</span>
+        </label>
+        <input
+            type="school_name"
+            name="school_name"
+            id="school_name"
+            class="form-control @error('school_name') is-invalid @enderror"
+            spellcheck="false"
+            value="{{ $student_grade->school_name }}"
+            {{-- {{ !$student_grade->registered_by_admin ? 'disabled' : '' }} --}}
+        >
+        @error('school_name')
+            <span
+                class="invalid-feedback"
+                role="alert"
+            >
+                {{ $message }}
+            </span>
+        @enderror
+    </div>
+@endif
+
+{{-- Dynamic Form --}}
+@if (getInputStatus($setting_forms, 20))
+    <div class="form-group">
+        <label
+            class="control-label text-lg-right d-flex m-0"
+            for="school_phone"
+        >
+            {{ getInputLabel($setting_forms, 20) }}
+            <span class="help-block ml-2">{{ formInfoText($setting_forms, 20) }}</span>
+        </label>
+        <div class="input-group tbr_fix_ig">
+            <div class="input-group-prepend tbr_text-grey">62</div>
+            <input
+                type="number"
+                name="school_phone"
+                min="1"
+                id="school_phone"
+                class="form-control @error('school_phone') is-invalid @enderror"
+                spellcheck="false"
+                value="{{ $student_grade->school_phone }}"
+                {{-- {{ !$student_grade->registered_by_admin ? 'disabled' : '' }} --}}
+            >
+            @error('school_phone')
+                <span
+                    class="invalid-feedback"
+                    role="alert"
+                >
+                    {{ $message }}
+                </span>
+            @enderror
+        </div>
+    </div>
+@endif
+
+{{-- Dynamic Form --}}
+@if (getInputStatus($setting_forms, 21))
+    <div class="form-group mb-2">
+        <label
+            class="control-label text-lg-right d-flex m-0"
+            for="school_province_id"
+        >
+            {{ getInputLabel($setting_forms, 21) }}
+            <span class="help-block ml-2">{{ formInfoText($setting_forms, 21) }}</span>
+        </label>
+    </div>
+
+    <div class="form-group mb-2">
+        <select
+            name="school_province_id"
+            id="school_province_id"
+            class="form-control @error('school_province_id') is-invalid @enderror"
+            data-plugin-selectTwo
+            {{-- {{ !$student_grade->registered_by_admin ? 'disabled' : '' }} --}}
+        >
+            <option
+                value=""
+                title="Select"
+                selected
+            >Provinsi</option>
+            @foreach ($provinces as $province)
+                <option
+                    value="{{ $province->id }}"
+                    {{ $student_grade->school_province_id == $province->id ? 'selected' : '' }}
+                >
+                    {{ $province->name }}
+                </option>
+            @endforeach
+        </select>
+        @error('school_province_id')
+            <span
+                class="invalid-feedback"
+                role="alert"
+            >
+                {{ $message }}
+            </span>
+        @enderror
+    </div>
+
+    <div class="form-group mb-2">
+        <select
+            name="school_regency_id"
+            id="school_regency_id"
+            class="form-control @error('school_regency_id') is-invalid @enderror"
+            data-plugin-selectTwo
+            {{-- {{ !$student_grade->registered_by_admin ? 'disabled' : '' }} --}}
+        >
+            <option
+                value=""
+                title="Select"
+                selected
+            >Kabupaten</option>
+            @foreach ($school_regencies as $regency)
+                <option
+                    value="{{ $regency->id }}"
+                    {{ $student_grade->school_regency_id == $regency->id ? 'selected' : '' }}
+                >
+                    {{ $regency->name }}
+                </option>
+            @endforeach
+        </select>
+        @error('school_regency_id')
+            <span
+                class="invalid-feedback"
+                role="alert"
+            >
+                {{ $message }}
+            </span>
+        @enderror
+    </div>
+
+    <div class="form-group mb-2">
+        <select
+            name="school_district_id"
+            id="school_district_id"
+            class="form-control @error('school_district_id') is-invalid @enderror"
+            data-plugin-selectTwo
+            {{-- {{ !$student_grade->registered_by_admin ? 'disabled' : '' }} --}}
+        >
+            <option
+                value=""
+                title="Select"
+                selected
+            >Kecamatan</option>
+            @foreach ($school_districts as $district)
+                <option
+                    value="{{ $district->id }}"
+                    {{ $student_grade->school_district_id == $district->id ? 'selected' : '' }}
+                >
+                    {{ $district->name }}
+                </option>
+            @endforeach
+        </select>
+        @error('school_district_id')
+            <span
+                class="invalid-feedback"
+                role="alert"
+            >
+                {{ $message }}
+            </span>
+        @enderror
+    </div>
+
+    <div class="form-group mb-2">
+        <input
+            type="text"
+            name="school_address_detail"
+            id="school_address_detail"
+            class="form-control @error('school_address_detail') is-invalid @enderror"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Detail Alamat"
+            value="{{ $student_grade->school_address_detail }}"
+            {{-- {{ !$student_grade->registered_by_admin ? 'disabled' : '' }} --}}
+        >
+        @error('school_address_detail')
+            <span
+                class="invalid-feedback"
+                role="alert"
+            >
+                {{ $message }}
+            </span>
+        @enderror
+    </div>
+
+    <div class="form-group mb-0">
+        <input
+            type="number"
+            min="1"
+            name="school_postal_code"
+            id="school_postal_code"
+            class="form-control @error('school_postal_code') is-invalid @enderror"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Kode POS"
+            value="{{ $student_grade->school_postal_code }}"
+            {{-- {{ !$student_grade->registered_by_admin ? 'disabled' : '' }} --}}
+        >
+        @error('school_postal_code')
+            <span
+                class="invalid-feedback"
+                role="alert"
+            >
+                {{ $message }}
+            </span>
+        @enderror
+    </div>
+@endif
+
+@push('script')
+    <script>
+        initProvince('#province_id', '#regency_id', '#district_id');
+        initRegency('#regency_id', '#district_id');
+
+        initProvince('#school_province_id', '#school_regency_id', '#school_district_id');
+        initRegency('#school_regency_id', '#school_district_id');
+    </script>
+@endpush
