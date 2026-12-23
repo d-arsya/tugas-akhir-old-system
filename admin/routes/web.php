@@ -96,8 +96,8 @@ Route::middleware(['active.ip', 'prevent.back'])->group(function () {
         Route::get('/register', [RegisterController::class, 'showRegistrationForm']);
         Route::post('/register', [RegisterController::class, 'register'])->name('register');
 
-        Route::redirect('/', config('services.new_admin.app_url').'/login')->name('login.form');
-        // Route::get('/', [LoginController::class, 'showLoginForm'])->name('login.form');
+        // Route::redirect('/', config('services.new_admin.app_url').'/login')->name('login.form');
+        Route::get('/', [LoginController::class, 'showLoginForm'])->name('login.form');
         Route::post('/login', [LoginController::class, 'login'])->name('login');
 
         Route::get('/forgot-password', [ForgotPasswordController::class, 'showLinkRequestForm'])->name('password.request');
